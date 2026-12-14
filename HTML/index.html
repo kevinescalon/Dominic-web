@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K &amp; D · Nuestro Diario</title>
+  <meta name="description" content="Un regalo de Kevin para Dominic.">
+
+  <!-- Favicon KD — logo original de Santuario Carmesí -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="icon" type="image/png" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="logo-128.png">
+
+  <!-- =========================================
+       TIPOGRAFÍAS (Google Fonts)
+       ========================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       PÉTALOS FLOTANTES (decoración de fondo, generados por JS)
+       ============================================================ -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       PANTALLA DE LOGIN
+       Solo un campo de contraseña. La contraseña correcta es: 27/01/2026
+       ============================================================ -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <h1 class="login-title">K &amp; D</h1>
+      <p class="login-subtitle">— Nuestro Diario —</p>
+      <p class="login-flourish">❦</p>
+      <p class="login-hint">Para abrir nuestro diario, susurra la fecha que cambió nuestras vidas.</p>
+
+      <input type="password" id="password-input" class="password-input"
+             placeholder="Contraseña…" autocomplete="off" inputmode="numeric">
+      <button id="login-btn" class="btn-primary">Entrar</button>
+      <p id="login-error" class="login-error" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Canvas de fondo animado (estrellas + partículas carmesí) -->
+  <canvas id="fondo-canvas" class="fondo-canvas"></canvas>
+
+  <!-- ============================================================
+       CONTENIDO PRINCIPAL (oculto hasta iniciar sesión)
+       ============================================================ -->
+  <main id="main-content" hidden>
+
+    <!-- Menú de navegación superior — Hamburguesa con categorías + buscador -->
+    <nav id="top-nav" class="top-nav">
+      <!-- Logo KD clicable para volver al inicio -->
+      <a href="#" class="nav-logo" id="nav-logo" title="Volver al inicio">
+        <img src="logo-128.png" alt="K & D" class="nav-logo-img">
+        <span class="nav-logo-text">K &amp; D</span>
+      </a>
+
+      <!-- Buscador de apartados -->
+      <div class="nav-search-wrap">
+        <input type="text" id="nav-search" class="nav-search" placeholder="Buscar apartado…" autocomplete="off">
+        <span class="nav-search-icon">🔍</span>
+        <div id="nav-search-results" class="nav-search-results" hidden></div>
+      </div>
+
+      <!-- Botón hamburguesa -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </nav>
+
+    <!-- Panel desplegable del menú (overlay) -->
+    <div id="nav-panel" class="nav-panel">
+      <div class="nav-panel-inner">
+        <button class="nav-panel-close" id="nav-panel-close" aria-label="Cerrar menú">×</button>
+
+        <div class="nav-categorias">
+          <div class="nav-categoria">
+            <h4 class="nav-categoria-titulo">Nuestras Palabras</h4>
+            <ul>
+              <li><a href="#" data-seccion="carta" data-nombre="carta de amor">✒ Carta de Amor</a></li>
+              <li><a href="#" data-seccion="admiracion" data-nombre="cosas que admiro de ti admiracion">♛ Cosas Que Admiro de Ti</a></li>
+              <li><a href="#" data-seccion="razones" data-nombre="razones para amarte">♥ Razones Para Amarte</a></li>
+              <li><a href="#" data-seccion="olvidar" data-nombre="cosas que nunca quiero olvidar">✺ Cosas Que Nunca Quiero Olvidar</a></li>
+              <li><a href="#" data-seccion="agradecimientos" data-nombre="agradecimientos gracias">✞ Agradecimientos</a></li>
+            </ul>
+          </div>
+
+          <div class="nav-categoria">
+            <h4 class="nav-categoria-titulo">Nuestros Momentos</h4>
+            <ul>
+              <li><a href="#" data-seccion="recuerdos" data-nombre="recuerdos especiales">⚜ Recuerdos Especiales</a></li>
+              <li><a href="#" data-seccion="logros" data-nombre="logros juntos">♔ Logros Juntos</a></li>
+              <li><a href="#" data-seccion="celebraciones" data-nombre="celebraciones importantes fiestas">✠ Celebraciones Importantes</a></li>
+              <li><a href="#" data-seccion="tiempo" data-nombre="tiempo juntos contador">⧗ Tiempo Juntos</a></li>
+            </ul>
+          </div>
+
+          <div class="nav-categoria">
+            <h4 class="nav-categoria-titulo">Nuestro Futuro</h4>
+            <ul>
+              <li><a href="#" data-seccion="futuro" data-nombre="planes a futuro">✩ Planes a Futuro</a></li>
+              <li><a href="#" data-seccion="salidas" data-nombre="salidas juntas">✠ Salidas Juntas</a></li>
+              <li><a href="#" data-seccion="parejas" data-nombre="parejas a las que nos parecemos">❧ Parejas a las Que Nos Parecemos</a></li>
+            </ul>
+          </div>
+
+          <div class="nav-categoria">
+            <h4 class="nav-categoria-titulo">Galerías</h4>
+            <ul>
+              <li><a href="#" data-seccion="fotos" data-nombre="galeria de fotos">❑ Galería de Fotos</a></li>
+              <li><a href="#" data-seccion="videos" data-nombre="galeria de videos">▷ Galería de Videos</a></li>
+              <li><a href="#" data-seccion="spotify" data-nombre="canciones musica spotify">♫ Canciones Que Me Recuerdan a Ti</a></li>
+            </ul>
+          </div>
+
+          <div class="nav-categoria">
+            <h4 class="nav-categoria-titulo">Nuestro Universo</h4>
+            <ul>
+              <li><a href="#" data-seccion="tabla" data-nombre="tabla periodica del amor">⚗ Tabla Periódica del Amor</a></li>
+              <li><a href="#" data-seccion="constelaciones" data-nombre="constelaciones nuestro cielo">✧ Nuestro Cielo</a></li>
+              <li><a href="#" data-seccion="sorpresas" data-nombre="sorpresas para ti">✦ Sorpresas Para Ti</a></li>
+              <li><a href="#" data-seccion="juegos" data-nombre="sala de juegos">❖ Sala de Juegos</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="nav-overlay" class="nav-overlay"></div>
+
+    <!-- ============================================================
+       1. PORTADA
+       ============================================================ -->
+    <!-- ============================================================
+       PORTADA + MENÚ PRINCIPAL
+       ============================================================ -->
+    <section id="portada" class="seccion portada active-tab">
+      <div class="ornamento-separador">❦ ✦ ❦</div>
+      <p class="portada-epigrafe">Un regalo de Kevin para Dominic</p>
+      <h1 class="portada-titulo">K &amp; D</h1>
+      <h2 class="portada-subtitulo">Nuestro Diario</h2>
+      <p class="portada-fecha">Desde el 27 de enero de 2026</p>
+      <div class="ornamento-separador">❦ ✦ ❦</div>
+
+      <!-- MENÚ PRINCIPAL — Elige un apartado -->
+      <div class="menu-principal">
+        <button class="menu-btn" onclick="mostrarSeccion('carta')"><span class="menu-icon">✒</span><span class="menu-label">Carta de Amor</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('admiracion')"><span class="menu-icon">♛</span><span class="menu-label">Cosas Que Admiro de Ti</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('razones')"><span class="menu-icon">♥</span><span class="menu-label">Razones Para Amarte</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('olvidar')"><span class="menu-icon">✺</span><span class="menu-label">Cosas Que Nunca Quiero Olvidar</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('recuerdos')"><span class="menu-icon">⚜</span><span class="menu-label">Recuerdos Especiales</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('logros')"><span class="menu-icon">♔</span><span class="menu-label">Logros Juntos</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('agradecimientos')"><span class="menu-icon">✞</span><span class="menu-label">Agradecimientos</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('futuro')"><span class="menu-icon">✩</span><span class="menu-label">Planes a Futuro</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('salidas')"><span class="menu-icon">✠</span><span class="menu-label">Salidas Juntas</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('parejas')"><span class="menu-icon">❧</span><span class="menu-label">Parejas a las Que Nos Parecemos</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('fotos')"><span class="menu-icon">❑</span><span class="menu-label">Galería de Fotos</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('videos')"><span class="menu-icon">▷</span><span class="menu-label">Galería de Videos</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('spotify')"><span class="menu-icon">♫</span><span class="menu-label">Canciones Que Me Recuerdan a Ti</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('tiempo')"><span class="menu-icon">⧗</span><span class="menu-label">Tiempo Juntos</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('tabla')"><span class="menu-icon">⚗</span><span class="menu-label">Tabla Periódica del Amor</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('constelaciones')"><span class="menu-icon">✧</span><span class="menu-label">Nuestro Cielo</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('celebraciones')"><span class="menu-icon">✠</span><span class="menu-label">Celebraciones Importantes</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('sorpresas')"><span class="menu-icon">✦</span><span class="menu-label">Sorpresas Para Ti</span></button>
+        <button class="menu-btn" onclick="mostrarSeccion('juegos')"><span class="menu-icon">❖</span><span class="menu-label">Sala de Juegos</span></button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       2. CARTA DE AMOR
+       ============================================================ -->
+    <section id="carta" class="seccion">
+      <h2 class="titulo-seccion">Carta de Amor</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <!-- [EDITAR] Aquí va el texto completo de tu carta -->
+      <div class="carta-papel">
+        <p>Mi amado Dominic,</p>
+        <p>
+          Escribo estas líneas con la tinta invisible del corazón, la que solo
+          tú sabes leer. Hay noches en las que el silencio me susurra tu nombre
+          y descubro, una vez más, que el destino fue generoso al cruzar nuestros
+          caminos. Desde aquél 27 de enero, el mundo se tiñó de un carmesí
+          suave, del color de los atardeceres que compartimos sin prisa.
+        </p>
+        <p>
+          No sé si merezco toda la luz que me das, pero prometo cuidarla como
+          se cuida la llama de una vela en una noche de invierno: con manos
+          temblorosas pero fieles. Te amo con la constancia de las estrellas
+          antiguas, esas que ya no existen pero cuya luz aún nos alcanza.
+        </p>
+        <p>
+          Este códice es mi manera de decirte que no olvido nada: ni tus risas
+          imprevistas, ni tus silencios honestos, ni la forma en que tus ojos
+          cambian de color cuando hablas de lo que amas. Todo lo guardo. Todo.
+        </p>
+        <p class="carta-firma">Con todo lo que soy,<br><span>Kevin</span></p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       3. COSAS QUE ADMIRO DE TI
+       ============================================================ -->
+    <section id="admiracion" class="seccion">
+      <h2 class="titulo-seccion">Cosas Que Admiro de Ti</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <div class="tarjetas-grid">
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA ADMIRACIÓN -->
+        <article class="tarjeta">
+          <h3>Tu Honestidad</h3>
+          <p>Nunca temes decir la verdad, incluso cuando duele. Esa valentía me enseña a ser mejor.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Tu Creatividad</h3>
+          <p>Transformas lo ordinario en arte. Cada idea tuya es una chispa que ilumina el día.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Tu Paciencia</h3>
+          <p>Esperas, escuchas, comprendes. En un mundo apresurado, tú eres mi pausa favorita.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Tu Fuerza</h3>
+          <p>Te levantas cuantas veces haga falta. Admiro tu coraje silencioso más de lo que digo.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Tu Sensibilidad</h3>
+          <p>Sientes el mundo con profundidad. Tu corazón atento es mi refugio.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Tu Inteligencia</h3>
+          <p>Tu mente brillante me desafía a crecer cada día. Nunca dejo de aprender de ti.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       4. RAZONES PARA AMARTE
+       ============================================================ -->
+    <section id="razones" class="seccion">
+      <h2 class="titulo-seccion">Razones Para Amarte</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <ol class="lista-razones">
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA RAZÓN -->
+        <li>Porque tu sonrisa es el amanecer que elijo cada mañana.</li>
+        <li>Porque me conoces mejor de lo que me conozco yo mismo.</li>
+        <li>Porque tu risa es mi canción favorita, aun cuando desafina.</li>
+        <li>Porque sostienes mis miedos como si fueran mariposas frágiles.</li>
+        <li>Porque en tus brazos el tiempo pierde su prisa.</li>
+        <li>Porque celebras mis victorias como si fueran tuyas.</li>
+        <li>Porque amas mis defectos con la misma devoción que mis virtudes.</li>
+        <li>Porque tu voz al final del día me devuelve la calma.</li>
+        <li>Porque sueñas conmigo en un futuro que aún no existe.</li>
+        <li>Porque, simplemente, eres tú.</li>
+      </ol>
+    </section>
+
+    <!-- ============================================================
+       5. COSAS QUE NUNCA QUIERO OLVIDAR
+       ============================================================ -->
+    <section id="olvidar" class="seccion">
+      <h2 class="titulo-seccion">Cosas Que Nunca Quiero Olvidar</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <ul class="lista-recuerdos-larga">
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UN RECUERDO -->
+        <li>La primera vez que dijiste mi nombre y sentí que el mundo se detenía.</li>
+        <li>El momento exacto en que supe que te amaba.</li>
+        <li>Tu mano buscando la mía en medio de una multitud.</li>
+        <li>El olor a café y lluvia de aquella tarde de invierno.</li>
+        <li>Tu risa cuando le contaste ese chiste absurdo.</li>
+        <li>La promesa susurrada bajo las estrellas, sin testigos.</li>
+        <li>El baile improvisado en la cocina, sin música, solo nosotros.</li>
+        <li>Cómo miraste el mar como si fuera por primera vez.</li>
+        <li>Tu voz dormida diciéndome "quédate".</li>
+        <li>Cada "te amo" que aún resuena en mi pecho.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+       6. RECUERDOS ESPECIALES (ACORDEÓN)
+       ============================================================ -->
+    <section id="recuerdos" class="seccion">
+      <h2 class="titulo-seccion">Recuerdos Especiales</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <div class="acordeon">
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UN RECUERDO -->
+        <div class="acordeon-item">
+          <button class="acordeon-titulo">El día que nos conocimos <span class="acordeon-signo">+</span></button>
+          <div class="acordeon-contenido">
+            <p>Un 27 de enero, el universo decidió que nuestros caminos se cruzaran. Lo que comenzó como un encuentro casual se convirtió en el principio de todo.</p>
+          </div>
+        </div>
+        <div class="acordeon-item">
+          <button class="acordeon-titulo">Nuestra primera cita <span class="acordeon-signo">+</span></button>
+          <div class="acordeon-contenido">
+            <p>Café, conversación que no terminaba y la sensación de que habíamos estado juntos toda la vida. Ninguno quería que llegara la hora de despedirse.</p>
+          </div>
+        </div>
+        <div class="acordeon-item">
+          <button class="acordeon-titulo">El primer "te amo" <span class="acordeon-signo">+</span></button>
+          <div class="acordeon-contenido">
+            <p>Salió sin plan, sin ensayo, tan honesto que dolió un poco. Lo dijiste tú primero y el mundo entero pareció inclinarse ante nosotros.</p>
+          </div>
+        </div>
+        <div class="acordeon-item">
+          <button class="acordeon-titulo">Aquel viaje inesperado <span class="acordeon-signo">+</span></button>
+          <div class="acordeon-contenido">
+            <p>Maletas hechas en una hora, un mapa improvisado y risas que se escapaban por las ventanas. Fue el viaje más imperfecto y más perfecto a la vez.</p>
+          </div>
+        </div>
+        <div class="acordeon-item">
+          <button class="acordeon-titulo">La noche de las estrellas <span class="acordeon-signo">+</span></button>
+          <div class="acordeon-contenido">
+            <p>Tumbados en la hierba, contando constelaciones que probablemente inventamos. Esa noche juramos no soltarnos nunca.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       7. LOGROS JUNTOS
+       ============================================================ -->
+    <section id="logros" class="seccion">
+      <h2 class="titulo-seccion">Logros Juntos</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <div class="timeline">
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UN LOGRO -->
+        <div class="timeline-item">
+          <div class="timeline-punto"></div>
+          <div class="timeline-contenido">
+            <h3>Nuestro primer proyecto</h3>
+            <p>Construimos algo desde cero, juntos. Aprendimos a ser equipo antes que pareja.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-punto"></div>
+          <div class="timeline-contenido">
+            <h3>Superar nuestra primera tormenta</h3>
+            <p>Las dificultades no nos separaron: nos pulieron. Salimos más fuertes y más unidos.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-punto"></div>
+          <div class="timeline-contenido">
+            <h3>Crear nuestras tradiciones</h3>
+            <p>Rituales pequeños que solo nosotros entendemos. Un idioma secreto de gestos.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-punto"></div>
+          <div class="timeline-contenido">
+            <h3>Aprender a comunicarnos</h3>
+            <p>Pasamos de suposiciones a verdades. Cada conversación honesta fue una victoria.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-punto"></div>
+          <div class="timeline-contenido">
+            <h3>Crecer sin alejarnos</h3>
+            <p>Cambiaste, yo cambié, y aun así seguimos eligiéndonos cada día.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       8. AGRADECIMIENTOS
+       ============================================================ -->
+    <section id="agradecimientos" class="seccion">
+      <h2 class="titulo-seccion">Agradecimientos</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <div class="tarjetas-grid">
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UN AGRADECIMIENTO -->
+        <article class="tarjeta">
+          <h3>A ti, Dominic</h3>
+          <p>Por existir. Por elegirme. Por quedarte. Todo lo bueno en mi vida tiene tu firma.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Al destino</h3>
+          <p>Por sincronizar el momento justo para que nos encontráramos.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>A quienes nos apoyan</h3>
+          <p>Familia y amigos que vieron en nosotros algo digno de celebrar.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>A las dificultades</h3>
+          <p>Gracias por enseñarnos que el amor también se forja en el fuego.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>A las pequeñas cosas</h3>
+          <p>Un café, un abrazo, un mensaje a mitad del día. Gracias por sostener lo grande.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Al tiempo</h3>
+          <p>Por darnos espacio para crecer y memoria para no olvidar.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       9. PLANES A FUTURO
+       ============================================================ -->
+    <section id="futuro" class="seccion">
+      <h2 class="titulo-seccion">Planes a Futuro</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <div class="planes-grid">
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UN PLAN -->
+        <article class="plan-card">
+          <span class="plan-numero">I</span>
+          <h3>Viajar el mundo contigo</h3>
+          <p>Recorrer ciudades antiguas, perderemos en callejones y volveremos siempre con historias nuevas.</p>
+        </article>
+        <article class="plan-card">
+          <span class="plan-numero">II</span>
+          <h3>Construir nuestro hogar</h3>
+          <p>Un lugar que huela a nosotros, con rincones para leer y ventanas para soñar.</p>
+        </article>
+        <article class="plan-card">
+          <span class="plan-numero">III</span>
+          <h3>Aprender algo nuevo juntos</h3>
+          <p>Un idioma, un instrumento, una receta. Lo que sea, mientras sea de a dos.</p>
+        </article>
+        <article class="plan-card">
+          <span class="plan-numero">IV</span>
+          <h3>Cumplir nuestras promesas</h3>
+          <p>Cada palabra dicha al oído tendrá su día. No habrá juramento vacío entre nosotros.</p>
+        </article>
+        <article class="plan-card">
+          <span class="plan-numero">V</span>
+          <h3>Envejecer tomados de la mano</h3>
+          <p>Llegar a viejos con arrugas que cuenten nuestra historia y risas que aún sorprendan.</p>
+        </article>
+        <article class="plan-card">
+          <span class="plan-numero">VI</span>
+          <h3>Seguir eligiéndonos</h3>
+          <p>Porque el amor no es un solo sí: es mil veces sí, uno por cada mañana.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       10. SALIDAS JUNTOS
+       ============================================================ -->
+    <section id="salidas" class="seccion">
+      <h2 class="titulo-seccion">Salidas Juntos</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <div class="salidas-grid">
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA SALIDA -->
+        <article class="salida-card">
+          <div class="salida-icono">✦</div>
+          <h3>Café de media tarde</h3>
+          <p>Nuestro ritual. Una taza humeante y conversaciones que se alargan hasta el anochecer.</p>
+        </article>
+        <article class="salida-card">
+          <div class="salida-icono">▶</div>
+          <h3>Noches de cine</h3>
+          <p>Películas a media luz, tu cabeza en mi hombro y comentarios susurrados durante las escenas.</p>
+        </article>
+        <article class="salida-card">
+          <div class="salida-icono">✧</div>
+          <h3>Paseos nocturnos</h3>
+          <p>Callejones tranquilos, manos entrelazadas y el cielo como único techo.</p>
+        </article>
+        <article class="salida-card">
+          <div class="salida-icono">✷</div>
+          <h3>Aventuras al aire libre</h3>
+          <p>Senderos, montañas y ríos. Te amo tanto en la ciudad como fuera de ella.</p>
+        </article>
+        <article class="salida-card">
+          <div class="salida-icono">❖</div>
+          <h3>Cenas improvisadas</h3>
+          <p>Lugares nuevos por descubrir, sabores por compartir y postres que siempre pedimos a medias.</p>
+        </article>
+        <article class="salida-card">
+          <div class="salida-icono">✶</div>
+          <h3>Museos y exposiciones</h3>
+          <p>Arte que nos hace pensar, obras que nos hacen discutir y piezas que recordamos por años.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       11. PAREJAS A LAS QUE NOS PARECEMOS
+       ============================================================ -->
+    <section id="parejas" class="seccion">
+      <h2 class="titulo-seccion">Parejas a las Que Nos Parecemos</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <div class="parejas-grid">
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA PAREJA -->
+        <article class="pareja-card">
+          <h3>Elizabeth Bennet & Mr. Darcy</h3>
+          <p>Orgullo, prejuicios y, al final, la certeza de que estábamos hechos el uno para el otro.</p>
+        </article>
+        <article class="pareja-card">
+          <h3>Orlando & Rosalind</h3>
+          <p>Amor disfrazado de amistad hasta que la verdad no pudo esconderse más.</p>
+        </article>
+        <article class="pareja-card">
+          <h3>Edward & Bella</h3>
+          <p>Un amor que desafía lo imposible y se elige por encima de todo lo demás.</p>
+        </article>
+        <article class="pareja-card">
+          <h3>Jane Eyre & Mr. Rochester</h3>
+          <p>Dos almas que se reconocen en la tormenta y se sostienen cuando el mundo se derrumba.</p>
+        </article>
+        <article class="pareja-card">
+          <h3>Jack & Rose</h3>
+          <p>Un instante bastó para cambiarlo todo. Nosotros tuvimos ese instante, y no lo soltamos.</p>
+        </article>
+        <article class="pareja-card">
+          <h3>Gomez & Morticia Addams</h3>
+          <p>Apasionados, leales y un poco extraños. Nos amamos con una intensidad que asusta a los demás.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       12. FOTOS (con etiquetas <img> directamente en el HTML)
+       PARA AÑADIR UNA FOTO:
+       1. Guarda la imagen en la carpeta "fotos" del repositorio
+       2. Copia este bloque
+       3. Cambia "fotos/mi-foto.jpg" por el nombre de tu archivo
+       4. Escribe la descripción
+       ============================================================ -->
+    <section id="fotos" class="seccion">
+      <h2 class="titulo-seccion">Galería de Fotos</h2>
+      <div class="ornamento-separador">❦</div>
+      <p class="seccion-intro">Nuestros momentos inmortalizados en imágenes.</p>
+
+      <div class="galeria-fotos-grid">
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA FOTO -->
+        <div class="foto-card">
+          <img src="fotos/ejemplo-foto.jpg" alt="Descripción de la foto" loading="lazy">
+          <p class="foto-desc">Escribe aquí la descripción de esta foto.</p>
+        </div>
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA FOTO -->
+        <div class="foto-card">
+          <img src="fotos/ejemplo-foto2.jpg" alt="Descripción" loading="lazy">
+          <p class="foto-desc">Otra descripción.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+       13. VIDEOS (con etiquetas <video> directamente en el HTML)
+       PARA AÑADIR UN VIDEO:
+       1. Guarda el video en la carpeta "videos" del repositorio
+       2. Copia este bloque
+       3. Cambia "videos/mi-video.mp4" por el nombre de tu archivo
+       4. Los videos se reproducen SIN AUDIO automáticamente
+       ============================================================ -->
+    <section id="videos" class="seccion">
+      <h2 class="titulo-seccion">Galería de Videos</h2>
+      <div class="ornamento-separador">❦</div>
+      <p class="seccion-intro">Nuestros recuerdos en movimiento, siempre sin audio.</p>
+
+      <div class="galeria-videos-grid">
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UN VIDEO -->
+        <div class="video-card">
+          <video muted playsinline preload="metadata" controls>
+            <source src="videos/ejemplo-video.mp4" type="video/mp4">
+          </video>
+          <p class="video-desc">Escribe aquí la descripción de este video.</p>
+        </div>
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UN VIDEO -->
+        <div class="video-card">
+          <video muted playsinline preload="metadata" controls>
+            <source src="videos/ejemplo-video2.mp4" type="video/mp4">
+          </video>
+          <p class="video-desc">Otra descripción.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       14. CANCIONES (Spotify via oEmbed — solo copia el enlace)
+       PARA AÑADIR UNA CANCIÓN:
+       1. Ve a Spotify, busca la canción
+       2. Clic derecho → Copiar enlace de la canción
+       3. Pega el enlace completo aquí abajo donde dice PEGA_AQUI_EL_ENLACE
+       4. Escribe el título y la dedicatoria
+       5. ¡Listo! La portada, el reproductor y el botón aparecen automáticamente
+       ============================================================ -->
+    <section id="spotify" class="seccion">
+      <h2 class="titulo-seccion">Canciones Que Me Recuerdan a Ti</h2>
+      <div class="ornamento-separador">❦</div>
+      <p class="seccion-intro">
+        Pulsa ▶ para escuchar un fragmento. Clic en "Abrir en Spotify" para la canción completa.
+      </p>
+      <div class="spotify-grid" id="spotify-grid">
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA CANCIÓN -->
+        <!-- Solo cambia el enlace y los textos -->
+        <div class="cancion-card"
+             data-spotify="https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT">
+          <p class="cancion-titulo">Never Tear Us Apart — INXS</p>
+          <p class="cancion-dedicatoria">Porque nada podría separarnos.</p>
+        </div>
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA CANCIÓN -->
+        <div class="cancion-card"
+             data-spotify="https://open.spotify.com/track/3MRtBqYZPjqcmQI3Hfi5EW">
+          <p class="cancion-titulo">Just Like Heaven — The Cure</p>
+          <p class="cancion-dedicatoria">Estar contigo es rozar el cielo.</p>
+        </div>
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA CANCIÓN -->
+        <div class="cancion-card"
+             data-spotify="https://open.spotify.com/track/0eGsygTp906u18L0Oimnem">
+          <p class="cancion-titulo">Maps — Yeah Yeah Yeahs</p>
+          <p class="cancion-dedicatoria">Te seguiría a cualquier parte.</p>
+        </div>
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA CANCIÓN -->
+        <div class="cancion-card"
+             data-spotify="https://open.spotify.com/track/7qiFfPXorgmqnm3nSe9J0G">
+          <p class="cancion-titulo">Lover — Taylor Swift</p>
+          <p class="cancion-dedicatoria">Si pudiera elegir un nombre, sería este.</p>
+        </div>
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA CANCIÓN -->
+        <div class="cancion-card"
+             data-spotify="https://open.spotify.com/track/1I4LZlf1oZUqOhcwHuFzoa">
+          <p class="cancion-titulo">Can't Help Falling in Love — Elvis Presley</p>
+          <p class="cancion-dedicatoria">Me enamoré sin poder evitarlo.</p>
+        </div>
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA CANCIÓN -->
+        <div class="cancion-card"
+             data-spotify="https://open.spotify.com/track/7ouMYWpwJ4BjHq4hU0hUWk">
+          <p class="cancion-titulo">Knocking on Heaven's Door — Bob Dylan</p>
+          <p class="cancion-dedicatoria">Cada vez que estoy contigo, toco el cielo.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+       15. TIEMPO JUNTOS (contador desde 27/01/2026)
+       ============================================================ -->
+    <section id="tiempo" class="seccion">
+      <h2 class="titulo-seccion">Tiempo Juntos</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <p class="seccion-intro">Desde el 27 de enero de 2026, contamos cada instante a tu lado.</p>
+
+      <!-- [EDITAR] Si quieres cambiar la fecha inicial, modifica FECHA_INICIO en app.js -->
+      <div class="contador">
+        <div class="contador-bloque">
+          <span id="contador-anios" class="contador-num">0</span>
+          <span class="contador-label">Años</span>
+        </div>
+        <div class="contador-bloque">
+          <span id="contador-meses" class="contador-num">0</span>
+          <span class="contador-label">Meses</span>
+        </div>
+        <div class="contador-bloque">
+          <span id="contador-dias" class="contador-num">0</span>
+          <span class="contador-label">Días</span>
+        </div>
+        <div class="contador-bloque">
+          <span id="contador-horas" class="contador-num">0</span>
+          <span class="contador-label">Horas</span>
+        </div>
+        <div class="contador-bloque">
+          <span id="contador-minutos" class="contador-num">0</span>
+          <span class="contador-label">Minutos</span>
+        </div>
+        <div class="contador-bloque">
+          <span id="contador-segundos" class="contador-num">0</span>
+          <span class="contador-label">Segundos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       16. TABLA PERIÓDICA DEL AMOR (118 elementos)
+       Los elementos se generan desde app.js para mantener orden.
+       Al hacer clic en un elemento se muestra su nombre y descripción.
+       ============================================================ -->
+    <section id="tabla" class="seccion">
+      <h2 class="titulo-seccion">Tabla Periódica del Amor</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <p class="seccion-intro">
+        118 elementos que componen nuestro universo. Toca cada uno para
+        descubrir su significado secreto.
+      </p>
+
+      <div id="tabla-periodica" class="tabla-periodica">
+        <!-- Generada por app.js -->
+      </div>
+
+      <!-- Modal de detalle del elemento -->
+      <div id="elemento-modal" class="modal" hidden>
+        <div class="modal-contenido elemento-modal-card">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <button class="modal-cerrar" id="elemento-cerrar" aria-label="Cerrar">×</button>
+          <div class="elemento-modal-deco-top">❦</div>
+          <div class="elemento-numero" id="elemento-numero"></div>
+          <div class="elemento-simbolo" id="elemento-simbolo"></div>
+          <h3 class="elemento-nombre" id="elemento-nombre"></h3>
+          <div class="elemento-modal-separador">✦ ❦ ✦</div>
+          <p class="elemento-desc" id="elemento-desc"></p>
+          <div class="elemento-modal-deco-bottom">❦</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       17. CONSTELACIONES ANIMADAS
+       Canvas con 300+ estrellas, 5 constelaciones reales, estrellas
+       fugaces, nebulosas carmesí, parallax y clic en estrellas.
+       ============================================================ -->
+    <section id="constelaciones" class="seccion seccion-cielo">
+      <h2 class="titulo-seccion">Nuestro Cielo</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <p class="seccion-intro">
+        El cielo que nos cobija cada noche. Mueve el cursor para sentir la
+        profundidad del cosmos. Toca una estrella brillante para descubrir su secreto.
+      </p>
+
+      <div class="cielo-contenedor">
+        <canvas id="cielo-canvas"></canvas>
+        <div id="estrella-info" class="estrella-info" hidden></div>
+      </div>
+
+      <!-- Leyenda de constelaciones -->
+      <div class="constelaciones-leyenda">
+        <span class="leyenda-item">★ Orión</span>
+        <span class="leyenda-item">★ Osa Mayor</span>
+        <span class="leyenda-item">★ Casiopea</span>
+        <span class="leyenda-item">★ Cruz del Sur</span>
+        <span class="leyenda-item">★ Lyra</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       18. CELEBRACIONES IMPORTANTES
+       ============================================================ -->
+    <section id="celebraciones" class="seccion">
+      <h2 class="titulo-seccion">Celebraciones Importantes</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <div class="celebraciones-grid">
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA CELEBRACIÓN -->
+        <article class="celebracion-card">
+          <div class="celebracion-fecha">27 de Enero</div>
+          <h3>Nuestro Aniversario</h3>
+          <p>El día que el universo nos juntó. El inicio de todo lo que somos.</p>
+        </article>
+        <article class="celebracion-card">
+          <div class="celebracion-fecha">14 de Febrero</div>
+          <h3>San Valentín</h3>
+          <p>Porque cada día es nuestro, pero este lo celebramos con doble cariño.</p>
+        </article>
+        <article class="celebracion-card">
+          <div class="celebracion-fecha">Anual</div>
+          <h3>Cumpleaños de Dominic</h3>
+          <p>El día que el mundo recibió su mejor regalo: tú.</p>
+        </article>
+        <article class="celebracion-card">
+          <div class="celebracion-fecha">Anual</div>
+          <h3>Cumpleaños de Kevin</h3>
+          <p>El día que empezó el camino que me llevaría hasta ti.</p>
+        </article>
+        <article class="celebracion-card">
+          <div class="celebracion-fecha">Cada mes</div>
+          <h3>Nuestro Mesversario</h3>
+          <p>Un mes más eligiéndonos. Pequeñas victorias que suman un año.</p>
+        </article>
+        <article class="celebracion-card">
+          <div class="celebracion-fecha">31 de Diciembre</div>
+          <h3>Fin de Año Juntos</h3>
+          <p>Cerramos el año de la mano y abrimos el siguiente con un mismo deseo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       19. SORPRESAS (links externos: Canva, YouTube, Spotify, Google Docs, etc.)
+       PARA AÑADIR UNA SORPRESA:
+       1. Copia este bloque
+       2. Cambia data-link por tu enlace real
+       3. Cambia data-plataforma por el nombre (Canva, YouTube, etc.)
+       4. Escribe el título y la descripción
+       5. La vista previa y el botón "Abrir" aparecen automáticamente
+       ============================================================ -->
+    <section id="sorpresas" class="seccion">
+      <h2 class="titulo-seccion">Sorpresas Para Ti</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <p class="seccion-intro">Pequeños regalos escondidos en otros rincones. Ábrelos cuando quieras sonreír.</p>
+
+      <div class="sorpresas-grid">
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA SORPRESA -->
+        <div class="sorpresa-card" data-link="https://www.canva.com" data-plataforma="Canva">
+          <span class="sorpresa-emoji">✶</span>
+          <h3>Tarjeta en Canva</h3>
+          <p>Una tarjeta visual hecha solo para ti.</p>
+        </div>
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA SORPRESA -->
+        <div class="sorpresa-card" data-link="https://www.youtube.com" data-plataforma="YouTube">
+          <span class="sorpresa-emoji">▶</span>
+          <h3>Video Sorpresa</h3>
+          <p>Un pequeño video que guardé para ti.</p>
+        </div>
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA SORPRESA -->
+        <div class="sorpresa-card" data-link="https://open.spotify.com" data-plataforma="Spotify">
+          <span class="sorpresa-emoji">♬</span>
+          <h3>Playlist Secreta</h3>
+          <p>Nuestra banda sonora completa.</p>
+        </div>
+
+        <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA SORPRESA -->
+        <div class="sorpresa-card" data-link="https://docs.google.com" data-plataforma="Google Docs">
+          <span class="sorpresa-emoji">❡</span>
+          <h3>Carta Extendida</h3>
+          <p>Una carta más larga que no cupo aquí.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       20. SALA DE JUEGOS (15+ juegos)
+       Selecciona un juego en el menú y aparecerá en el panel.
+       ============================================================ -->
+    <section id="juegos" class="seccion">
+      <h2 class="titulo-seccion">Sala de Juegos</h2>
+      <div class="ornamento-separador">❦</div>
+
+      <p class="seccion-intro">Quince juegos para que nunca dejes de jugar conmigo. Elige uno:</p>
+
+      <!-- Menú de juegos -->
+      <div class="juegos-menu" id="juegos-menu">
+        <button class="juego-btn" data-juego="memoria">🃏 Memoria</button>
+        <button class="juego-btn" data-juego="buscaminas">💣 Buscaminas</button>
+        <button class="juego-btn" data-juego="laberinto">🌀 Laberinto</button>
+        <button class="juego-btn" data-juego="tresenraya">⭕ Tres en Raya</button>
+        <button class="juego-btn" data-juego="quiz">❤️ Quiz de Amor</button>
+        <button class="juego-btn" data-juego="ahorcado">🪢 Ahorcado</button>
+        <button class="juego-btn" data-juego="dado">🎲 Dado de la Verdad</button>
+        <button class="juego-btn" data-juego="ppt">✊ Piedra Papel Tijera</button>
+        <button class="juego-btn" data-juego="ruleta">🎡 Ruleta de Retos</button>
+        <button class="juego-btn" data-juego="conecta4">🔴 Conecta 4</button>
+        <button class="juego-btn" data-juego="simon">🎵 Simón Dice</button>
+        <button class="juego-btn" data-juego="adivina">🔮 Adivina el Número</button>
+        <button class="juego-btn" data-juego="snake">🐍 Serpiente</button>
+        <button class="juego-btn" data-juego="2048">🔢 2048</button>
+        <button class="juego-btn" data-juego="reversi">⚪ Reversi</button>
+      </div>
+
+      <!-- Contenedor donde se renderiza el juego seleccionado -->
+      <div id="juego-contenedor" class="juego-contenedor">
+        <p class="juego-placeholder">Selecciona un juego arriba para empezar a jugar. ❦</p>
+      </div>
+    </section>
+
+    <!-- Pie del códice -->
+    <footer class="pie">
+      <div class="ornamento-separador">❦ ✦ ❦</div>
+      <p>K &amp; D · Nuestro Diario</p>
+      <p>Hecho con amor por Kevin para Dominic · 2026</p>
+    </footer>
+  </main>
+
+  <!-- ============================================================
+       BOTONES FLOTANTES (siempre visibles, abajo a la derecha)
+       ============================================================ -->
+  <button id="btn-mensajes" class="btn-flotante" title="Mensajes de Amor" hidden>♥</button>
+  <button id="btn-corazones" class="btn-flotante btn-flotante-2" title="Lluvia de Corazones" hidden>♡</button>
+
+  <!-- ============================================================
+       MODAL DE MENSAJE DE AMOR
+       ============================================================ -->
+  <div id="mensaje-modal" class="modal" hidden>
+    <div class="modal-contenido modal-amor">
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+      <button class="modal-cerrar" id="mensaje-cerrar" aria-label="Cerrar">×</button>
+      <h2 class="mensaje-titulo">Un mensaje para ti</h2>
+      <p id="mensaje-texto" class="mensaje-texto"></p>
+      <button class="btn-primary" id="mensaje-otro">Otro mensaje ♥</button>
+    </div>
+  </div>
+
+  <!-- Script principal -->
+  <!-- Lightbox para ampliar fotos al hacer clic -->
+  <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Foto ampliada">
+  </div>
+
+  <script src="../JS/javascript.js"></script>
+</body>
+</html> 
