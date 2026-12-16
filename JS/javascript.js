@@ -59,43 +59,53 @@
   // [EDITAR] Preguntas del quiz de amor
   var QUIZ_PREGUNTAS = [
     {
-      q: '¿Qué día empezó nuestro códice?',
-      ops: ['24/12/2025', '27/01/2026', '14/02/2026', '01/01/2026'],
+      q: '¿Cuándo inició nuestra historia?',
+      ops: ['15/09/2025', '27/01/2026', '03/11/2025', '08/12/2025'],
       r: 1
     },
     {
-      q: '¿Cuál es la mejor manera de decir te amo?',
-      ops: ['Con grandes regalos', 'Con palabras vacías', 'Con detalles cotidianos', 'Solo en fechas especiales'],
+      q: '¿Cuál fue nuestra primera salida?',
+      ops: ['Paseo Venecia', 'Metrocentro', 'Multiplaza', 'Plaza Mundo'],
+      r: 0
+    },
+    {
+      q: '¿Cuál fue el primer regalo que te di?',
+      ops: ['Comida', 'Pulsera de corazón compartida', 'Llavero', 'Alex'],
+      r: 3
+    },
+    {
+      q: '¿Cuál fue nuestra primera interacción?',
+      ops: ['Para hacer grupo de crea-j', 'Antes de ensayo', 'El curso de admisión', 'La entrevista de inglés'],
+      r: 1
+    },
+    {
+      q: '¿Cuál fue nuestro primer gesto de amor?',
+      ops: ['Un abrazo', 'Un beso', 'Agarrarnos la mano', 'Una mordida'],
       r: 2
     },
     {
-      q: '¿Qué hace inolvidable un recuerdo?',
-      ops: ['El lugar', 'La persona con quien se comparte', 'El costo', 'La hora exacta'],
-      r: 1
-    },
-    {
-      q: '¿Cuál es el color de este códice?',
-      ops: ['Azul brillante', 'Verde lima', 'Carmesí vino', 'Rosa pastel'],
+      q: '¿Qué es lo más vergonzoso que nos ha pasado?',
+      ops: ['Que Dominic se cayera en las gradas del baño de tercer ciclo', 'Que Kevin le rompiera el pantalón a Dominic', 'Que Kevin vomitara en el Pollo Campero', 'Que se difundiera que Dominic golpea a Kevin'],
       r: 2
     },
     {
-      q: '¿Qué sostiene una relación con el tiempo?',
-      ops: ['La costumbre', 'La comunicación y la elección diaria', 'El silencio', 'La rutina'],
+      q: '¿Cuál ha sido nuestro mayor susto?',
+      ops: ['Que Carlitos nos descubriera', 'Que la Inge casi pusiera código a Dom', 'Casi no poder entrar al colegio cuando nos escapamos', 'El susto de la casi primera vez'],
+      r: 3
+    },
+    {
+      q: '¿Cuál ha sido nuestra salida más cara y bonita?',
+      ops: ['Ir a Metrocentro', 'Cuando salimos en exámenes y fuimos a Plaza Mundo', 'Ir al Espíritu Santo después de examen'],
       r: 1
     },
     {
-      q: '¿Cuántas constelaciones tiene nuestro cielo?',
-      ops: ['3', '5', '7', '12'],
-      r: 1
+      q: '¿Cuál ha sido el lugar donde más hemos ido?',
+      ops: ['Multiplaza', 'Venecia', 'Metrocentro', 'Plaza Mundo'],
+      r: 2
     },
     {
-      q: '¿Qué significa elegir a alguien cada día?',
-      ops: ['Obligación', 'Compromiso consciente y amor renovado', 'Miedo a la soledad', 'Inercia'],
-      r: 1
-    },
-    {
-      q: '¿Qué es un códice?',
-      ops: ['Un juego', 'Un manuscrito antiguo', 'Una canción', 'Un pastel'],
+      q: '¿A qué lugar vamos a parar siempre en las salidas?',
+      ops: ['Prismamoda', 'Siman', 'Bershka', 'Juguetón'],
       r: 1
     }
   ];
@@ -769,7 +779,7 @@
   // fila/columna corresponden a la disposición estándar (1-7 para la tabla,
   // 8 para lantánidos, 9 para actínidos). columna de 1 a 18.
   var ELEMENTOS = [
-    /* TABLA PERIÓDICA DEL AMOR — Todos los elementos reemplazados por conceptos del amor */
+    /* TABLA PERIÓDICA DEL AMOR — Distribución estándar de 18 columnas */
     [1,'Am','Amor','El principio de todo. El elemento del que nacen los demás. Irreducible, eterno, total.',1,1,'nometal'],
     [2,'Un','Unión','El vínculo que nos mantiene unidos sin esfuerzo, presente y eterno.',1,18,'noble'],
     [3,'Be','Beso','Un beso tuyo calma cualquier tormenta. Suaves, cálidos, memorables.',2,1,'metal'],
@@ -779,7 +789,7 @@
     [7,'Pa','Pasión','Invisible pero esencial. La pasión que me quema por dentro sin cesar.',2,15,'nometal'],
     [8,'Vi','Vínculo','Sin tu presencia no respiro. El vínculo que me da aire y vida.',2,16,'nometal'],
     [9,'Te','Ternura','Reacciona con todo, como mi corazón reacciona a cada gesto tuyo.',2,17,'nometal'],
-    [10,'Ri','Risa','Brilla en la oscuridad, como tu risa ilumina mis noches más grises.',1,18,'noble'],
+    [10,'Ri','Risa','Brilla en la oscuridad, como tu risa ilumina mis noches más grises.',2,18,'noble'],
     [11,'Mr','Mirada','Esencial y cotidiana. Las miradas que sostenemos sin decir nada.',3,1,'metal'],
     [12,'Su','Susurro','Brilla blanco intenso, como el primer susurro de te amo que escuché.',3,2,'metal'],
     [13,'Pr','Promesa','Ligero y duradero. Cada promesa que nos hacemos es para siempre.',3,13,'metal'],
@@ -826,68 +836,68 @@
     [54,'Pa','Paz','Inerte pero presente. La paz que nos cobija al final del día.',5,18,'noble'],
     [55,'Be','Bienestar','Suave y dorado, como el bienestar que siento entre tus brazos.',6,1,'metal'],
     [56,'Ba','Bálsamo','Reacciona con agua, como tu amor reacciona y cura mis heridas.',6,2,'metal'],
-    [57,'Lu','Luz','El principio de la luz que trajiste a mi vida. Comienzo de todo lo bueno.',6,3,'lantanido'],
-    [58,'Ce','Certeza','Lo que siento por ti. No hay duda, solo certeza de que eres para mí.',6,4,'lantanido'],
-    [59,'Pr','Principio','El primer principio: amarte. De aquí nace todo lo demás.',6,5,'lantanido'],
-    [60,'Ne','Necesidad','No es desesperación, es necesidad dulce. Te necesito como el aire.',6,6,'lantanido'],
-    [61,'Pm','Premio','Tú eres mi premio. El galardón más grande que la vida me dio.',6,7,'lantanido'],
-    [62,'Sm','Sueño','Te sueño despierto y dormido. Eres mi sueño convertido en realidad.',6,8,'lantanido'],
-    [63,'Eu','Euforia','La euforia que siento al verte después de un día separados.',6,9,'lantanido'],
-    [64,'Gd','Guía','Mi guía en los días oscuros. Tu presencia me orienta siempre.',6,10,'lantanido'],
-    [65,'Tb','Tesoro','Mi tesoro más preciado. No hay riqueza que valga más que tú.',6,11,'lantanido'],
-    [66,'Dy','Día','Cada día tuyo es un regalo. Cada amanecer contigo es sagrado.',6,12,'lantanido'],
-    [67,'Ho','Hogar','Tu pecho es mi hogar. Donde estás tú, ahí estoy en casa.',6,13,'lantanido'],
-    [68,'Er','Eterno','Lo que somos. No tiene fin ni límite. Eterno como las estrellas.',6,14,'lantanido'],
-    [69,'Tm','Tiempo','El tiempo contigo vuela. El tiempo sin ti se arrastra.',6,15,'lantanido'],
-    [70,'Yb','Yo','Mi yo completo solo existe desde que estás en mi vida.',6,16,'lantanido'],
-    [71,'Lu','Luz','La luz que cierra el ciclo. Tú completas todo lo que soy.',6,17,'lantanido'],
-    [72,'Ha','Hálito','Tu hálito en mi cuello. La prueba más viva de que estás aquí.',6,18,'metal'],
-    [73,'Ta','Tacto','Tu tacto en mi piel. El contacto que me serena y me enciende.',6,19,'metaloide'],
-    [74,'Wo','Wonder','Mi wonder, mi maravilla. Lo que más admiro de ti.',6,20,'metaloide'],
-    [75,'Re','Rencor','No existe entre nosotros. Lo que nunca tendrá cabida en este amor.',6,21,'metaloide'],
-    [76,'Os','Osadía','La osadía de amarte sin límites. De entregarte todo sin miedo.',6,22,'metaloide'],
-    [77,'Ir','Irreal','Tan perfecto que parece irreal. Pero eres real, y eres mío.',6,23,'metaloide'],
-    [78,'Pt','Platónico','Lo platónico hecho carne. El ideal que se volvió realidad.',6,24,'metaloide'],
-    [79,'Or','Oro','Vales más que el oro. Eres el metal más precioso de mi vida.',6,25,'metaloide'],
-    [80,'Hg','Hambre','El hambre de ti que nunca se sacia. Siempre quiero más de ti.',6,26,'metaloide'],
-    [81,'Ti','Tibieza','La tibieza de tus manos. El calor suave que me transmite paz.',6,27,'metaloide'],
-    [82,'Pb','Base','La base de todo. Sobre ti construyo mi presente y mi futuro.',6,28,'metaloide'],
-    [83,'Bi','Bisoño','Bisoño me sentí al conocerte. Ahora soy experto en amarte.',6,29,'metaloide'],
-    [84,'Po','Posesión','No te poseo, te elijo. Y me eliges. Esa es nuestra libertad.',6,30,'metaloide'],
-    [85,'At','Atemperar','Atemperas mis días. Calmas mis furias. Equilibras mi vida.',6,31,'metaloide'],
-    [86,'Rn','Raíz','La raíz de todo lo que soy ahora. De ti nace mi mejor versión.',6,32,'metaloide'],
+    [57,'Lu','Luz','El principio de la luz que trajiste a mi vida. Comienzo de todo lo bueno.',8,3,'lantanido'],
+    [58,'Ce','Certeza','Lo que siento por ti. No hay duda, solo certeza de que eres para mí.',8,4,'lantanido'],
+    [59,'Pr','Principio','El primer principio: amarte. De aquí nace todo lo demás.',8,5,'lantanido'],
+    [60,'Ne','Necesidad','No es desesperación, es necesidad dulce. Te necesito como el aire.',8,6,'lantanido'],
+    [61,'Pm','Premio','Tú eres mi premio. El galardón más grande que la vida me dio.',8,7,'lantanido'],
+    [62,'Sm','Sueño','Te sueño despierto y dormido. Eres mi sueño convertido en realidad.',8,8,'lantanido'],
+    [63,'Eu','Euforia','La euforia que siento al verte después de un día separados.',8,9,'lantanido'],
+    [64,'Gd','Guía','Mi guía en los días oscuros. Tu presencia me orienta siempre.',8,10,'lantanido'],
+    [65,'Tb','Tesoro','Mi tesoro más preciado. No hay riqueza que valga más que tú.',8,11,'lantanido'],
+    [66,'Dy','Día','Cada día tuyo es un regalo. Cada amanecer contigo es sagrado.',8,12,'lantanido'],
+    [67,'Ho','Hogar','Tu pecho es mi hogar. Donde estás tú, ahí estoy en casa.',8,13,'lantanido'],
+    [68,'Er','Eterno','Lo que somos. No tiene fin ni límite. Eterno como las estrellas.',8,14,'lantanido'],
+    [69,'Tm','Tiempo','El tiempo contigo vuela. El tiempo sin ti se arrastra.',8,15,'lantanido'],
+    [70,'Yb','Yo','Mi yo completo solo existe desde que estás en mi vida.',8,16,'lantanido'],
+    [71,'Lu','Luz','La luz que cierra el ciclo. Tú completas todo lo que soy.',8,17,'lantanido'],
+    [72,'Ha','Hálito','Tu hálito en mi cuello. La prueba más viva de que estás aquí.',6,4,'metal'],
+    [73,'Ta','Tacto','Tu tacto en mi piel. El contacto que me serena y me enciende.',6,5,'metaloide'],
+    [74,'Wo','Wonder','Mi wonder, mi maravilla. Lo que más admiro de ti.',6,6,'metaloide'],
+    [75,'Re','Rencor','No existe entre nosotros. Lo que nunca tendrá cabida en este amor.',6,7,'metaloide'],
+    [76,'Os','Osadía','La osadía de amarte sin límites. De entregarte todo sin miedo.',6,8,'metaloide'],
+    [77,'Ir','Irreal','Tan perfecto que parece irreal. Pero eres real, y eres mío.',6,9,'metaloide'],
+    [78,'Pt','Platónico','Lo platónico hecho carne. El ideal que se volvió realidad.',6,10,'metaloide'],
+    [79,'Or','Oro','Vales más que el oro. Eres el metal más precioso de mi vida.',6,11,'metaloide'],
+    [80,'Hg','Hambre','El hambre de ti que nunca se sacia. Siempre quiero más de ti.',6,12,'metaloide'],
+    [81,'Ti','Tibieza','La tibieza de tus manos. El calor suave que me transmite paz.',6,13,'metaloide'],
+    [82,'Pb','Base','La base de todo. Sobre ti construyo mi presente y mi futuro.',6,14,'metaloide'],
+    [83,'Bi','Bisoño','Bisoño me sentí al conocerte. Ahora soy experto en amarte.',6,15,'metaloide'],
+    [84,'Po','Posesión','No te poseo, te elijo. Y me eliges. Esa es nuestra libertad.',6,16,'metaloide'],
+    [85,'At','Atemperar','Atemperas mis días. Calmas mis furias. Equilibras mi vida.',6,17,'metaloide'],
+    [86,'Rn','Raíz','La raíz de todo lo que soy ahora. De ti nace mi mejor versión.',6,18,'metaloide'],
     [87,'Fr','Frecuencia','La frecuencia en que vibro. Sintonizo contigo, siempre.',7,1,'metal'],
     [88,'Ra','Radar','Mi radar siempre te encuentra. Te detecto en cualquier multitud.',7,2,'metal'],
-    [89,'Ac','Acierto','El mayor acierto de mi vida fue cruzarme contigo ese día.',7,3,'actinido'],
-    [90,'Th','Teoría','Mi teoría favorita: que estamos hechos el uno para el otro.',7,4,'actinido'],
-    [91,'Pa','Paraíso','Tú eres mi paraíso. Donde estás, ahí está el cielo.',7,5,'actinido'],
-    [92,'Ur','Urge','Me urge verte. Me urge tocarte. Me urge tenerte cerca siempre.',7,6,'actinido'],
-    [93,'Np','Nube','Me tienes en una nube. Floto desde que te amo.',7,7,'actinido'],
-    [94,'Pu','Pulso','El pulso que se acelera. El ritmo que marca tu presencia.',7,8,'actinido'],
-    [95,'Am','Amar','La acción que define mi vida. Te amo, presente y continuo.',7,9,'actinido'],
-    [96,'Cm','Cumbre','La cumbre de mi vida. El punto más alto al que llegué fue a ti.',7,10,'actinido'],
-    [97,'Bk','Brillar','Haces brillar mis días. Sin ti todo era gris, contigo todo irradia.',7,11,'actinido'],
-    [98,'Cf','Calma','Tu calma me salva. En medio del caos, tú eres mi paz.',7,12,'actinido'],
-    [99,'Es','Esencia','La esencia de lo que soy. Sin ti, me disuelvo.',7,13,'actinido'],
-    [100,'Fm','Faro','Mi faro en la noche. Tu luz me guía cuando todo está oscuro.',7,14,'actinido'],
-    [101,'Md','Madrugar','Madrugo por ti. Cada amanecer es una oportunidad de amarte más.',7,15,'actinido'],
-    [102,'No','Noche','La noche es nuestra. Bajo las estrellas te juré amor eterno.',7,16,'actinido'],
-    [103,'Lr','Llorar','Lloré de felicidad al saber que eras mío. Lágrimas de alegría.',7,17,'actinido'],
-    [104,'Rf','Refugio','Mi refugio en el mundo. En tus brazos estoy a salvo.',7,18,'metal'],
-    [105,'Db','Deber','Mi deber más sagrado: hacerte feliz cada día de tu vida.',7,19,'metal'],
-    [106,'Sg','Señal','La señal de que vamos bien. Cada beso es una confirmación.',7,20,'metal'],
-    [107,'Bh','Bálsamo','Tu voz es bálsamo. Cura lo que me duele con solo hablar.',7,21,'metal'],
-    [108,'Hs','Hueso','Hasta los huesos te sienten. El amor me llegó a lo más profundo.',7,22,'metal'],
-    [109,'Mt','Místico','Lo nuestro es místico. No se explica, se siente, se vive.',7,23,'metal'],
-    [110,'Ds','Deseo','El deseo que no se apaga. La llama que arde desde que te vi.',7,24,'metal'],
-    [111,'Rg','Regalo','Eres el regalo más grande. No hay nada que pueda pagar lo que vales.',7,25,'metal'],
-    [112,'Cn','Cielo','Tú eres mi cielo. El azul en que navego, el espacio en que existo.',7,26,'metal'],
-    [113,'Nh','Anhelo','El anhelo de tenerte. La nostalgia cuando no estás cerca.',7,27,'metal'],
-    [114,'Fl','Flecha','La flecha que Cupido clavó. El disparo que me rindió a tus pies.',7,28,'metal'],
-    [115,'Mc','Milagro','Un milagro encontrado. De todos los mundos posibles, el nuestro.',7,29,'metal'],
-    [116,'Lv','Llave','La llave de mi corazón. Solo tú sabes abrir lo más profundo de mí.',7,30,'metaloide'],
-    [117,'Ts','Tesoro','Mi tesoro escondido. Lo más valioso que guardo en mi pecho.',7,31,'nometal'],
-    [118,'Og','Origen','El origen y el final. Cierra el círculo: de ti nací y a ti vuelvo.',7,32,'noble']
+    [89,'Ac','Acierto','El mayor acierto de mi vida fue cruzarme contigo ese día.',9,3,'actinido'],
+    [90,'Th','Teoría','Mi teoría favorita: que estamos hechos el uno para el otro.',9,4,'actinido'],
+    [91,'Pa','Paraíso','Tú eres mi paraíso. Donde estás, ahí está el cielo.',9,5,'actinido'],
+    [92,'Ur','Urge','Me urge verte. Me urge tocarte. Me urge tenerte cerca siempre.',9,6,'actinido'],
+    [93,'Np','Nube','Me tienes en una nube. Floto desde que te amo.',9,7,'actinido'],
+    [94,'Pu','Pulso','El pulso que se acelera. El ritmo que marca tu presencia.',9,8,'actinido'],
+    [95,'Am','Amar','La acción que define mi vida. Te amo, presente y continuo.',9,9,'actinido'],
+    [96,'Cm','Cumbre','La cumbre de mi vida. El punto más alto al que llegué fue a ti.',9,10,'actinido'],
+    [97,'Bk','Brillar','Haces brillar mis días. Sin ti todo era gris, contigo todo irradia.',9,11,'actinido'],
+    [98,'Cf','Calma','Tu calma me salva. En medio del caos, tú eres mi paz.',9,12,'actinido'],
+    [99,'Es','Esencia','La esencia de lo que soy. Sin ti, me disuelvo.',9,13,'actinido'],
+    [100,'Fm','Faro','Mi faro en la noche. Tu luz me guía cuando todo está oscuro.',9,14,'actinido'],
+    [101,'Md','Madrugar','Madrugo por ti. Cada amanecer es una oportunidad de amarte más.',9,15,'actinido'],
+    [102,'No','Noche','La noche es nuestra. Bajo las estrellas te juré amor eterno.',9,16,'actinido'],
+    [103,'Lr','Llorar','Lloré de felicidad al saber que eras mío. Lágrimas de alegría.',9,17,'actinido'],
+    [104,'Rf','Refugio','Mi refugio en el mundo. En tus brazos estoy a salvo.',7,4,'metal'],
+    [105,'Db','Deber','Mi deber más sagrado: hacerte feliz cada día de tu vida.',7,5,'metal'],
+    [106,'Sg','Señal','La señal de que vamos bien. Cada beso es una confirmación.',7,6,'metal'],
+    [107,'Bh','Bálsamo','Tu voz es bálsamo. Cura lo que me duele con solo hablar.',7,7,'metal'],
+    [108,'Hs','Hueso','Hasta los huesos te sienten. El amor me llegó a lo más profundo.',7,8,'metal'],
+    [109,'Mt','Místico','Lo nuestro es místico. No se explica, se siente, se vive.',7,9,'metal'],
+    [110,'Ds','Deseo','El deseo que no se apaga. La llama que arde desde que te vi.',7,10,'metal'],
+    [111,'Rg','Regalo','Eres el regalo más grande. No hay nada que pueda pagar lo que vales.',7,11,'metal'],
+    [112,'Cn','Cielo','Tú eres mi cielo. El azul en que navego, el espacio en que existo.',7,12,'metal'],
+    [113,'Nh','Anhelo','El anhelo de tenerte. La nostalgia cuando no estás cerca.',7,13,'metal'],
+    [114,'Fl','Flecha','La flecha que Cupido clavó. El disparo que me rindió a tus pies.',7,14,'metal'],
+    [115,'Mc','Milagro','Un milagro encontrado. De todos los mundos posibles, el nuestro.',7,15,'metal'],
+    [116,'Lv','Llave','La llave de mi corazón. Solo tú sabes abrir lo más profundo de mí.',7,16,'metaloide'],
+    [117,'Ts','Tesoro','Mi tesoro escondido. Lo más valioso que guardo en mi pecho.',7,17,'nometal'],
+    [118,'Og','Origen','El origen y el final. Cierra el círculo: de ti nací y a ti vuelvo.',7,18,'noble']
   ];
 
   function claseGrupo(g) {
@@ -906,15 +916,13 @@
     var cont = document.getElementById('tabla-periodica');
     if (!cont) return;
     var html = '';
-    // Marcadores de lantánidos/actínidos en la tabla principal
-    html += '<div class="elemento grupo-lantanido" style="grid-row:6;grid-column:3" data-num="57*"><span class="elemento-num">57-71</span><span class="elemento-sim">La-Lu</span></div>';
-    html += '<div class="elemento grupo-actinido" style="grid-row:7;grid-column:3" data-num="89*"><span class="elemento-num">89-103</span><span class="elemento-sim">Ac-Lr</span></div>';
+    // Marcadores de lantánidos/actínidos (col 3 de filas 6 y 7)
+    html += '<div class="elemento-marker grupo-lantanido" style="grid-row:6;grid-column:3" data-num="57*"><span class="elemento-num">57-71</span><span class="elemento-sim">❦</span><span class="elemento-nombre-mini">Lant.</span></div>';
+    html += '<div class="elemento-marker grupo-actinido" style="grid-row:7;grid-column:3" data-num="89*"><span class="elemento-num">89-103</span><span class="elemento-sim">❦</span><span class="elemento-nombre-mini">Actin.</span></div>';
 
-    // Separar elementos reales (≤118) de inventados (>118)
     ELEMENTOS.forEach(function (el) {
       var num = el[0], sim = el[1], nom = el[2], desc = el[3], fila = el[4], col = el[5], grupo = el[6];
-      var claseExtra = num > 118 ? ' elemento-amor' : '';
-      html += '<div class="elemento ' + claseGrupo(grupo) + claseExtra + '" ' +
+      html += '<div class="elemento ' + claseGrupo(grupo) + '" ' +
               'style="grid-row:' + fila + ';grid-column:' + col + '" ' +
               'data-num="' + num + '" data-sim="' + sim + '" data-nom="' + nom + '" data-desc="' + desc.replace(/"/g, '&quot;') + '">' +
               '<span class="elemento-num">' + num + '</span>' +
@@ -925,8 +933,8 @@
 
     cont.innerHTML = html;
 
-    // Modal de detalle
-    var modal = document.getElementById('elemento-modal');
+    // Vista expandida del elemento (flotante, no oculta la tabla)
+    var vista = document.getElementById('elemento-modal');
     var cerrar = document.getElementById('elemento-cerrar');
     var eNum = document.getElementById('elemento-numero');
     var eSim = document.getElementById('elemento-simbolo');
@@ -942,11 +950,12 @@
       eSim.textContent = el.getAttribute('data-sim');
       eNom.textContent = el.getAttribute('data-nom');
       eDesc.textContent = el.getAttribute('data-desc');
-      modal.hidden = false;
+      vista.hidden = false;
     });
-    cerrar.addEventListener('click', function () { modal.hidden = true; });
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) modal.hidden = true;
+    cerrar.addEventListener('click', function () { vista.hidden = true; });
+    // Cerrar con tecla Escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !vista.hidden) vista.hidden = true;
     });
   }
 
@@ -1419,118 +1428,146 @@
     }
   }
 
-  /* LLUVIA DE CORAZONES DESDE LOS LADOS — Más corazones, más llamativo */
+  /* LLUVIA MASIVA DE CORAZONES — Muchos más elementos, más llamativo */
   function explosionCorazones() {
-    var simbolos = ['♥', '♡', '❦', '✦', '❧', '✧', '❀', '❤', '❥', '♥'];
-    var colores = ['#e60000', '#b80000', '#ff3333', '#ff6666', '#ff9999', '#ff0044', '#ffffff', '#ff5555'];
+    var simbolos = ['♥', '♡', '❦', '✦', '❧', '✧', '❀', '❤', '❥', '♥', '❣', '❂'];
+    var colores = ['#e60000', '#b80000', '#ff3333', '#ff6666', '#ff9999', '#ff0044', '#ffffff', '#ff5555', '#ff2222', '#cc0033'];
     var W = window.innerWidth;
     var H = window.innerHeight;
 
-    // Oleada 1: Desde la izquierda
-    for (var i = 0; i < 80; i++) {
+    // Oleada 1: Desde la izquierda (más cantidad)
+    for (var i = 0; i < 120; i++) {
       (function (idx) {
         requestAnimationFrame(function () {
           var c = document.createElement('span');
           c.className = 'corazon-lateral';
           c.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-          c.style.left = '-60px';
+          c.style.left = '-80px';
           c.style.top = (Math.random() * H) + 'px';
           c.style.setProperty('--dir', '1');
-          var size = 16 + Math.random() * 40;
+          var size = 16 + Math.random() * 48;
           c.style.fontSize = size + 'px';
           c.style.color = colores[Math.floor(Math.random() * colores.length)];
-          var dist = W + 120 + Math.random() * 300;
+          var dist = W + 150 + Math.random() * 400;
           c.style.setProperty('--dist', dist + 'px');
-          var arc = -100 - Math.random() * 250;
+          var arc = -120 - Math.random() * 300;
           c.style.setProperty('--arc', arc + 'px');
-          var dur = 2.5 + Math.random() * 2.5;
+          var dur = 2.5 + Math.random() * 3;
           c.style.animationDuration = dur + 's';
-          c.style.animationDelay = (Math.random() * 0.5) + 's';
-          c.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+          c.style.animationDelay = (Math.random() * 0.6) + 's';
+          c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
           document.body.appendChild(c);
-          setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.5) * 1000);
+          setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.8) * 1000);
         });
       })(i);
     }
 
-    // Oleada 2: Desde la derecha
-    for (var i = 0; i < 80; i++) {
+    // Oleada 2: Desde la derecha (más cantidad)
+    for (var i = 0; i < 120; i++) {
       (function (idx) {
         requestAnimationFrame(function () {
           var c = document.createElement('span');
           c.className = 'corazon-lateral';
           c.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-          c.style.right = '-60px';
+          c.style.right = '-80px';
           c.style.top = (Math.random() * H) + 'px';
           c.style.setProperty('--dir', '-1');
-          var size = 16 + Math.random() * 40;
+          var size = 16 + Math.random() * 48;
           c.style.fontSize = size + 'px';
           c.style.color = colores[Math.floor(Math.random() * colores.length)];
-          var dist = W + 120 + Math.random() * 300;
+          var dist = W + 150 + Math.random() * 400;
           c.style.setProperty('--dist', dist + 'px');
-          var arc = -100 - Math.random() * 250;
+          var arc = -120 - Math.random() * 300;
           c.style.setProperty('--arc', arc + 'px');
-          var dur = 2.5 + Math.random() * 2.5;
+          var dur = 2.5 + Math.random() * 3;
           c.style.animationDuration = dur + 's';
-          c.style.animationDelay = (Math.random() * 0.5) + 's';
-          c.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+          c.style.animationDelay = (Math.random() * 0.6) + 's';
+          c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
           document.body.appendChild(c);
-          setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.5) * 1000);
+          setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.8) * 1000);
         });
       })(i);
     }
 
-    // Oleada 3: Subiendo desde abajo
+    // Oleada 3: Subiendo desde abajo (más cantidad)
     setTimeout(function () {
-      for (var i = 0; i < 60; i++) {
+      for (var i = 0; i < 100; i++) {
         (function (idx) {
           requestAnimationFrame(function () {
             var c = document.createElement('span');
             c.className = 'corazon-subida';
             c.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
             c.style.left = Math.random() * W + 'px';
-            c.style.bottom = '-40px';
-            var size = 14 + Math.random() * 30;
+            c.style.bottom = '-50px';
+            var size = 14 + Math.random() * 36;
             c.style.fontSize = size + 'px';
             c.style.color = colores[Math.floor(Math.random() * colores.length)];
-            var dur = 3 + Math.random() * 2.5;
+            var dur = 3 + Math.random() * 3;
             c.style.animationDuration = dur + 's';
-            c.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+            c.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
             document.body.appendChild(c);
-            setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.5) * 1000);
+            setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.8) * 1000);
           });
         })(i);
       }
     }, 200);
 
-    // Oleada 4: Desde las esquinas (diagonal)
+    // Oleada 4: Desde las 4 esquinas (más cantidad)
     setTimeout(function () {
-      for (var i = 0; i < 50; i++) {
+      for (var i = 0; i < 80; i++) {
         (function (idx) {
           requestAnimationFrame(function () {
             var c = document.createElement('span');
             c.className = 'corazon-lateral';
             c.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
             var corner = idx % 4;
-            if (corner === 0) { c.style.left = '-60px'; c.style.top = '-60px'; c.style.setProperty('--dir', '1'); }
-            else if (corner === 1) { c.style.right = '-60px'; c.style.top = '-60px'; c.style.setProperty('--dir', '-1'); }
-            else if (corner === 2) { c.style.left = '-60px'; c.style.bottom = '-60px'; c.style.setProperty('--dir', '1'); }
-            else { c.style.right = '-60px'; c.style.bottom = '-60px'; c.style.setProperty('--dir', '-1'); }
-            var size = 18 + Math.random() * 36;
+            if (corner === 0) { c.style.left = '-80px'; c.style.top = '-80px'; c.style.setProperty('--dir', '1'); }
+            else if (corner === 1) { c.style.right = '-80px'; c.style.top = '-80px'; c.style.setProperty('--dir', '-1'); }
+            else if (corner === 2) { c.style.left = '-80px'; c.style.bottom = '-80px'; c.style.setProperty('--dir', '1'); }
+            else { c.style.right = '-80px'; c.style.bottom = '-80px'; c.style.setProperty('--dir', '-1'); }
+            var size = 18 + Math.random() * 44;
             c.style.fontSize = size + 'px';
             c.style.color = colores[Math.floor(Math.random() * colores.length)];
-            var dist = W * 0.8 + Math.random() * 200;
+            var dist = W * 0.9 + Math.random() * 300;
             c.style.setProperty('--dist', dist + 'px');
-            c.style.setProperty('--arc', (-150 - Math.random() * 200) + 'px');
-            var dur = 3 + Math.random() * 2;
+            c.style.setProperty('--arc', (-180 - Math.random() * 250) + 'px');
+            var dur = 3 + Math.random() * 2.5;
             c.style.animationDuration = dur + 's';
-            c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+            c.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
             document.body.appendChild(c);
-            setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.5) * 1000);
+            setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.8) * 1000);
           });
         })(i);
       }
     }, 400);
+
+    // Oleada 5: Explosión central
+    setTimeout(function () {
+      for (var i = 0; i < 80; i++) {
+        (function (idx) {
+          requestAnimationFrame(function () {
+            var c = document.createElement('span');
+            c.className = 'corazon-lateral';
+            c.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+            c.style.left = (W / 2 - 20) + 'px';
+            c.style.top = (H / 2 - 20) + 'px';
+            var angle = (idx / 80) * Math.PI * 2;
+            var dist = 300 + Math.random() * 500;
+            c.style.setProperty('--dir', '1');
+            c.style.setProperty('--dist', Math.cos(angle) * dist + 'px');
+            c.style.setProperty('--arc', (Math.sin(angle) * dist - 100) + 'px');
+            var size = 20 + Math.random() * 40;
+            c.style.fontSize = size + 'px';
+            c.style.color = colores[Math.floor(Math.random() * colores.length)];
+            var dur = 2.5 + Math.random() * 2;
+            c.style.animationDuration = dur + 's';
+            c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+            document.body.appendChild(c);
+            setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.8) * 1000);
+          });
+        })(i);
+      }
+    }, 600);
   }
 
   /* =========================================================
@@ -2519,7 +2556,7 @@
   function juegoSnake() {
     limpiarContenido();
     marcarActivo('snake');
-    cabeceraJuego('🐍 Serpiente', 'Flechas para mover. Come las ✦ y crece.');
+    cabeceraJuego('〰 Serpiente', 'Flechas para mover. Come las ✦ y crece.');
     var cont = document.getElementById('juego-contenedor');
     var TAM = 18, celda = 20;
     var canvas = document.createElement('canvas');
@@ -2533,10 +2570,11 @@
     var comida = { x: 4, y: 9 };
     var puntos = 0;
     var muerto = false;
+    var iniciado = false;
     var interval = null;
     var info = document.createElement('p');
     info.className = 'juego-info';
-    info.textContent = 'Puntos: 0';
+    info.textContent = 'Presiona "Iniciar" para empezar';
 
     function nuevaComida() {
       var ok = false;
@@ -2550,19 +2588,24 @@
       ctx.fillStyle = '#050204';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       // Comida
-      ctx.fillStyle = '#b8935a';
+      ctx.fillStyle = '#e60000';
       ctx.font = '16px serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('✦', comida.x * celda + celda / 2, comida.y * celda + celda / 2);
       // Serpiente
       serpiente.forEach(function (s, i) {
-        ctx.fillStyle = i === 0 ? '#9a2a2a' : '#6b1a1a';
+        ctx.fillStyle = i === 0 ? '#ff3333' : '#b80000';
         ctx.fillRect(s.x * celda + 1, s.y * celda + 1, celda - 2, celda - 2);
+        // Ojo en la cabeza
+        if (i === 0) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(s.x * celda + 5, s.y * celda + 5, 3, 3);
+        }
       });
     }
     function paso() {
-      if (muerto) return;
+      if (muerto || !iniciado) return;
       dir = colaDir;
       var cabeza = { x: serpiente[0].x + dir.x, y: serpiente[0].y + dir.y };
       if (cabeza.x < 0 || cabeza.x >= TAM || cabeza.y < 0 || cabeza.y >= TAM ||
@@ -2609,11 +2652,24 @@
       });
       controles.appendChild(btn);
     });
+    // Botón de iniciar
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '12px';
+    btnIniciar.addEventListener('click', function () {
+      if (!iniciado && !muerto) {
+        iniciado = true;
+        info.textContent = 'Puntos: 0';
+        interval = setInterval(paso, 150);
+        btnIniciar.style.display = 'none';
+      }
+    });
     cont.appendChild(canvas);
     cont.appendChild(controles);
+    cont.appendChild(btnIniciar);
     nuevaComida();
     dibujar();
-    interval = setInterval(paso, 150);
     JuegoActivo.setLimpiar(function () {
       clearInterval(interval);
       document.removeEventListener('keydown', onKeyDown);
@@ -2624,18 +2680,23 @@
   function juego2048() {
     limpiarContenido();
     marcarActivo('2048');
-    cabeceraJuego('🔢 2048', 'Flechas para mover. Une los números iguales.');
+    cabeceraJuego('▣ 2048', 'Une números iguales para llegar a 2048. Ej: 2+2=4, 4+4=8, 8+8=16...');
     var cont = document.getElementById('juego-contenedor');
     var TAM = 4;
     var tab = [];
     for (var r = 0; r < TAM; r++) { tab[r] = []; for (var c = 0; c < TAM; c++) tab[r][c] = 0; }
     var info = document.createElement('p');
     info.className = 'juego-info';
+    info.textContent = 'Casilla mayor: 0 · Objetivo: 2048';
     var grid = document.createElement('div');
     grid.style.display = 'grid';
-    grid.style.gridTemplateColumns = 'repeat(' + TAM + ', 70px)';
-    grid.style.gap = '6px';
+    grid.style.gridTemplateColumns = 'repeat(' + TAM + ', 80px)';
+    grid.style.gap = '8px';
     grid.style.justifyContent = 'center';
+    grid.style.padding = '10px';
+    grid.style.background = 'rgba(10,3,3,0.6)';
+    grid.style.border = '1px solid var(--color-borde)';
+    grid.style.borderRadius = '10px';
 
     function nuevoCuadrado() {
       var vacios = [];
@@ -2654,6 +2715,7 @@
           var v = tab[r][c];
           cel.className = 'celda-2048' + (v ? ' t2048-' + v : '');
           cel.textContent = v || '';
+          cel.style.animation = v ? 'fadeInUp 0.2s ease' : '';
           grid.appendChild(cel);
           puntos = Math.max(puntos, v);
         }
@@ -2664,7 +2726,6 @@
       var movido = false;
       var suma = 0;
       function procesarFila(fila) {
-        // fila es un array de números (una fila o una columna transformada)
         var nums = fila.filter(function (v) { return v !== 0; });
         for (var i = 0; i < nums.length - 1; i++) {
           if (nums[i] === nums[i + 1]) { nums[i] *= 2; suma += nums[i]; nums[i + 1] = 0; }
@@ -2708,13 +2769,11 @@
       if (movido) {
         nuevoCuadrado();
         render();
-        // Comprueba victoria
         var gana = false;
         for (var i = 0; i < TAM; i++) for (var j = 0; j < TAM; j++) if (tab[i][j] === 2048) gana = true;
         if (gana) {
           info.textContent = '¡Llegaste a 2048! Eres tan brillante como este número. ♥';
         }
-        // Comprueba fin
         var puedeMover = false;
         for (var i2 = 0; i2 < TAM; i2++) {
           for (var j2 = 0; j2 < TAM; j2++) {
@@ -2738,7 +2797,6 @@
       }
     }
     document.addEventListener('keydown', onKeyDown);
-    // Swipe básico en táctil
     var sx = 0, sy = 0;
     grid.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; });
     grid.addEventListener('touchend', function (e) {
@@ -2747,9 +2805,15 @@
       if (Math.abs(dx) > Math.abs(dy)) { if (Math.abs(dx) > 20) mover(dx > 0 ? 'der' : 'izq'); }
       else { if (Math.abs(dy) > 20) mover(dy > 0 ? 'aba' : 'arr'); }
     });
+    // Instrucciones
+    var instr = document.createElement('p');
+    instr.className = 'juego-info';
+    instr.style.fontSize = '0.85rem';
+    instr.style.opacity = '0.7';
+    instr.style.marginTop = '15px';
+    instr.innerHTML = 'Cómo jugar: Usa las flechas ↑ ↓ ← → para mover todas las casillas. Cuando dos casillas con el mismo número se tocan, se fusionan en una sola con la suma.';
     cont.appendChild(info);
     cont.appendChild(grid);
-    // Controles táctiles
     var controles = document.createElement('div');
     controles.style.marginTop = '10px';
     [['↑','arr'],['←','izq'],['↓','aba'],['→','der']].forEach(function (b) {
@@ -2761,6 +2825,7 @@
       controles.appendChild(btn);
     });
     cont.appendChild(controles);
+    cont.appendChild(instr);
     nuevoCuadrado(); nuevoCuadrado();
     render();
     JuegoActivo.setLimpiar(function () { document.removeEventListener('keydown', onKeyDown); });
@@ -2870,6 +2935,783 @@
     render();
   }
 
+  /* --- 12.15 MEMORIA DE PAREJAS --- */
+  function juegoParejas() {
+    limpiarContenido();
+    marcarActivo('parejas');
+    cabeceraJuego('❥ Memoria de Parejas', 'Encuentra las parejas de corazones.');
+    var cont = document.getElementById('juego-contenedor');
+    var simbolos = ['♥', '♡', '❦', '✦', '❧', '✧', '❀', '❤'];
+    var cartas = simbolos.concat(simbolos);
+    // Mezclar
+    for (var i = cartas.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = cartas[i]; cartas[i] = cartas[j]; cartas[j] = tmp;
+    }
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Parejas encontradas: 0/8';
+    var grid = document.createElement('div');
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(4, 70px)';
+    grid.style.gap = '8px';
+    grid.style.justifyContent = 'center';
+    var encontradas = 0;
+    var primera = null;
+    var bloquear = false;
+
+    function render() {
+      grid.innerHTML = '';
+      cartas.forEach(function (c, idx) {
+        var cel = document.createElement('div');
+        cel.className = 'celda memoria-celda pareja-card';
+        cel.style.width = '70px';
+        cel.style.height = '70px';
+        cel.style.fontSize = '2rem';
+        cel.style.display = 'flex';
+        cel.style.alignItems = 'center';
+        cel.style.justifyContent = 'center';
+        cel.style.cursor = 'pointer';
+        cel.style.background = 'linear-gradient(145deg, #2a1818, #160d0d)';
+        cel.style.border = '1px solid #4a0000';
+        cel.style.borderRadius = '8px';
+        cel.style.transition = 'all 0.3s';
+        cel.dataset.idx = idx;
+        cel.dataset.sym = c;
+        cel.textContent = '?';
+        cel.addEventListener('click', function () { voltear(idx); });
+        grid.appendChild(cel);
+      });
+    }
+    function voltear(idx) {
+      if (bloquear) return;
+      var cel = grid.children[idx];
+      if (cel.textContent !== '?') return;
+      cel.textContent = cel.dataset.sym;
+      cel.style.background = 'var(--color-carmesin)';
+      cel.style.color = '#fff';
+      if (!primera) {
+        primera = idx;
+      } else {
+        if (grid.children[primera].dataset.sym === cel.dataset.sym) {
+          encontradas++;
+          info.textContent = 'Parejas encontradas: ' + encontradas + '/8';
+          grid.children[primera].style.opacity = '0.5';
+          cel.style.opacity = '0.5';
+          primera = null;
+          if (encontradas === 8) {
+            info.textContent = '¡Ganaste! Encontraste todas las parejas. ♥';
+            botonReiniciar('↻ Reiniciar', juegoParejas);
+          }
+        } else {
+          bloquear = true;
+          var p = primera;
+          setTimeout(function () {
+            grid.children[p].textContent = '?';
+            grid.children[p].style.background = 'linear-gradient(145deg, #2a1818, #160d0d)';
+            grid.children[p].style.color = '';
+            cel.textContent = '?';
+            cel.style.background = 'linear-gradient(145deg, #2a1818, #160d0d)';
+            cel.style.color = '';
+            primera = null;
+            bloquear = false;
+          }, 800);
+        }
+      }
+    }
+    cont.appendChild(info);
+    cont.appendChild(grid);
+    render();
+  }
+
+  /* --- 12.16 REFLEJOS --- */
+  function juegoReflejos() {
+    limpiarContenido();
+    marcarActivo('reflejos');
+    cabeceraJuego('⚡ Reflejos', 'Toca los corazones lo más rápido que puedas en 20 segundos.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Presiona "Iniciar" para empezar';
+    var area = document.createElement('div');
+    area.style.width = '100%';
+    area.style.maxWidth = '500px';
+    area.style.height = '350px';
+    area.style.margin = '20px auto';
+    area.style.position = 'relative';
+    area.style.background = 'rgba(10,3,3,0.6)';
+    area.style.border = '1px solid var(--color-borde)';
+    area.style.borderRadius = '10px';
+    area.style.overflow = 'hidden';
+    var puntos = 0;
+    var tiempo = 20;
+    var iniciado = false;
+    var interval = null;
+    var spawnInterval = null;
+
+    function spawn() {
+      var corazon = document.createElement('div');
+      corazon.textContent = ['♥', '♡', '❤'][Math.floor(Math.random() * 3)];
+      corazon.style.position = 'absolute';
+      corazon.style.fontSize = (20 + Math.random() * 30) + 'px';
+      corazon.style.color = ['#e60000', '#ff3333', '#b80000'][Math.floor(Math.random() * 3)];
+      corazon.style.left = Math.random() * 85 + '%';
+      corazon.style.top = Math.random() * 85 + '%';
+      corazon.style.cursor = 'pointer';
+      corazon.style.textShadow = '0 0 10px currentColor';
+      corazon.style.transition = 'transform 0.1s';
+      corazon.addEventListener('click', function () {
+        if (corazon.parentNode) {
+          puntos++;
+          info.textContent = 'Puntos: ' + puntos + ' · Tiempo: ' + tiempo + 's';
+          corazon.style.transform = 'scale(2)';
+          corazon.style.opacity = '0';
+          setTimeout(function () { if (corazon.parentNode) corazon.parentNode.removeChild(corazon); }, 100);
+        }
+      });
+      area.appendChild(corazon);
+      setTimeout(function () { if (corazon.parentNode) corazon.parentNode.removeChild(corazon); }, 2000);
+    }
+
+    function iniciar() {
+      if (iniciado) return;
+      iniciado = true;
+      puntos = 0;
+      tiempo = 20;
+      info.textContent = 'Puntos: 0 · Tiempo: 20s';
+      btnIniciar.style.display = 'none';
+      interval = setInterval(function () {
+        tiempo--;
+        info.textContent = 'Puntos: ' + puntos + ' · Tiempo: ' + tiempo + 's';
+        if (tiempo <= 0) {
+          clearInterval(interval);
+          clearInterval(spawnInterval);
+          info.textContent = '¡Fin! Puntos: ' + puntos + '. ¡Buenos reflejos! ♥';
+          botonReiniciar('↻ Reiniciar', juegoReflejos);
+        }
+      }, 1000);
+      spawnInterval = setInterval(spawn, 600);
+      spawn();
+    }
+
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '12px';
+    btnIniciar.addEventListener('click', iniciar);
+
+    cont.appendChild(info);
+    cont.appendChild(area);
+    cont.appendChild(btnIniciar);
+    JuegoActivo.setLimpiar(function () {
+      clearInterval(interval);
+      clearInterval(spawnInterval);
+    });
+  }
+
+  /* --- 12.17 MATEMÁTICA DEL AMOR --- */
+  function juegoMatematicas() {
+    limpiarContenido();
+    marcarActivo('matematicas');
+    cabeceraJuego('✚ Matemática del Amor', 'Resuelve las operaciones lo más rápido que puedas.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Presiona "Iniciar" para empezar';
+    var pregunta = document.createElement('div');
+    pregunta.style.fontSize = '2.5rem';
+    pregunta.style.fontFamily = 'var(--fuente-titulo)';
+    pregunta.style.color = 'var(--color-carmesin-suave)';
+    pregunta.style.textAlign = 'center';
+    pregunta.style.margin = '30px 0';
+    pregunta.style.textShadow = '0 0 15px rgba(184,0,0,0.4)';
+    var inputResp = document.createElement('input');
+    inputResp.type = 'number';
+    inputResp.style.width = '120px';
+    inputResp.style.padding = '10px';
+    inputResp.style.fontSize = '1.5rem';
+    inputResp.style.textAlign = 'center';
+    inputResp.style.background = 'rgba(0,0,0,0.4)';
+    inputResp.style.border = '1px solid var(--color-borde)';
+    inputResp.style.borderRadius = '8px';
+    inputResp.style.color = '#fff';
+    inputResp.style.display = 'block';
+    inputResp.style.margin = '0 auto';
+    inputResp.disabled = true;
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '15px';
+    var puntos = 0;
+    var tiempo = 30;
+    var iniciado = false;
+    var interval = null;
+    var respActual = 0;
+
+    function nuevaPregunta() {
+      var a = Math.floor(Math.random() * 20) + 1;
+      var b = Math.floor(Math.random() * 20) + 1;
+      var op = ['+', '-', '×'][Math.floor(Math.random() * 3)];
+      if (op === '+') respActual = a + b;
+      else if (op === '-') { if (b > a) { var t = a; a = b; b = t; } respActual = a - b; }
+      else { a = Math.floor(Math.random() * 12) + 1; b = Math.floor(Math.random() * 12) + 1; respActual = a * b; }
+      pregunta.textContent = a + ' ' + op + ' ' + b + ' = ?';
+      inputResp.value = '';
+      inputResp.focus();
+    }
+
+    function iniciar() {
+      if (iniciado) return;
+      iniciado = true;
+      puntos = 0;
+      tiempo = 30;
+      btnIniciar.style.display = 'none';
+      inputResp.disabled = false;
+      nuevaPregunta();
+      interval = setInterval(function () {
+        tiempo--;
+        info.textContent = 'Puntos: ' + puntos + ' · Tiempo: ' + tiempo + 's';
+        if (tiempo <= 0) {
+          clearInterval(interval);
+          inputResp.disabled = true;
+          info.textContent = '¡Fin! Puntos: ' + puntos + '. Eres brillante. ♥';
+          botonReiniciar('↻ Reiniciar', juegoMatematicas);
+        }
+      }, 1000);
+    }
+
+    inputResp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && iniciado) {
+        if (parseInt(inputResp.value) === respActual) {
+          puntos++;
+          info.textContent = 'Puntos: ' + puntos + ' · Tiempo: ' + tiempo + 's';
+          nuevaPregunta();
+        } else {
+          inputResp.value = '';
+          inputResp.style.borderColor = '#ff3333';
+          setTimeout(function () { inputResp.style.borderColor = ''; }, 300);
+        }
+      }
+    });
+    btnIniciar.addEventListener('click', iniciar);
+    cont.appendChild(info);
+    cont.appendChild(pregunta);
+    cont.appendChild(inputResp);
+    cont.appendChild(btnIniciar);
+    JuegoActivo.setLimpiar(function () { clearInterval(interval); });
+  }
+
+  /* --- 12.18 ADIVINA LA PALABRA --- */
+  function juegoAdivina2() {
+    limpiarContenido();
+    marcarActivo('adivina2');
+    cabeceraJuego('❦ Adivina la Palabra', 'Adivina la palabra oculta letra por letra. Tienes 6 intentos.');
+    var cont = document.getElementById('juego-contenedor');
+    var palabras = ['AMOR', 'BESO', 'ABRAZO', 'CORAZON', 'PROMESA', 'ETERNIDAD', 'CARIÑO', 'PASION', 'QUERER', 'ROMANCE'];
+    var palabra = palabras[Math.floor(Math.random() * palabras.length)];
+    var intentos = 6;
+    var acertadas = [];
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    var palabraEl = document.createElement('div');
+    palabraEl.style.fontSize = '2.5rem';
+    palabraEl.style.fontFamily = 'var(--fuente-titulo)';
+    palabraEl.style.color = 'var(--color-carmesin-suave)';
+    palabraEl.style.textAlign = 'center';
+    palabraEl.style.margin = '25px 0';
+    palabraEl.style.letterSpacing = '8px';
+    palabraEl.style.textShadow = '0 0 15px rgba(184,0,0,0.4)';
+    var letrasGrid = document.createElement('div');
+    letrasGrid.style.display = 'flex';
+    letrasGrid.style.flexWrap = 'wrap';
+    letrasGrid.style.gap = '6px';
+    letrasGrid.style.justifyContent = 'center';
+    letrasGrid.style.maxWidth = '480px';
+    letrasGrid.style.margin = '0 auto';
+
+    function render() {
+      info.textContent = 'Intentos restantes: ' + intentos;
+      var display = '';
+      for (var i = 0; i < palabra.length; i++) {
+        display += acertadas.indexOf(palabra[i]) !== -1 ? palabra[i] : '_';
+        if (i < palabra.length - 1) display += ' ';
+      }
+      palabraEl.textContent = display;
+      letrasGrid.innerHTML = '';
+      'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach(function (l) {
+        var btn = document.createElement('button');
+        btn.textContent = l;
+        btn.className = 'letra-btn';
+        var usada = acertadas.indexOf(l) !== -1;
+        if (usada) {
+          btn.classList.add('usada');
+          if (palabra.indexOf(l) !== -1) btn.classList.add('acierto');
+          else btn.classList.add('fallo');
+        }
+        btn.addEventListener('click', function () {
+          if (acertadas.indexOf(l) !== -1 || intentos <= 0) return;
+          acertadas.push(l);
+          if (palabra.indexOf(l) === -1) intentos--;
+          render();
+          // Verificar fin
+          var completa = true;
+          for (var i = 0; i < palabra.length; i++) {
+            if (acertadas.indexOf(palabra[i]) === -1) { completa = false; break; }
+          }
+          if (completa) {
+            info.textContent = '¡Ganaste! La palabra era: ' + palabra + '. ♥';
+            letrasGrid.style.pointerEvents = 'none';
+            botonReiniciar('↻ Reiniciar', juegoAdivina2);
+          } else if (intentos <= 0) {
+            info.textContent = 'Perdiste. La palabra era: ' + palabra + '. Te amo igual. ♥';
+            palabraEl.textContent = palabra;
+            letrasGrid.style.pointerEvents = 'none';
+            botonReiniciar('↻ Reiniciar', juegoAdivina2);
+          }
+        });
+        letrasGrid.appendChild(btn);
+      });
+    }
+    cont.appendChild(info);
+    cont.appendChild(palabraEl);
+    cont.appendChild(letrasGrid);
+    render();
+  }
+
+  /* --- 12.19 SECUENCIA DE COLORES --- */
+  function juegoColores() {
+    limpiarContenido();
+    marcarActivo('colores');
+    cabeceraJuego('◈ Secuencia de Colores', 'Memoriza la secuencia de colores que se ilumina.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Presiona "Iniciar" para empezar';
+    var grid = document.createElement('div');
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(2, 120px)';
+    grid.style.gap = '12px';
+    grid.style.justifyContent = 'center';
+    grid.style.margin = '20px 0';
+    var colores = [
+      { nombre: 'rojo', bg: '#8b0000', glow: '#e60000' },
+      { nombre: 'blanco', bg: '#444444', glow: '#ffffff' },
+      { nombre: 'carmesi', bg: '#5a0000', glow: '#ff3333' },
+      { nombre: 'rosa', bg: '#6b1a1a', glow: '#ff6666' }
+    ];
+    var secuencia = [];
+    var input = [];
+    var nivel = 0;
+    var bloquear = true;
+    var botones = [];
+
+    colores.forEach(function (c, i) {
+      var btn = document.createElement('div');
+      btn.style.width = '120px';
+      btn.style.height = '120px';
+      btn.style.background = c.bg;
+      btn.style.borderRadius = '12px';
+      btn.style.cursor = 'pointer';
+      btn.style.transition = 'all 0.2s';
+      btn.style.border = '2px solid rgba(184,0,0,0.4)';
+      btn.addEventListener('click', function () {
+        if (bloquear) return;
+        btn.style.background = c.glow;
+        btn.style.boxShadow = '0 0 30px ' + c.glow;
+        setTimeout(function () {
+          btn.style.background = c.bg;
+          btn.style.boxShadow = '';
+        }, 300);
+        input.push(i);
+        if (input[input.length - 1] !== secuencia[input.length - 1]) {
+          info.textContent = '¡Error! Llegaste al nivel ' + nivel + '. ♥';
+          bloquear = true;
+          botonReiniciar('↻ Reiniciar', juegoColores);
+          return;
+        }
+        if (input.length === secuencia.length) {
+          bloquear = true;
+          setTimeout(function () { siguienteNivel(); }, 600);
+        }
+      });
+      botones.push(btn);
+      grid.appendChild(btn);
+    });
+
+    function iluminar(i) {
+      if (i >= secuencia.length) {
+        bloquear = false;
+        info.textContent = 'Nivel ' + nivel + ' · Tu turno';
+        return;
+      }
+      var idx = secuencia[i];
+      var btn = botones[idx];
+      var c = colores[idx];
+      setTimeout(function () {
+        btn.style.background = c.glow;
+        btn.style.boxShadow = '0 0 30px ' + c.glow;
+        setTimeout(function () {
+          btn.style.background = c.bg;
+          btn.style.boxShadow = '';
+          iluminar(i + 1);
+        }, 400);
+      }, 200);
+    }
+    function siguienteNivel() {
+      input = [];
+      nivel++;
+      secuencia.push(Math.floor(Math.random() * 4));
+      info.textContent = 'Nivel ' + nivel + ' · Observa...';
+      iluminar(0);
+    }
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '12px';
+    btnIniciar.addEventListener('click', function () {
+      if (nivel === 0) {
+        btnIniciar.style.display = 'none';
+        siguienteNivel();
+      }
+    });
+    cont.appendChild(info);
+    cont.appendChild(grid);
+    cont.appendChild(btnIniciar);
+  }
+
+  /* --- 12.20 GATO Y RATÓN --- */
+  function juegoGato() {
+    limpiarContenido();
+    marcarActivo('gato');
+    cabeceraJuego('❂ Gato y Ratón', 'Tú eres el gato (✦). Atrapa al ratón (◈) antes de que escape.');
+    var cont = document.getElementById('juego-contenedor');
+    var TAM = 8;
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Presiona "Iniciar" para empezar';
+    var grid = document.createElement('div');
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(' + TAM + ', 45px)';
+    grid.style.gap = '3px';
+    grid.style.justifyContent = 'center';
+    grid.style.margin = '20px 0';
+    var gato = { x: 0, y: 0 };
+    var raton = { x: TAM - 1, y: TAM - 1 };
+    var movimientos = 0;
+    var maxMov = 30;
+    var iniciado = false;
+    var celdas = [];
+
+    function render() {
+      grid.innerHTML = '';
+      celdas = [];
+      for (var r = 0; r < TAM; r++) {
+        for (var c = 0; c < TAM; c++) {
+          var cel = document.createElement('div');
+          cel.style.width = '45px';
+          cel.style.height = '45px';
+          cel.style.background = 'rgba(20,8,8,0.8)';
+          cel.style.border = '1px solid rgba(74,0,0,0.5)';
+          cel.style.borderRadius = '4px';
+          cel.style.display = 'flex';
+          cel.style.alignItems = 'center';
+          cel.style.justifyContent = 'center';
+          cel.style.fontSize = '1.3rem';
+          cel.style.cursor = 'pointer';
+          if (r === gato.y && c === gato.x) {
+            cel.textContent = '✦';
+            cel.style.color = '#e60000';
+            cel.style.background = 'rgba(139,0,0,0.4)';
+            cel.style.textShadow = '0 0 10px #e60000';
+          } else if (r === raton.y && c === raton.x) {
+            cel.textContent = '◈';
+            cel.style.color = '#ffffff';
+            cel.style.background = 'rgba(60,60,60,0.5)';
+            cel.style.textShadow = '0 0 8px #fff';
+          }
+          (function (rr, cc) {
+            cel.addEventListener('click', function () {
+              if (!iniciado) return;
+              // Mover gato si es adyacente
+              var dx = Math.abs(cc - gato.x);
+                  var dy = Math.abs(rr - gato.y);
+                  if ((dx === 1 && dy === 0) || (dx === 0 && dy === 1)) {
+                    gato.x = cc; gato.y = rr;
+                    movimientos++;
+                    if (gato.x === raton.x && gato.y === raton.y) {
+                      info.textContent = '¡Atrapaste al ratón en ' + movimientos + ' movimientos! ♥';
+                      iniciado = false;
+                      botonReiniciar('↻ Reiniciar', juegoGato);
+                    } else {
+                      moverRaton();
+                      if (movimientos >= maxMov) {
+                        info.textContent = 'Se escapó. Te amo igual. ♥';
+                        iniciado = false;
+                        botonReiniciar('↻ Reiniciar', juegoGato);
+                      } else {
+                        info.textContent = 'Movimientos: ' + movimientos + '/' + maxMov;
+                      }
+                    }
+                    render();
+                  }
+            });
+          })(r, c);
+          celdas.push(cel);
+          grid.appendChild(cel);
+        }
+      }
+    }
+    function moverRaton() {
+      var dirs = [[0,1],[0,-1],[1,0],[-1,0]];
+      var mejores = [];
+      var mejorDist = -1;
+      dirs.forEach(function (d) {
+        var nx = raton.x + d[0];
+        var ny = raton.y + d[1];
+        if (nx >= 0 && nx < TAM && ny >= 0 && ny < TAM && !(nx === gato.x && ny === gato.y)) {
+          var dist = Math.abs(nx - gato.x) + Math.abs(ny - gato.y);
+          if (dist > mejorDist) {
+            mejorDist = dist;
+            mejores = [{ x: nx, y: ny }];
+          } else if (dist === mejorDist) {
+            mejores.push({ x: nx, y: ny });
+          }
+        }
+      });
+      if (mejores.length) {
+        var m = mejores[Math.floor(Math.random() * mejores.length)];
+        raton.x = m.x; raton.y = m.y;
+      }
+    }
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '12px';
+    btnIniciar.addEventListener('click', function () {
+      gato = { x: 0, y: 0 };
+      raton = { x: TAM - 1, y: TAM - 1 };
+      movimientos = 0;
+      iniciado = true;
+      btnIniciar.style.display = 'none';
+      info.textContent = 'Movimientos: 0/' + maxMov;
+      render();
+    });
+    cont.appendChild(info);
+    cont.appendChild(grid);
+    cont.appendChild(btnIniciar);
+    render();
+  }
+
+  /* --- 12.21 ORDENA LOS NÚMEROS --- */
+  function juegoNumeros() {
+    limpiarContenido();
+    marcarActivo('numeros');
+    cabeceraJuego('✧ Ordena los Números', 'Ordena los números de menor a mayor tocándolos en orden.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Toca los números de 1 en adelante';
+    var grid = document.createElement('div');
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(5, 70px)';
+    grid.style.gap = '8px';
+    grid.style.justifyContent = 'center';
+    grid.style.margin = '20px 0';
+    var total = 15;
+    var nums = [];
+    for (var i = 1; i <= total; i++) nums.push(i);
+    // Mezclar
+    for (var j = nums.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = nums[j]; nums[j] = nums[k]; nums[k] = tmp;
+    }
+    var siguiente = 1;
+    var acertados = 0;
+
+    function render() {
+      grid.innerHTML = '';
+      nums.forEach(function (n, idx) {
+        var cel = document.createElement('div');
+        cel.textContent = n;
+        cel.style.width = '70px';
+        cel.style.height = '70px';
+        cel.style.display = 'flex';
+        cel.style.alignItems = 'center';
+        cel.style.justifyContent = 'center';
+        cel.style.fontSize = '1.5rem';
+        cel.style.fontFamily = 'var(--fuente-titulo)';
+        cel.style.fontWeight = '900';
+        cel.style.cursor = 'pointer';
+        cel.style.borderRadius = '8px';
+        cel.style.transition = 'all 0.3s';
+        var pos = nums.indexOf(n);
+        if (n < siguiente) {
+          cel.style.background = 'rgba(139,0,0,0.3)';
+          cel.style.color = 'rgba(255,255,255,0.3)';
+          cel.style.border = '1px solid rgba(74,0,0,0.3)';
+        } else {
+          cel.style.background = 'linear-gradient(145deg, #2a1818, #160d0d)';
+          cel.style.color = 'var(--color-carmesin-suave)';
+          cel.style.border = '1px solid #4a0000';
+          cel.addEventListener('click', function () {
+            if (n === siguiente) {
+              cel.style.background = 'var(--color-carmesin)';
+              cel.style.color = '#fff';
+              cel.style.transform = 'scale(1.2)';
+              cel.style.boxShadow = '0 0 15px rgba(230,0,0,0.6)';
+              siguiente++;
+              acertados++;
+              info.textContent = 'Siguiente: ' + siguiente;
+              if (acertados === total) {
+                info.textContent = '¡Ganaste! Ordenaste todos los números. ♥';
+                botonReiniciar('↻ Reiniciar', juegoNumeros);
+              }
+            } else {
+              cel.style.borderColor = '#ff3333';
+              cel.style.transform = 'scale(0.9)';
+              setTimeout(function () {
+                cel.style.borderColor = '#4a0000';
+                cel.style.transform = '';
+              }, 300);
+            }
+          });
+        }
+        grid.appendChild(cel);
+      });
+    }
+    cont.appendChild(info);
+    cont.appendChild(grid);
+    render();
+  }
+
+  /* --- 12.22 MEMORIA 3D --- */
+  function juegoMemoria3D() {
+    limpiarContenido();
+    marcarActivo('memoria3d');
+    cabeceraJuego('✦ Memoria 3D', 'Memoriza la posición de los corazones. Luego aparecen ocultos.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Presiona "Iniciar" para empezar';
+    var grid = document.createElement('div');
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(4, 80px)';
+    grid.style.gap = '8px';
+    grid.style.justifyContent = 'center';
+    grid.style.margin = '20px 0';
+    var TAM = 16;
+    var corazones = [];
+    var nivel = 1;
+    var visibles = true;
+    var acertados = 0;
+
+    function generarNivel() {
+      var numCorazones = Math.min(3 + nivel, 10);
+      var posiciones = [];
+      while (posiciones.length < numCorazones) {
+        var p = Math.floor(Math.random() * TAM);
+        if (posiciones.indexOf(p) === -1) posiciones.push(p);
+      }
+      corazones = posiciones;
+      acertados = 0;
+    }
+
+    function render() {
+      grid.innerHTML = '';
+      for (var i = 0; i < TAM; i++) {
+        var cel = document.createElement('div');
+        cel.style.width = '80px';
+        cel.style.height = '80px';
+        cel.style.display = 'flex';
+        cel.style.alignItems = 'center';
+        cel.style.justifyContent = 'center';
+        cel.style.fontSize = '2rem';
+        cel.style.borderRadius = '8px';
+        cel.style.transition = 'all 0.3s';
+        cel.style.cursor = visibles ? 'default' : 'pointer';
+        var tieneCorazon = corazones.indexOf(i) !== -1;
+        var yaAcertado = cel.dataset && cel.dataset.acertado === '1';
+        if (visibles) {
+          if (tieneCorazon) {
+            cel.textContent = '♥';
+            cel.style.color = '#e60000';
+            cel.style.background = 'rgba(139,0,0,0.4)';
+            cel.style.border = '1px solid var(--color-carmesin-suave)';
+            cel.style.textShadow = '0 0 10px #e60000';
+            cel.style.boxShadow = '0 0 15px rgba(230,0,0,0.4)';
+          } else {
+            cel.textContent = '';
+            cel.style.background = 'linear-gradient(145deg, #2a1818, #160d0d)';
+            cel.style.border = '1px solid #4a0000';
+          }
+        } else {
+          if (cel.dataset && cel.dataset.acertado === '1') {
+            cel.textContent = '♥';
+            cel.style.color = '#e60000';
+            cel.style.background = 'rgba(139,0,0,0.4)';
+            cel.style.border = '1px solid var(--color-carmesin-suave)';
+            cel.style.textShadow = '0 0 10px #e60000';
+          } else {
+            cel.textContent = '?';
+            cel.style.color = 'rgba(255,255,255,0.3)';
+            cel.style.background = 'linear-gradient(145deg, #2a1818, #160d0d)';
+            cel.style.border = '1px solid #4a0000';
+            (function (idx, celda) {
+              celda.addEventListener('click', function () {
+                if (celda.dataset.acertado === '1') return;
+                if (corazones.indexOf(idx) !== -1) {
+                  celda.dataset.acertado = '1';
+                  celda.textContent = '♥';
+                  celda.style.color = '#e60000';
+                  celda.style.background = 'rgba(139,0,0,0.4)';
+                  celda.style.border = '1px solid var(--color-carmesin-glow)';
+                  celda.style.textShadow = '0 0 10px #e60000';
+                  celda.style.transform = 'scale(1.1)';
+                  acertados++;
+                  if (acertados === corazones.length) {
+                    info.textContent = '¡Nivel ' + nivel + ' completo! ♥';
+                    nivel++;
+                    setTimeout(function () { nuevoNivel(); }, 1000);
+                  }
+                } else {
+                  celda.style.borderColor = '#ff3333';
+                  celda.style.transform = 'scale(0.9)';
+                  setTimeout(function () {
+                    celda.style.borderColor = '#4a0000';
+                    celda.style.transform = '';
+                  }, 300);
+                }
+              });
+            })(i, cel);
+          }
+        }
+        grid.appendChild(cel);
+      }
+    }
+    function nuevoNivel() {
+      generarNivel();
+      visibles = true;
+      info.textContent = 'Nivel ' + nivel + ' · Memoriza...';
+      render();
+      setTimeout(function () {
+        visibles = false;
+        info.textContent = 'Nivel ' + nivel + ' · Toca los corazones';
+        render();
+      }, 2000 + nivel * 500);
+    }
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '12px';
+    btnIniciar.addEventListener('click', function () {
+      btnIniciar.style.display = 'none';
+      nuevoNivel();
+    });
+    cont.appendChild(info);
+    cont.appendChild(grid);
+    cont.appendChild(btnIniciar);
+  }
+
   // Atajo para limpiarContenido (algunas funciones lo usan)
   function limpiarContenido() { limpiarContenedor(); }
 
@@ -2889,7 +3731,14 @@
     adivina: juegoAdivina,
     snake: juegoSnake,
     '2048': juego2048,
-    reversi: juegoReversi
+    parejas: juegoParejas,
+    reflejos: juegoReflejos,
+    matematicas: juegoMatematicas,
+    adivina2: juegoAdivina2,
+    colores: juegoColores,
+    gato: juegoGato,
+    numeros: juegoNumeros,
+    memoria3d: juegoMemoria3D
   };
 
   function initJuegos() {

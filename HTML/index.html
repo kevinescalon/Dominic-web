@@ -719,20 +719,13 @@
         <!-- Generada por app.js -->
       </div>
 
-      <!-- Modal de detalle del elemento -->
-      <div id="elemento-modal" class="modal" hidden>
-        <div class="modal-contenido elemento-modal-card">
-          <div class="corner tl"></div><div class="corner tr"></div>
-          <div class="corner bl"></div><div class="corner br"></div>
-          <button class="modal-cerrar" id="elemento-cerrar" aria-label="Cerrar">×</button>
-          <div class="elemento-modal-deco-top">❦</div>
-          <div class="elemento-numero" id="elemento-numero"></div>
-          <div class="elemento-simbolo" id="elemento-simbolo"></div>
-          <h3 class="elemento-nombre" id="elemento-nombre"></h3>
-          <div class="elemento-modal-separador">✦ ❦ ✦</div>
-          <p class="elemento-desc" id="elemento-desc"></p>
-          <div class="elemento-modal-deco-bottom">❦</div>
-        </div>
+      <!-- Vista expandida del elemento (flotante, no oculta la tabla) -->
+      <div id="elemento-modal" class="elemento-vista" hidden>
+        <button class="elemento-vista-cerrar" id="elemento-cerrar" aria-label="Cerrar">×</button>
+        <div class="elemento-vista-numero" id="elemento-numero"></div>
+        <div class="elemento-vista-simbolo" id="elemento-simbolo"></div>
+        <h3 class="elemento-vista-nombre" id="elemento-nombre"></h3>
+        <p class="elemento-vista-desc" id="elemento-desc"></p>
       </div>
     </section>
 
@@ -862,25 +855,32 @@
       <h2 class="titulo-seccion">Sala de Juegos</h2>
       <div class="ornamento-separador">❦</div>
 
-      <p class="seccion-intro">Quince juegos para que nunca dejes de jugar conmigo. Elige uno:</p>
+      <p class="seccion-intro">Veintidós juegos para que nunca dejes de jugar conmigo. Elige uno:</p>
 
       <!-- Menú de juegos -->
       <div class="juegos-menu" id="juegos-menu">
-        <button class="juego-btn" data-juego="memoria">🃏 Memoria</button>
-        <button class="juego-btn" data-juego="buscaminas">💣 Buscaminas</button>
-        <button class="juego-btn" data-juego="laberinto">🌀 Laberinto</button>
-        <button class="juego-btn" data-juego="tresenraya">⭕ Tres en Raya</button>
-        <button class="juego-btn" data-juego="quiz">❤️ Quiz de Amor</button>
-        <button class="juego-btn" data-juego="ahorcado">🪢 Ahorcado</button>
-        <button class="juego-btn" data-juego="dado">🎲 Dado de la Verdad</button>
-        <button class="juego-btn" data-juego="ppt">✊ Piedra Papel Tijera</button>
-        <button class="juego-btn" data-juego="ruleta">🎡 Ruleta de Retos</button>
-        <button class="juego-btn" data-juego="conecta4">🔴 Conecta 4</button>
-        <button class="juego-btn" data-juego="simon">🎵 Simón Dice</button>
-        <button class="juego-btn" data-juego="adivina">🔮 Adivina el Número</button>
-        <button class="juego-btn" data-juego="snake">🐍 Serpiente</button>
-        <button class="juego-btn" data-juego="2048">🔢 2048</button>
-        <button class="juego-btn" data-juego="reversi">⚪ Reversi</button>
+        <button class="juego-btn" data-juego="memoria">✦ Memoria</button>
+        <button class="juego-btn" data-juego="buscaminas">✧ Buscaminas</button>
+        <button class="juego-btn" data-juego="laberinto">❖ Laberinto</button>
+        <button class="juego-btn" data-juego="tresenraya">◈ Tres en Raya</button>
+        <button class="juego-btn" data-juego="quiz">♥ Quiz de Amor</button>
+        <button class="juego-btn" data-juego="ahorcado">❦ Ahorcado</button>
+        <button class="juego-btn" data-juego="dado">✦ Dado de la Verdad</button>
+        <button class="juego-btn" data-juego="ppt">❂ Piedra Papel Tijera</button>
+        <button class="juego-btn" data-juego="ruleta">✺ Ruleta de Retos</button>
+        <button class="juego-btn" data-juego="conecta4">◉ Conecta 4</button>
+        <button class="juego-btn" data-juego="simon">♪ Simón Dice</button>
+        <button class="juego-btn" data-juego="adivina">❃ Adivina el Número</button>
+        <button class="juego-btn" data-juego="snake">〰 Serpiente</button>
+        <button class="juego-btn" data-juego="2048">▣ 2048</button>
+        <button class="juego-btn" data-juego="parejas">❥ Memoria de Parejas</button>
+        <button class="juego-btn" data-juego="reflejos">✺ Reflejos</button>
+        <button class="juego-btn" data-juego="matematicas">✚ Matemática del Amor</button>
+        <button class="juego-btn" data-juego="adivina2">❦ Adivina la Palabra</button>
+        <button class="juego-btn" data-juego="colores">◈ Secuencia de Colores</button>
+        <button class="juego-btn" data-juego="gato">❂ Gato y Ratón</button>
+        <button class="juego-btn" data-juego="numeros">✧ Ordena los Números</button>
+        <button class="juego-btn" data-juego="memoria3d">✦ Memoria 3D</button>
       </div>
 
       <!-- Contenedor donde se renderiza el juego seleccionado -->
