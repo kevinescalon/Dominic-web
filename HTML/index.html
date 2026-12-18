@@ -7,10 +7,10 @@
   <meta name="description" content="Un regalo de Kevin para Dominic.">
 
   <!-- Favicon KD — logo original de Santuario Carmesí -->
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-  <link rel="icon" type="image/png" href="favicon-32.png">
-  <link rel="apple-touch-icon" href="logo-128.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261219b">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261219b">
+  <link rel="icon" type="image/png" href="favicon-32.png?v=20261219b">
+  <link rel="apple-touch-icon" href="logo-128.png?v=20261219b">
 
   <!-- =========================================
        TIPOGRAFÍAS (Google Fonts)
@@ -71,7 +71,7 @@
       <!-- Buscador de apartados -->
       <div class="nav-search-wrap">
         <input type="text" id="nav-search" class="nav-search" placeholder="Buscar apartado…" autocomplete="off">
-        <span class="nav-search-icon">🔍</span>
+        <span class="nav-search-icon">⌕</span>
         <div id="nav-search-results" class="nav-search-results" hidden></div>
       </div>
 
@@ -427,32 +427,32 @@
       <div class="planes-grid">
         <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UN PLAN -->
         <article class="plan-card">
-          <span class="plan-numero">I</span>
+          <span class="plan-numero">✦</span>
           <h3>Viajar el mundo contigo</h3>
           <p>Recorrer ciudades antiguas, perderemos en callejones y volveremos siempre con historias nuevas.</p>
         </article>
         <article class="plan-card">
-          <span class="plan-numero">II</span>
+          <span class="plan-numero">❦</span>
           <h3>Construir nuestro hogar</h3>
           <p>Un lugar que huela a nosotros, con rincones para leer y ventanas para soñar.</p>
         </article>
         <article class="plan-card">
-          <span class="plan-numero">III</span>
+          <span class="plan-numero">✧</span>
           <h3>Aprender algo nuevo juntos</h3>
           <p>Un idioma, un instrumento, una receta. Lo que sea, mientras sea de a dos.</p>
         </article>
         <article class="plan-card">
-          <span class="plan-numero">IV</span>
+          <span class="plan-numero">❂</span>
           <h3>Cumplir nuestras promesas</h3>
           <p>Cada palabra dicha al oído tendrá su día. No habrá juramento vacío entre nosotros.</p>
         </article>
         <article class="plan-card">
-          <span class="plan-numero">V</span>
+          <span class="plan-numero">◈</span>
           <h3>Envejecer tomados de la mano</h3>
           <p>Llegar a viejos con arrugas que cuenten nuestra historia y risas que aún sorprendan.</p>
         </article>
         <article class="plan-card">
-          <span class="plan-numero">VI</span>
+          <span class="plan-numero">✜</span>
           <h3>Seguir eligiéndonos</h3>
           <p>Porque el amor no es un solo sí: es mil veces sí, uno por cada mañana.</p>
         </article>
@@ -550,6 +550,15 @@
       <div class="ornamento-separador">❦</div>
       <p class="seccion-intro">Nuestros momentos inmortalizados en imágenes.</p>
 
+      <!-- ============================================================
+        CÓMO AÑADIR UNA FOTO (manualmente desde este HTML):
+        1. Guarda tu imagen en la carpeta "fotos" del proyecto
+        2. Copia un bloque completo (desde <div class="foto-card">
+           hasta </div>) y pégalo dentro de galeria-fotos-grid
+        3. Cambia "fotos/mi-foto.jpg" por el nombre de tu archivo
+           y escribe la descripción
+        4. ¡Listo! Al hacer clic se amplía en el visor
+        ============================================================ -->
       <div class="galeria-fotos-grid">
 
         <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UNA FOTO -->
@@ -568,23 +577,28 @@
     </section>
 
     <!-- ============================================================
-       13. VIDEOS (con etiquetas <video> directamente en el HTML)
-       PARA AÑADIR UN VIDEO:
-       1. Guarda el video en la carpeta "videos" del repositorio
-       2. Copia este bloque
+       13. VIDEOS — Silencio garantizado por diseño
+       CÓMO AÑADIR UN VIDEO (manualmente desde este HTML):
+       1. Guarda tu video en la carpeta "videos" del proyecto
+       2. Copia un bloque completo (desde <div class="video-card">
+          hasta </div>) y pégalo dentro de galeria-videos-grid
        3. Cambia "videos/mi-video.mp4" por el nombre de tu archivo
-       4. Los videos se reproducen SIN AUDIO automáticamente
+          y escribe la descripción
+       4. ¡Listo! El video se reproduce SIEMPRE sin audio:
+          no existe botón de volumen ni forma de activarlo.
+       IMPORTANTE: no añadas "controls" a la etiqueta <video> —
+       la página crea sus propios controles (play, barra) sin volumen.
        ============================================================ -->
     <section id="videos" class="seccion">
       <h2 class="titulo-seccion">Galería de Videos</h2>
       <div class="ornamento-separador">❦</div>
-      <p class="seccion-intro">Nuestros recuerdos en movimiento, siempre sin audio.</p>
+      <p class="seccion-intro">Nuestros recuerdos en movimiento — silenciados por diseño, para siempre. Que solo hablen nuestros corazones. ♥</p>
 
       <div class="galeria-videos-grid">
 
         <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UN VIDEO -->
         <div class="video-card">
-          <video muted playsinline preload="metadata" controls>
+          <video muted playsinline preload="metadata">
             <source src="videos/ejemplo-video.mp4" type="video/mp4">
           </video>
           <p class="video-desc">Escribe aquí la descripción de este video.</p>
@@ -592,12 +606,14 @@
 
         <!-- COPIA Y PEGA ESTE BLOQUE PARA AÑADIR UN VIDEO -->
         <div class="video-card">
-          <video muted playsinline preload="metadata" controls>
+          <video muted playsinline preload="metadata">
             <source src="videos/ejemplo-video2.mp4" type="video/mp4">
           </video>
           <p class="video-desc">Otra descripción.</p>
         </div>
       </div>
+
+      <p class="nota-silencio">✦ Todos los videos se reproducen silenciados por siempre — garantizado ✦</p>
     </section>
 
     <!-- ============================================================
@@ -855,7 +871,7 @@
       <h2 class="titulo-seccion">Sala de Juegos</h2>
       <div class="ornamento-separador">❦</div>
 
-      <p class="seccion-intro">Veintidós juegos para que nunca dejes de jugar conmigo. Elige uno:</p>
+      <p class="seccion-intro">Treinta y dos juegos para que nunca dejes de jugar conmigo. Elige uno:</p>
 
       <!-- Menú de juegos -->
       <div class="juegos-menu" id="juegos-menu">
@@ -876,11 +892,21 @@
         <button class="juego-btn" data-juego="parejas">❥ Memoria de Parejas</button>
         <button class="juego-btn" data-juego="reflejos">✺ Reflejos</button>
         <button class="juego-btn" data-juego="matematicas">✚ Matemática del Amor</button>
-        <button class="juego-btn" data-juego="adivina2">❦ Adivina la Palabra</button>
+        <button class="juego-btn" data-juego="flappy">❧ Flappy Corazón</button>
         <button class="juego-btn" data-juego="colores">◈ Secuencia de Colores</button>
         <button class="juego-btn" data-juego="gato">❂ Gato y Ratón</button>
         <button class="juego-btn" data-juego="numeros">✧ Ordena los Números</button>
         <button class="juego-btn" data-juego="memoria3d">✦ Memoria 3D</button>
+        <button class="juego-btn" data-juego="hanoi">❈ Torres del Amor</button>
+        <button class="juego-btn" data-juego="burbujas">❃ Burbujas del Amor</button>
+        <button class="juego-btn" data-juego="ritmo">♪ Ritmo del Corazón</button>
+        <button class="juego-btn" data-juego="torre">✧ Torre de Cartas</button>
+        <button class="juego-btn" data-juego="puzzle">▣ Puzzle Deslizante</button>
+        <button class="juego-btn" data-juego="candado">❖ Rompe el Candado</button>
+        <button class="juego-btn" data-juego="flechas">➤ Atrapa las Flechas</button>
+        <button class="juego-btn" data-juego="sumas">✚ Carrusel de Sumas</button>
+        <button class="juego-btn" data-juego="memoriaflash">❦ Memoria Flash</button>
+        <button class="juego-btn" data-juego="equilibrio">✜ Equilibrio del Amor</button>
       </div>
 
       <!-- Contenedor donde se renderiza el juego seleccionado -->

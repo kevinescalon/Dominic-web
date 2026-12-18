@@ -295,11 +295,13 @@
       if (panel) panel.classList.add('abierto');
       if (overlay) overlay.classList.add('abierto');
       if (toggle) toggle.classList.add('abierto');
+      document.body.classList.add('nav-abierto');
     }
     function cerrarPanel() {
       if (panel) panel.classList.remove('abierto');
       if (overlay) overlay.classList.remove('abierto');
       if (toggle) toggle.classList.remove('abierto');
+      document.body.classList.remove('nav-abierto');
     }
 
     if (toggle) toggle.addEventListener('click', abrirPanel);
@@ -646,7 +648,7 @@
     var acc = document.createElement('div');
     acc.className = 'media-acciones';
     var btnEl = document.createElement('button');
-    btnEl.textContent = '🗑 Eliminar';
+    btnEl.textContent = '✖ Eliminar';
     btnEl.addEventListener('click', function () { onEliminar(registro); });
     var btnEdit = document.createElement('button');
     btnEdit.textContent = '✎ Editar';
@@ -1428,146 +1430,237 @@
     }
   }
 
-  /* LLUVIA MASIVA DE CORAZONES — Muchos más elementos, más llamativo */
+  /* EXPLOSIÓN ÉPICA DE CORAZONES — 8 oleadas, flash, onda expansiva y palabras de amor */
   function explosionCorazones() {
-    var simbolos = ['♥', '♡', '❦', '✦', '❧', '✧', '❀', '❤', '❥', '♥', '❣', '❂'];
+    if (explosionCorazones._activa) return; // evitar doble clic simultáneo
+    explosionCorazones._activa = true;
+    setTimeout(function () { explosionCorazones._activa = false; }, 4500);
+
+    var simbolos = ['\u2665', '\u2661', '\u2766', '\u2726', '\u2767', '\u2727', '\u2740', '\u2764', '\u2765', '\u2665', '\u2763', '\u2742'];
     var colores = ['#e60000', '#b80000', '#ff3333', '#ff6666', '#ff9999', '#ff0044', '#ffffff', '#ff5555', '#ff2222', '#cc0033'];
     var W = window.innerWidth;
     var H = window.innerHeight;
 
-    // Oleada 1: Desde la izquierda (más cantidad)
-    for (var i = 0; i < 120; i++) {
-      (function (idx) {
+    function colorAzar() { return colores[Math.floor(Math.random() * colores.length)]; }
+    function simboloAzar() { return simbolos[Math.floor(Math.random() * simbolos.length)]; }
+
+    /* --- FLASH DE PANTALLA --- */
+    var flash = document.createElement('div');
+    flash.className = 'explosion-flash';
+    document.body.appendChild(flash);
+    setTimeout(function () { if (flash.parentNode) flash.parentNode.removeChild(flash); }, 900);
+
+    /* --- ONDA EXPANSIVA --- */
+    var onda = document.createElement('div');
+    onda.className = 'explosion-onda';
+    onda.style.left = (W / 2) + 'px';
+    onda.style.top = (H / 2) + 'px';
+    document.body.appendChild(onda);
+    setTimeout(function () { if (onda.parentNode) onda.parentNode.removeChild(onda); }, 1500);
+    // Segunda onda retardada
+    setTimeout(function () {
+      var onda2 = document.createElement('div');
+      onda2.className = 'explosion-onda explosion-onda-2';
+      onda2.style.left = (W / 2) + 'px';
+      onda2.style.top = (H / 2) + 'px';
+      document.body.appendChild(onda2);
+      setTimeout(function () { if (onda2.parentNode) onda2.parentNode.removeChild(onda2); }, 1500);
+    }, 350);
+
+    /* Helper: corazón lateral (izq/der/esquinas/explosión) */
+    function corazonLateral(opciones) {
+      var c = document.createElement('span');
+      c.className = 'corazon-lateral';
+      c.textContent = opciones.simbolo || simboloAzar();
+      if (opciones.left !== undefined) c.style.left = opciones.left;
+      if (opciones.right !== undefined) c.style.right = opciones.right;
+      c.style.top = opciones.top;
+      if (opciones.bottom !== undefined) c.style.bottom = opciones.bottom;
+      c.style.setProperty('--dir', opciones.dir || '1');
+      c.style.setProperty('--dist', opciones.dist);
+      c.style.setProperty('--arc', opciones.arc);
+      var size = opciones.size;
+      c.style.fontSize = size + 'px';
+      c.style.color = opciones.color || colorAzar();
+      c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      var dur = opciones.dur;
+      c.style.animationDuration = dur + 's';
+      c.style.animationDelay = (Math.random() * 0.5) + 's';
+      document.body.appendChild(c);
+      setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 1.2) * 1000);
+    }
+
+    /* Helper: corazón que sube desde abajo */
+    function corazonSubida() {
+      var c = document.createElement('span');
+      c.className = 'corazon-subida';
+      c.textContent = simboloAzar();
+      c.style.left = Math.random() * W + 'px';
+      c.style.bottom = '-50px';
+      var size = 14 + Math.random() * 44;
+      c.style.fontSize = size + 'px';
+      c.style.color = colorAzar();
+      var dur = 3 + Math.random() * 3;
+      c.style.animationDuration = dur + 's';
+      c.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+      document.body.appendChild(c);
+      setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 1.2) * 1000);
+    }
+
+    /* Helper: corazón que cae desde arriba (nueva oleada) */
+    function corazonCaida() {
+      var c = document.createElement('span');
+      c.className = 'corazon-caida';
+      c.textContent = simboloAzar();
+      c.style.left = (Math.random() * W) + 'px';
+      c.style.top = '-60px';
+      var size = 16 + Math.random() * 38;
+      c.style.fontSize = size + 'px';
+      c.style.color = colorAzar();
+      var dur = 2.6 + Math.random() * 2.4;
+      c.style.animationDuration = dur + 's';
+      c.style.animationDelay = (Math.random() * 0.4) + 's';
+      c.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+      c.style.setProperty('--vaiv', ((Math.random() * 120 - 60)) + 'px');
+      document.body.appendChild(c);
+      setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 1) * 1000);
+    }
+
+    /* Helper: palabra gigante de amor (nueva) */
+    function palabraAmor(texto, delay) {
+      setTimeout(function () {
+        var p = document.createElement('span');
+        p.className = 'palabra-amor';
+        p.textContent = texto;
+        p.style.left = (W * 0.15 + Math.random() * W * 0.5) + 'px';
+        p.style.top = (H * 0.2 + Math.random() * H * 0.55) + 'px';
+        p.style.fontSize = (26 + Math.random() * 30) + 'px';
+        p.style.color = Math.random() > 0.4 ? '#ff2244' : '#ffffff';
+        var dur = 2.2 + Math.random() * 1.6;
+        p.style.animationDuration = dur + 's';
+        document.body.appendChild(p);
+        setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, (dur + 0.3) * 1000);
+      }, delay);
+    }
+
+    /* Helper: chispa estelar ✦ */
+    function chispa(x, y, delay) {
+      setTimeout(function () {
+        var s = document.createElement('span');
+        s.className = 'chispa-explosion';
+        s.textContent = Math.random() > 0.5 ? '\u2726' : '\u2727';
+        s.style.left = x + 'px';
+        s.style.top = y + 'px';
+        var size = 14 + Math.random() * 26;
+        s.style.fontSize = size + 'px';
+        s.style.color = Math.random() > 0.5 ? '#ffd700' : '#ffffff';
+        var dur = 1.2 + Math.random() * 1.2;
+        s.style.animationDuration = dur + 's';
+        document.body.appendChild(s);
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, (dur + 0.3) * 1000);
+      }, delay);
+    }
+
+    /* OLEADA 1: Ráfaga desde la izquierda */
+    for (var i = 0; i < 150; i++) {
+      (function () {
         requestAnimationFrame(function () {
-          var c = document.createElement('span');
-          c.className = 'corazon-lateral';
-          c.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-          c.style.left = '-80px';
-          c.style.top = (Math.random() * H) + 'px';
-          c.style.setProperty('--dir', '1');
-          var size = 16 + Math.random() * 48;
-          c.style.fontSize = size + 'px';
-          c.style.color = colores[Math.floor(Math.random() * colores.length)];
-          var dist = W + 150 + Math.random() * 400;
-          c.style.setProperty('--dist', dist + 'px');
-          var arc = -120 - Math.random() * 300;
-          c.style.setProperty('--arc', arc + 'px');
-          var dur = 2.5 + Math.random() * 3;
-          c.style.animationDuration = dur + 's';
-          c.style.animationDelay = (Math.random() * 0.6) + 's';
-          c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
-          document.body.appendChild(c);
-          setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.8) * 1000);
+          corazonLateral({
+            left: '-80px',
+            top: (Math.random() * H) + 'px',
+            dir: '1',
+            dist: (W + 150 + Math.random() * 400) + 'px',
+            arc: (-120 - Math.random() * 300) + 'px',
+            size: 16 + Math.random() * 48,
+            dur: 2.5 + Math.random() * 3
+          });
         });
       })(i);
     }
 
-    // Oleada 2: Desde la derecha (más cantidad)
-    for (var i = 0; i < 120; i++) {
-      (function (idx) {
+    /* OLEADA 2: Ráfaga desde la derecha */
+    for (var i = 0; i < 150; i++) {
+      (function () {
         requestAnimationFrame(function () {
-          var c = document.createElement('span');
-          c.className = 'corazon-lateral';
-          c.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-          c.style.right = '-80px';
-          c.style.top = (Math.random() * H) + 'px';
-          c.style.setProperty('--dir', '-1');
-          var size = 16 + Math.random() * 48;
-          c.style.fontSize = size + 'px';
-          c.style.color = colores[Math.floor(Math.random() * colores.length)];
-          var dist = W + 150 + Math.random() * 400;
-          c.style.setProperty('--dist', dist + 'px');
-          var arc = -120 - Math.random() * 300;
-          c.style.setProperty('--arc', arc + 'px');
-          var dur = 2.5 + Math.random() * 3;
-          c.style.animationDuration = dur + 's';
-          c.style.animationDelay = (Math.random() * 0.6) + 's';
-          c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
-          document.body.appendChild(c);
-          setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.8) * 1000);
+          corazonLateral({
+            right: '-80px',
+            top: (Math.random() * H) + 'px',
+            dir: '-1',
+            dist: (W + 150 + Math.random() * 400) + 'px',
+            arc: (-120 - Math.random() * 300) + 'px',
+            size: 16 + Math.random() * 48,
+            dur: 2.5 + Math.random() * 3
+          });
         });
       })(i);
     }
 
-    // Oleada 3: Subiendo desde abajo (más cantidad)
+    /* OLEADA 3: Torbellino desde abajo */
+    setTimeout(function () {
+      for (var i = 0; i < 130; i++) {
+        requestAnimationFrame(corazonSubida);
+      }
+    }, 150);
+
+    /* OLEADA 4: Cuatro esquinas convergiendo */
     setTimeout(function () {
       for (var i = 0; i < 100; i++) {
         (function (idx) {
           requestAnimationFrame(function () {
-            var c = document.createElement('span');
-            c.className = 'corazon-subida';
-            c.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-            c.style.left = Math.random() * W + 'px';
-            c.style.bottom = '-50px';
-            var size = 14 + Math.random() * 36;
-            c.style.fontSize = size + 'px';
-            c.style.color = colores[Math.floor(Math.random() * colores.length)];
-            var dur = 3 + Math.random() * 3;
-            c.style.animationDuration = dur + 's';
-            c.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
-            document.body.appendChild(c);
-            setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.8) * 1000);
-          });
-        })(i);
-      }
-    }, 200);
-
-    // Oleada 4: Desde las 4 esquinas (más cantidad)
-    setTimeout(function () {
-      for (var i = 0; i < 80; i++) {
-        (function (idx) {
-          requestAnimationFrame(function () {
-            var c = document.createElement('span');
-            c.className = 'corazon-lateral';
-            c.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
             var corner = idx % 4;
-            if (corner === 0) { c.style.left = '-80px'; c.style.top = '-80px'; c.style.setProperty('--dir', '1'); }
-            else if (corner === 1) { c.style.right = '-80px'; c.style.top = '-80px'; c.style.setProperty('--dir', '-1'); }
-            else if (corner === 2) { c.style.left = '-80px'; c.style.bottom = '-80px'; c.style.setProperty('--dir', '1'); }
-            else { c.style.right = '-80px'; c.style.bottom = '-80px'; c.style.setProperty('--dir', '-1'); }
-            var size = 18 + Math.random() * 44;
-            c.style.fontSize = size + 'px';
-            c.style.color = colores[Math.floor(Math.random() * colores.length)];
-            var dist = W * 0.9 + Math.random() * 300;
-            c.style.setProperty('--dist', dist + 'px');
-            c.style.setProperty('--arc', (-180 - Math.random() * 250) + 'px');
-            var dur = 3 + Math.random() * 2.5;
-            c.style.animationDuration = dur + 's';
-            c.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
-            document.body.appendChild(c);
-            setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.8) * 1000);
+            var opciones = { size: 18 + Math.random() * 44, dur: 3 + Math.random() * 2.5, arc: (-180 - Math.random() * 250) + 'px', dist: (W * 0.9 + Math.random() * 300) + 'px' };
+            if (corner === 0) { opciones.left = '-80px'; opciones.top = '-80px'; opciones.dir = '1'; }
+            else if (corner === 1) { opciones.right = '-80px'; opciones.top = '-80px'; opciones.dir = '-1'; }
+            else if (corner === 2) { opciones.left = '-80px'; opciones.bottom = '-80px'; opciones.top = 'auto'; opciones.dir = '1'; }
+            else { opciones.right = '-80px'; opciones.bottom = '-80px'; opciones.top = 'auto'; opciones.dir = '-1'; }
+            corazonLateral(opciones);
           });
         })(i);
       }
-    }, 400);
+    }, 350);
 
-    // Oleada 5: Explosión central
+    /* OLEADA 5: MEGAEXPLOSIÓN central (360 grados) */
     setTimeout(function () {
-      for (var i = 0; i < 80; i++) {
+      for (var i = 0; i < 130; i++) {
         (function (idx) {
           requestAnimationFrame(function () {
-            var c = document.createElement('span');
-            c.className = 'corazon-lateral';
-            c.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-            c.style.left = (W / 2 - 20) + 'px';
-            c.style.top = (H / 2 - 20) + 'px';
-            var angle = (idx / 80) * Math.PI * 2;
-            var dist = 300 + Math.random() * 500;
-            c.style.setProperty('--dir', '1');
-            c.style.setProperty('--dist', Math.cos(angle) * dist + 'px');
-            c.style.setProperty('--arc', (Math.sin(angle) * dist - 100) + 'px');
-            var size = 20 + Math.random() * 40;
-            c.style.fontSize = size + 'px';
-            c.style.color = colores[Math.floor(Math.random() * colores.length)];
-            var dur = 2.5 + Math.random() * 2;
-            c.style.animationDuration = dur + 's';
-            c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
-            document.body.appendChild(c);
-            setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, (dur + 0.8) * 1000);
+            var angle = (idx / 130) * Math.PI * 2;
+            var dist = 300 + Math.random() * 520;
+            corazonLateral({
+              left: (W / 2 - 20) + 'px',
+              top: (H / 2 - 20) + 'px',
+              dir: '1',
+              dist: (Math.cos(angle) * dist) + 'px',
+              arc: (Math.sin(angle) * dist - 100) + 'px',
+              size: 20 + Math.random() * 42,
+              dur: 2.5 + Math.random() * 2
+            });
           });
         })(i);
       }
-    }, 600);
+      // Chispas doradas alrededor del centro
+      for (var s = 0; s < 24; s++) {
+        chispa(W / 2 + (Math.random() - 0.5) * 300, H / 2 + (Math.random() - 0.5) * 300, s * 35);
+      }
+    }, 500);
+
+    /* OLEADA 6: Lluvia celestial desde arriba */
+    setTimeout(function () {
+      for (var i = 0; i < 110; i++) {
+        requestAnimationFrame(corazonCaida);
+      }
+    }, 650);
+
+    /* OLEADA 7: Palabras gigantes de amor */
+    var frases = ['TE AMO', 'ERES MI TODO', 'KEVIN \u2665 DOMINIC', 'MI CORAZÓN ES TUYO', 'POR SIEMPRE', 'MI CHICA', 'TE ELIJO'];
+    frases.forEach(function (f, i) { palabraAmor(f, 400 + i * 420); });
+
+    /* OLEADA 8: Segunda marea de subida (remate) */
+    setTimeout(function () {
+      for (var i = 0; i < 90; i++) {
+        requestAnimationFrame(corazonSubida);
+      }
+    }, 1200);
   }
 
   /* =========================================================
@@ -1624,7 +1717,7 @@
   function juegoMemoria() {
     limpiarContenedor();
     marcarActivo('memoria');
-    cabeceraJuego('🃏 Memoria', 'Encuentra todos los pares antes de quedarte sin intentos.');
+    cabeceraJuego('❦ Memoria', 'Encuentra todos los pares antes de quedarte sin intentos.');
     var cont = document.getElementById('juego-contenedor');
     var emojis = ['❦','✦','♥','☽','✧','❀','♛','♢'];
     var cartas = emojis.concat(emojis);
@@ -1689,7 +1782,7 @@
   function juegoBuscaminas() {
     limpiarContenedor();
     marcarActivo('buscaminas');
-    cabeceraJuego('💣 Buscaminas', 'Toca para revelar. Mantén pulsado o clic derecho para bandera.');
+    cabeceraJuego('✧ Buscaminas', 'Toca para revelar. Mantén pulsado o clic derecho para bandera.');
     var cont = document.getElementById('juego-contenedor');
     var TAM = 9, MINAS = 10;
     var info = document.createElement('p');
@@ -1747,7 +1840,7 @@
         el.textContent = '✸';
         if (!fin) {
           fin = true;
-          info.textContent = '💥 Pisaste una mina. Inténtalo de nuevo.';
+          info.textContent = '✸ Pisaste una mina. Inténtalo de nuevo.';
         }
         return;
       }
@@ -1814,7 +1907,7 @@
   function juegoLaberinto() {
     limpiarContenedor();
     marcarActivo('laberinto');
-    cabeceraJuego('🌀 Laberinto', 'Usa las flechas del teclado para llegar a la salida (★).');
+    cabeceraJuego('❖ Laberinto', 'Usa las flechas del teclado para llegar a la salida (★).');
     var cont = document.getElementById('juego-contenedor');
     var TAM = 12;
     var celda = 26;
@@ -2007,7 +2100,7 @@
   function juegoQuiz() {
     limpiarContenedor();
     marcarActivo('quiz');
-    cabeceraJuego('❤️ Quiz de Amor', 'Demuestra cuánto nos conoces.');
+    cabeceraJuego('♥ Quiz de Amor', 'Demuestra cuánto nos conoces.');
     var cont = document.getElementById('juego-contenedor');
     var idx = 0, puntos = 0;
     var info = document.createElement('p');
@@ -2054,7 +2147,7 @@
   function juegoAhorcado() {
     limpiarContenedor();
     marcarActivo('ahorcado');
-    cabeceraJuego('🪢 Ahorcado', 'Adivina la palabra antes de quedarte sin vidas.');
+    cabeceraJuego('❦ Ahorcado', 'Adivina la palabra antes de quedarte sin vidas.');
     var cont = document.getElementById('juego-contenedor');
     var palabra = AHORCADO_PALABRAS[Math.floor(Math.random() * AHORCADO_PALABRAS.length)];
     var descubiertas = [];
@@ -2122,10 +2215,10 @@
   function juegoDado() {
     limpiarContenedor();
     marcarActivo('dado');
-    cabeceraJuego('🎲 Dado de la Verdad', 'Lanza el dado y responde con honestidad.');
+    cabeceraJuego('✦ Dado de la Verdad', 'Lanza el dado y responde con honestidad.');
     var cont = document.getElementById('juego-contenedor');
     var dado = document.createElement('div');
-    dado.textContent = '🎲';
+    dado.textContent = '⚄';
     dado.style.fontSize = '5rem';
     dado.style.margin = '10px auto';
     dado.style.cursor = 'pointer';
@@ -2178,7 +2271,7 @@
     var opciones = [
       { t: '✊ Piedra', v: 'piedra' },
       { t: '✋ Papel', v: 'papel' },
-      { t: '✌️ Tijera', v: 'tijera' }
+      { t: '✂ Tijera', v: 'tijera' }
     ];
     var fila = document.createElement('div');
     fila.style.display = 'flex';
@@ -2213,7 +2306,7 @@
   function juegoRuleta() {
     limpiarContenido();
     marcarActivo('ruleta');
-    cabeceraJuego('🎡 Ruleta de Retos', 'Gira la ruleta y acepta tu reto.');
+    cabeceraJuego('✺ Ruleta de Retos', 'Gira la ruleta y acepta tu reto.');
     var cont = document.getElementById('juego-contenedor');
     var canvas = document.createElement('canvas');
     canvas.width = 280; canvas.height = 280;
@@ -2298,7 +2391,7 @@
   function juegoConecta4() {
     limpiarContenido();
     marcarActivo('conecta4');
-    cabeceraJuego('🔴 Conecta 4', 'Tú: carmesí (r). CPU: blanco (a). Haz clic en una columna.');
+    cabeceraJuego('◉ Conecta 4', 'Tú: carmesí (r). CPU: blanco (a). Haz clic en una columna.');
     var cont = document.getElementById('juego-contenedor');
     var COLS = 7, FILAS = 6;
     var tab = [];
@@ -2408,7 +2501,7 @@
   function juegoSimon() {
     limpiarContenido();
     marcarActivo('simon');
-    cabeceraJuego('🎵 Simón Dice', 'Memoriza la secuencia y repítela.');
+    cabeceraJuego('♪ Simón Dice', 'Memoriza la secuencia y repítela.');
     var cont = document.getElementById('juego-contenedor');
     var secuencia = [];
     var input = [];
@@ -2495,7 +2588,7 @@
   function juegoAdivina() {
     limpiarContenido();
     marcarActivo('adivina');
-    cabeceraJuego('🔮 Adivina el Número', 'Pienso en un número del 1 al 100. ¿Cuál es?');
+    cabeceraJuego('❃ Adivina el Número', 'Pienso en un número del 1 al 100. ¿Cuál es?');
     var cont = document.getElementById('juego-contenedor');
     var secreto = Math.floor(Math.random() * 100) + 1;
     var intentos = 0;
@@ -3028,7 +3121,7 @@
   function juegoReflejos() {
     limpiarContenido();
     marcarActivo('reflejos');
-    cabeceraJuego('⚡ Reflejos', 'Toca los corazones lo más rápido que puedas en 20 segundos.');
+    cabeceraJuego('✺ Reflejos', 'Toca los corazones lo más rápido que puedas en 20 segundos.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -3202,82 +3295,6 @@
   }
 
   /* --- 12.18 ADIVINA LA PALABRA --- */
-  function juegoAdivina2() {
-    limpiarContenido();
-    marcarActivo('adivina2');
-    cabeceraJuego('❦ Adivina la Palabra', 'Adivina la palabra oculta letra por letra. Tienes 6 intentos.');
-    var cont = document.getElementById('juego-contenedor');
-    var palabras = ['AMOR', 'BESO', 'ABRAZO', 'CORAZON', 'PROMESA', 'ETERNIDAD', 'CARIÑO', 'PASION', 'QUERER', 'ROMANCE'];
-    var palabra = palabras[Math.floor(Math.random() * palabras.length)];
-    var intentos = 6;
-    var acertadas = [];
-    var info = document.createElement('p');
-    info.className = 'juego-info';
-    var palabraEl = document.createElement('div');
-    palabraEl.style.fontSize = '2.5rem';
-    palabraEl.style.fontFamily = 'var(--fuente-titulo)';
-    palabraEl.style.color = 'var(--color-carmesin-suave)';
-    palabraEl.style.textAlign = 'center';
-    palabraEl.style.margin = '25px 0';
-    palabraEl.style.letterSpacing = '8px';
-    palabraEl.style.textShadow = '0 0 15px rgba(184,0,0,0.4)';
-    var letrasGrid = document.createElement('div');
-    letrasGrid.style.display = 'flex';
-    letrasGrid.style.flexWrap = 'wrap';
-    letrasGrid.style.gap = '6px';
-    letrasGrid.style.justifyContent = 'center';
-    letrasGrid.style.maxWidth = '480px';
-    letrasGrid.style.margin = '0 auto';
-
-    function render() {
-      info.textContent = 'Intentos restantes: ' + intentos;
-      var display = '';
-      for (var i = 0; i < palabra.length; i++) {
-        display += acertadas.indexOf(palabra[i]) !== -1 ? palabra[i] : '_';
-        if (i < palabra.length - 1) display += ' ';
-      }
-      palabraEl.textContent = display;
-      letrasGrid.innerHTML = '';
-      'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach(function (l) {
-        var btn = document.createElement('button');
-        btn.textContent = l;
-        btn.className = 'letra-btn';
-        var usada = acertadas.indexOf(l) !== -1;
-        if (usada) {
-          btn.classList.add('usada');
-          if (palabra.indexOf(l) !== -1) btn.classList.add('acierto');
-          else btn.classList.add('fallo');
-        }
-        btn.addEventListener('click', function () {
-          if (acertadas.indexOf(l) !== -1 || intentos <= 0) return;
-          acertadas.push(l);
-          if (palabra.indexOf(l) === -1) intentos--;
-          render();
-          // Verificar fin
-          var completa = true;
-          for (var i = 0; i < palabra.length; i++) {
-            if (acertadas.indexOf(palabra[i]) === -1) { completa = false; break; }
-          }
-          if (completa) {
-            info.textContent = '¡Ganaste! La palabra era: ' + palabra + '. ♥';
-            letrasGrid.style.pointerEvents = 'none';
-            botonReiniciar('↻ Reiniciar', juegoAdivina2);
-          } else if (intentos <= 0) {
-            info.textContent = 'Perdiste. La palabra era: ' + palabra + '. Te amo igual. ♥';
-            palabraEl.textContent = palabra;
-            letrasGrid.style.pointerEvents = 'none';
-            botonReiniciar('↻ Reiniciar', juegoAdivina2);
-          }
-        });
-        letrasGrid.appendChild(btn);
-      });
-    }
-    cont.appendChild(info);
-    cont.appendChild(palabraEl);
-    cont.appendChild(letrasGrid);
-    render();
-  }
-
   /* --- 12.19 SECUENCIA DE COLORES --- */
   function juegoColores() {
     limpiarContenido();
@@ -3712,6 +3729,1400 @@
     cont.appendChild(btnIniciar);
   }
 
+  /* --- 12.23 TORRES DEL AMOR (Hanoi) --- */
+  function juegoHanoi() {
+    limpiarContenido();
+    marcarActivo('hanoi');
+    cabeceraJuego('❈ Torres del Amor', 'Mueve los corazones de la torre izquierda a la derecha. Los grandes no van sobre pequeños.');
+    var cont = document.getElementById('juego-contenedor');
+    var DISCOS = 4;
+    var torres = [[], [], []];
+    for (var i = DISCOS; i >= 1; i--) torres[0].push(i);
+    var seleccion = null;
+    var movimientos = 0;
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Movimientos: 0 · Mínimo: ' + (Math.pow(2, DISCOS) - 1);
+    var grid = document.createElement('div');
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(3, 1fr)';
+    grid.style.gap = '20px';
+    grid.style.justifyContent = 'center';
+    grid.style.margin = '25px 0';
+    grid.style.maxWidth = '600px';
+    grid.style.marginLeft = 'auto';
+    grid.style.marginRight = 'auto';
+
+    function render() {
+      grid.innerHTML = '';
+      for (var t = 0; t < 3; t++) {
+        var col = document.createElement('div');
+        col.style.display = 'flex';
+        col.style.flexDirection = 'column';
+        col.style.alignItems = 'center';
+        col.style.justifyContent = 'flex-end';
+        col.style.minHeight = '180px';
+        col.style.borderBottom = '3px solid var(--color-carmesin-suave)';
+        col.style.paddingBottom = '4px';
+        col.style.cursor = 'pointer';
+        col.style.transition = 'all 0.3s';
+        (function (idx, columna) {
+          columna.addEventListener('click', function () { clickTorre(idx); });
+        })(t, col);
+        // Discos
+        torres[t].forEach(function (d) {
+          var disco = document.createElement('div');
+          var ancho = 40 + (d - 1) * 18;
+          disco.style.width = ancho + 'px';
+          disco.style.height = '18px';
+          disco.style.marginBottom = '4px';
+          disco.style.background = 'linear-gradient(90deg, #e60000, #8b0000)';
+          disco.style.borderRadius = '10px';
+          disco.style.boxShadow = '0 0 8px rgba(230,0,0,0.4)';
+          disco.style.display = 'flex';
+          disco.style.alignItems = 'center';
+          disco.style.justifyContent = 'center';
+          disco.style.fontSize = '0.8rem';
+          disco.style.color = '#fff';
+          disco.textContent = '♥';
+          col.appendChild(disco);
+        });
+        // Etiqueta
+        var label = document.createElement('p');
+        label.textContent = t === 0 ? 'Origen' : t === 1 ? 'Auxiliar' : 'Destino';
+        label.style.marginTop = '10px';
+        label.style.fontFamily = 'var(--fuente-subtitulo)';
+        label.style.color = 'var(--color-carmesin-suave)';
+        label.style.fontSize = '0.85rem';
+        label.style.borderBottom = 'none';
+        label.style.width = '100%';
+        label.style.textAlign = 'center';
+        col.appendChild(label);
+        if (seleccion === t) {
+          col.style.background = 'rgba(139,0,0,0.15)';
+          col.style.borderRadius = '8px';
+          col.style.border = '1px dashed var(--color-carmesin-suave)';
+        }
+        grid.appendChild(col);
+      }
+    }
+    function clickTorre(idx) {
+      if (seleccion === null) {
+        if (torres[idx].length) seleccion = idx;
+      } else if (seleccion === idx) {
+        seleccion = null;
+      } else {
+        var disco = torres[seleccion][torres[seleccion].length - 1];
+        var destino = torres[idx];
+        if (!destino.length || destino[destino.length - 1] > disco) {
+          torres[idx].push(disco);
+          torres[seleccion].pop();
+          movimientos++;
+          seleccion = null;
+          // Victoria
+          if (torres[2].length === DISCOS) {
+            info.textContent = '¡Ganaste en ' + movimientos + ' movimientos! Mínimo: ' + (Math.pow(2, DISCOS) - 1) + '. ♥';
+            botonReiniciar('↻ Reiniciar', juegoHanoi);
+          }
+        }
+      }
+      info.textContent = 'Movimientos: ' + movimientos + ' · Mínimo: ' + (Math.pow(2, DISCOS) - 1);
+      render();
+    }
+    cont.appendChild(info);
+    cont.appendChild(grid);
+    render();
+  }
+
+  /* --- 12.24 BURBUJAS DEL AMOR --- */
+  function juegoBurbujas() {
+    limpiarContenido();
+    marcarActivo('burbujas');
+    cabeceraJuego('❃ Burbujas del Amor', 'Toca las burbujas de corazón antes de que lleguen arriba. Evita las grises.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Puntos: 0 · Vidas: 3 · Racha: 0';
+    var area = document.createElement('div');
+    area.style.width = '100%';
+    area.style.maxWidth = '500px';
+    area.style.height = '400px';
+    area.style.maxHeight = '60vh';
+    area.style.margin = '15px auto';
+    area.style.position = 'relative';
+    area.style.background = 'linear-gradient(180deg, rgba(10,3,3,0.9), rgba(24,6,6,0.95))';
+    area.style.border = '1px solid var(--color-borde)';
+    area.style.borderRadius = '12px';
+    area.style.overflow = 'hidden';
+    area.style.boxShadow = 'inset 0 0 40px rgba(139,0,0,0.15), 0 8px 24px rgba(0,0,0,0.5)';
+    var puntos = 0;
+    var vidas = 3;
+    var racha = 0;
+    var mejorRacha = 0;
+    var activo = false;
+    var interval = null;
+    var frameId = null;
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '10px';
+
+    function actualizarInfo() {
+      info.textContent = 'Puntos: ' + puntos + ' · Vidas: ' + vidas + ' · Racha: ' + racha;
+    }
+
+    function crearBurbuja() {
+      if (!activo) return;
+      var esBuena = Math.random() > 0.25;
+      var burbuja = document.createElement('div');
+      burbuja.textContent = esBuena ? ['♥', '♡', '❦', '❥'][Math.floor(Math.random() * 4)] : '✖';
+      burbuja.style.position = 'absolute';
+      var tamano = 28 + Math.random() * 22;
+      burbuja.style.width = tamano + 'px';
+      burbuja.style.height = tamano + 'px';
+      burbuja.style.display = 'flex';
+      burbuja.style.alignItems = 'center';
+      burbuja.style.justifyContent = 'center';
+      burbuja.style.fontSize = (tamano * 0.62) + 'px';
+      burbuja.style.color = esBuena ? ['#e60000', '#ff3333', '#ff6666', '#ffffff'][Math.floor(Math.random() * 4)] : '#777777';
+      burbuja.style.left = (Math.random() * 86 + 2) + '%';
+      burbuja.style.bottom = '-50px';
+      burbuja.style.cursor = 'pointer';
+      burbuja.style.borderRadius = '50%';
+      burbuja.style.background = esBuena
+        ? 'radial-gradient(circle at 30% 30%, rgba(255,80,80,0.35), rgba(139,0,0,0.18) 60%, rgba(0,0,0,0.25))'
+        : 'radial-gradient(circle at 30% 30%, rgba(120,120,120,0.3), rgba(40,40,40,0.25) 60%, rgba(0,0,0,0.3))';
+      burbuja.style.border = '1px solid ' + (esBuena ? 'rgba(255,100,100,0.5)' : 'rgba(120,120,120,0.4)');
+      burbuja.style.textShadow = esBuena ? '0 0 12px currentColor' : 'none';
+      burbuja.style.boxShadow = esBuena ? '0 0 14px rgba(230,0,0,0.35), inset 0 0 8px rgba(255,60,60,0.2)' : 'inset 0 0 6px rgba(150,150,150,0.2)';
+      burbuja.style.transition = 'transform 0.18s ease-out, opacity 0.18s ease-out';
+      burbuja.style.willChange = 'bottom, left';
+      burbuja.dataset.tipo = esBuena ? 'buena' : 'mala';
+      burbuja.dataset.vy = (0.9 + Math.random() * 1.6).toFixed(2);
+      burbuja.dataset.fase = (Math.random() * Math.PI * 2).toFixed(2);
+      burbuja.dataset.amplitud = (6 + Math.random() * 10).toFixed(1);
+      burbuja.addEventListener('click', function () {
+        if (!activo) return;
+        if (burbuja.dataset.tipo === 'buena') {
+          puntos++;
+          racha++;
+          if (racha > mejorRacha) mejorRacha = racha;
+          // Destello al reventar
+          var destello = document.createElement('span');
+          destello.textContent = '✦';
+          destello.style.position = 'absolute';
+          destello.style.pointerEvents = 'none';
+          destello.style.color = '#ff6666';
+          destello.style.fontSize = (parseFloat(burbuja.style.width) * 0.9) + 'px';
+          destello.style.left = burbuja.style.left;
+          destello.style.bottom = burbuja.style.bottom;
+          destello.style.textShadow = '0 0 14px #e60000';
+          destello.style.animation = 'burbujaReventar 0.45s ease-out forwards';
+          area.appendChild(destello);
+          setTimeout(function () { if (destello.parentNode) destello.parentNode.removeChild(destello); }, 460);
+        } else {
+          puntos = Math.max(0, puntos - 1);
+          racha = 0;
+        }
+        actualizarInfo();
+        burbuja.style.transform = 'scale(1.7)';
+        burbuja.style.opacity = '0';
+        setTimeout(function () { if (burbuja.parentNode) burbuja.parentNode.removeChild(burbuja); }, 170);
+      });
+      area.appendChild(burbuja);
+    }
+
+    function animarBurbujas() {
+      var t = Date.now() / 600;
+      var alto = area.clientHeight;
+      var burbujas = area.children;
+      for (var i = burbujas.length - 1; i >= 0; i--) {
+        var b = burbujas[i];
+        var y = parseFloat(b.style.bottom) + parseFloat(b.dataset.vy);
+        b.style.bottom = y + 'px';
+        // Balanceo suave lateral
+        var fase = parseFloat(b.dataset.fase);
+        var amp = parseFloat(b.dataset.amplitud);
+        if (parseFloat(b.dataset.vy) > 0) {
+          b.style.marginLeft = (Math.sin(t + fase) * amp * 0.4) + 'px';
+        }
+        if (y > alto + 20) {
+          if (b.dataset.tipo === 'buena') {
+            vidas--;
+            racha = 0;
+            actualizarInfo();
+            if (vidas <= 0) {
+              fin();
+              return;
+            }
+          }
+          if (b.parentNode) b.parentNode.removeChild(b);
+        }
+      }
+      frameId = requestAnimationFrame(animarBurbujas);
+    }
+
+    function fin() {
+      activo = false;
+      clearInterval(interval);
+      cancelAnimationFrame(frameId);
+      info.textContent = '¡Fin! Puntos: ' + puntos + ' · Mejor racha: ' + mejorRacha + '. ¡Buen reflejo de amor! ♥';
+      var restantes = area.querySelectorAll('div');
+      restantes.forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); });
+      botonReiniciar('↻ Reiniciar', juegoBurbujas);
+    }
+
+    btnIniciar.addEventListener('click', function () {
+      activo = true;
+      puntos = 0; vidas = 3; racha = 0; mejorRacha = 0;
+      actualizarInfo();
+      btnIniciar.style.display = 'none';
+      interval = setInterval(crearBurbuja, 260);
+      frameId = requestAnimationFrame(animarBurbujas);
+      JuegoActivo.setLimpiar(function () {
+        activo = false;
+        clearInterval(interval);
+        cancelAnimationFrame(frameId);
+      });
+    });
+    cont.appendChild(info);
+    cont.appendChild(area);
+    cont.appendChild(btnIniciar);
+  }
+
+  /* --- 12.25 RITMO DEL CORAZÓN --- */
+  function juegoRitmo() {
+    limpiarContenido();
+    marcarActivo('ritmo');
+    cabeceraJuego('♪ Ritmo del Corazón', 'Toca cuando el corazón esté sobre la línea. Presiona ESPACIO.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Puntos: 0 · Perfecto: 0';
+    var canvas = document.createElement('canvas');
+    canvas.width = 500;
+    canvas.height = 300;
+    canvas.style.background = 'rgba(5,2,4,0.9)';
+    canvas.style.border = '1px solid var(--color-borde)';
+    canvas.style.borderRadius = '10px';
+    canvas.style.margin = '15px auto';
+    canvas.style.display = 'block';
+    canvas.style.maxWidth = '100%';
+    var ctx = canvas.getContext('2d');
+    var corazones = [];
+    var puntos = 0;
+    var perfectos = 0;
+    var fallos = 0;
+    var activo = false;
+    var interval = null;
+    var animId = null;
+    var LINEA = canvas.width - 80;
+
+    function spawn() {
+      corazones.push({ x: 0, y: 50 + Math.random() * (canvas.height - 100), velocidad: 3 + Math.random() * 1.5, tocado: false });
+    }
+    function dibujar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Línea objetivo
+      ctx.strokeStyle = '#e60000';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(LINEA, 0);
+      ctx.lineTo(LINEA, canvas.height);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Zona perfecta
+      ctx.fillStyle = 'rgba(230,0,0,0.1)';
+      ctx.fillRect(LINEA - 15, 0, 30, canvas.height);
+      // Corazones
+      corazones.forEach(function (c) {
+        ctx.font = '24px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        var dist = Math.abs(c.x - LINEA);
+        if (dist < 15) ctx.shadowColor = '#e60000';
+        else if (dist < 40) ctx.shadowColor = '#ff6666';
+        else ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = dist < 15 ? 20 : (dist < 40 ? 10 : 0);
+        ctx.fillStyle = '#e60000';
+        ctx.fillText('♥', c.x, c.y);
+        ctx.shadowBlur = 0;
+      });
+      // Puntaje
+      ctx.font = '14px serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.textAlign = 'left';
+      ctx.fillText('Puntos: ' + puntos + ' · Perfecto: ' + perfectos + ' · Fallos: ' + fallos, 10, 20);
+    }
+    function animar() {
+      if (!activo) return;
+      for (var i = corazones.length - 1; i >= 0; i--) {
+        var c = corazones[i];
+        c.x += c.velocidad;
+        if (c.x > canvas.width + 30) {
+          if (!c.tocado) fallos++;
+          corazones.splice(i, 1);
+        }
+      }
+      dibujar();
+      animId = requestAnimationFrame(animar);
+    }
+    function tocar() {
+      if (!activo) return;
+      var mejor = null;
+      var mejorDist = 999;
+      corazones.forEach(function (c) {
+        if (c.tocado) return;
+        var dist = Math.abs(c.x - LINEA);
+        if (dist < mejorDist) { mejorDist = dist; mejor = c; }
+      });
+      if (mejor && mejorDist < 60) {
+        mejor.tocado = true;
+        if (mejorDist < 15) { perfectos++; puntos += 3; }
+        else if (mejorDist < 40) { puntos += 2; }
+        else { puntos += 1; }
+        info.textContent = 'Puntos: ' + puntos + ' · Perfecto: ' + perfectos;
+        corazones.splice(corazones.indexOf(mejor), 1);
+      }
+    }
+    function onKeyDown(e) {
+      if (e.code === 'Space') { e.preventDefault(); tocar(); }
+    }
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '10px';
+    btnIniciar.addEventListener('click', function () {
+      activo = true;
+      puntos = 0; perfectos = 0; fallos = 0;
+      corazones = [];
+      info.textContent = 'Puntos: 0 · Perfecto: 0';
+      btnIniciar.style.display = 'none';
+      document.addEventListener('keydown', onKeyDown);
+      interval = setInterval(spawn, 900);
+      animId = requestAnimationFrame(animar);
+      JuegoActivo.setLimpiar(function () {
+        clearInterval(interval);
+        cancelAnimationFrame(animId);
+        document.removeEventListener('keydown', onKeyDown);
+      });
+    });
+    cont.appendChild(info);
+    cont.appendChild(canvas);
+    cont.appendChild(btnIniciar);
+  }
+
+  /* --- 12.26 TORRE DE CARTAS --- */
+  function juegoTorre() {
+    limpiarContenido();
+    marcarActivo('torre');
+    cabeceraJuego('✧ Torre de Cartas', 'Detén la carta en el momento justo sobre la torre. Presiona ESPACIO.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Altura: 0 · Presiona ESPACIO o toca "Soltar"';
+    var canvas = document.createElement('canvas');
+    canvas.width = 400;
+    canvas.height = 350;
+    canvas.style.background = 'rgba(5,2,4,0.9)';
+    canvas.style.border = '1px solid var(--color-borde)';
+    canvas.style.borderRadius = '10px';
+    canvas.style.margin = '15px auto';
+    canvas.style.display = 'block';
+    canvas.style.maxWidth = '100%';
+    var ctx = canvas.getContext('2d');
+    var altura = 0;
+    var posX = 0;
+    var direccion = 1;
+    var velocidad = 4;
+    var anchoCarta = 80;
+    var activo = false;
+    var animId = null;
+    var C = canvas.width / 2;
+
+    function dibujar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Torre
+      for (var i = 0; i < altura; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#8b0000' : '#b80000';
+        var w = anchoCarta - i * 4;
+        ctx.fillRect(C - w / 2, canvas.height - 30 - (i + 1) * 22, w, 20);
+        ctx.strokeStyle = '#e60000';
+        ctx.strokeRect(C - w / 2, canvas.height - 30 - (i + 1) * 22, w, 20);
+      }
+      // Carta oscilante
+      if (activo) {
+        ctx.fillStyle = '#ffffff';
+        var y = canvas.height - 30 - (altura + 1) * 22;
+        ctx.fillRect(posX, y, anchoCarta, 20);
+        ctx.strokeStyle = '#e60000';
+        ctx.strokeRect(posX, y, anchoCarta, 20);
+      }
+      ctx.font = '14px serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.textAlign = 'left';
+      ctx.fillText('Altura: ' + altura, 10, 20);
+    }
+    function animar() {
+      if (!activo) return;
+      posX += velocidad * direccion;
+      if (posX <= 0 || posX + anchoCarta >= canvas.width) direccion *= -1;
+      dibujar();
+      animId = requestAnimationFrame(animar);
+    }
+    function soltar() {
+      if (!activo) return;
+      // Verificar si está sobre la torre
+      var centroCarta = posX + anchoCarta / 2;
+      var centroTorre = C;
+      var tolerancia = anchoCarta / 2 - altura * 1.5;
+      if (Math.abs(centroCarta - centroTorre) <= Math.max(20, tolerancia)) {
+        altura++;
+        velocidad += 0.5;
+        info.textContent = 'Altura: ' + altura + ' · ¡Perfecto!';
+        if (altura % 5 === 0) {
+          info.textContent = '¡' + altura + ' cartas! Eres increíble. ♥';
+        }
+      } else {
+        activo = false;
+        cancelAnimationFrame(animId);
+        info.textContent = 'Torre de ' + altura + ' cartas. ¡Buen intento! ♥';
+        botonReiniciar('↻ Reiniciar', juegoTorre);
+        return;
+      }
+    }
+    function onKeyDown(e) {
+      if (e.code === 'Space') { e.preventDefault(); soltar(); }
+    }
+    var btnSoltar = document.createElement('button');
+    btnSoltar.textContent = 'Soltar';
+    btnSoltar.className = 'btn-primary';
+    btnSoltar.style.marginTop = '10px';
+    btnSoltar.style.marginRight = '8px';
+    btnSoltar.addEventListener('click', soltar);
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-secondary';
+    btnIniciar.style.marginTop = '10px';
+    btnIniciar.addEventListener('click', function () {
+      activo = true;
+      altura = 0;
+      velocidad = 4;
+      posX = 0;
+      direccion = 1;
+      btnIniciar.style.display = 'none';
+      info.textContent = 'Altura: 0 · Detén la carta sobre la torre';
+      document.addEventListener('keydown', onKeyDown);
+      animId = requestAnimationFrame(animar);
+      JuegoActivo.setLimpiar(function () {
+        cancelAnimationFrame(animId);
+        document.removeEventListener('keydown', onKeyDown);
+      });
+    });
+    cont.appendChild(info);
+    cont.appendChild(canvas);
+    var div = document.createElement('div');
+    div.appendChild(btnIniciar);
+    div.appendChild(btnSoltar);
+    cont.appendChild(div);
+    dibujar();
+  }
+
+  /* --- 12.27 PUZZLE DESLIZANTE --- */
+  function juegoPuzzle() {
+    limpiarContenido();
+    marcarActivo('puzzle');
+    cabeceraJuego('▣ Puzzle Deslizante', 'Ordena los números del 1 al 8 moviendo las piezas al espacio vacío.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Movimientos: 0';
+    var TAM = 3;
+    var board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+    // Mezclar con movimientos válidos para que siempre tenga solución
+    for (var i = 0; i < 100; i++) {
+      var vacio = board.indexOf(0);
+      var opciones = [];
+      var fila = Math.floor(vacio / TAM);
+      var col = vacio % TAM;
+      if (fila > 0) opciones.push(vacio - TAM);
+      if (fila < TAM - 1) opciones.push(vacio + TAM);
+      if (col > 0) opciones.push(vacio - 1);
+      if (col < TAM - 1) opciones.push(vacio + 1);
+      var swap = opciones[Math.floor(Math.random() * opciones.length)];
+      board[vacio] = board[swap];
+      board[swap] = 0;
+    }
+    var movimientos = 0;
+    var grid = document.createElement('div');
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(' + TAM + ', 80px)';
+    grid.style.gap = '6px';
+    grid.style.justifyContent = 'center';
+    grid.style.margin = '20px 0';
+
+    function render() {
+      grid.innerHTML = '';
+      board.forEach(function (v, idx) {
+        var cel = document.createElement('div');
+        cel.style.width = '80px';
+        cel.style.height = '80px';
+        cel.style.display = 'flex';
+        cel.style.alignItems = 'center';
+        cel.style.justifyContent = 'center';
+        cel.style.fontSize = '1.8rem';
+        cel.style.fontFamily = 'var(--fuente-titulo)';
+        cel.style.fontWeight = '900';
+        cel.style.borderRadius = '8px';
+        cel.style.cursor = v ? 'pointer' : 'default';
+        cel.style.transition = 'all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        if (v === 0) {
+          cel.style.background = 'rgba(10,3,3,0.5)';
+          cel.style.border = '1px dashed rgba(74,0,0,0.4)';
+        } else {
+          cel.style.background = 'linear-gradient(145deg, #8b0000, #5a0000)';
+          cel.style.color = '#fff';
+          cel.style.border = '1px solid var(--color-carmesin-glow)';
+          cel.style.boxShadow = '0 2px 8px rgba(139,0,0,0.4)';
+          cel.textContent = v;
+        }
+        (function (pos) {
+          cel.addEventListener('click', function () { click(pos); });
+        })(idx);
+        grid.appendChild(cel);
+      });
+    }
+    function click(pos) {
+      var vacio = board.indexOf(0);
+      var filaV = Math.floor(vacio / TAM), colV = vacio % TAM;
+      var filaP = Math.floor(pos / TAM), colP = pos % TAM;
+      // Solo adyacentes
+      if (Math.abs(filaV - filaP) + Math.abs(colV - colP) !== 1) return;
+      board[vacio] = board[pos];
+      board[pos] = 0;
+      movimientos++;
+      info.textContent = 'Movimientos: ' + movimientos;
+      render();
+      // ¿Resuelto?
+      var resuelto = true;
+      for (var i = 0; i < 8; i++) if (board[i] !== i + 1) { resuelto = false; break; }
+      if (resuelto) {
+        info.textContent = '¡Resuelto en ' + movimientos + ' movimientos! ♥';
+        botonReiniciar('↻ Reiniciar', juegoPuzzle);
+      }
+    }
+    cont.appendChild(info);
+    cont.appendChild(grid);
+    render();
+  }
+
+  /* --- 12.28 ROMPE EL CANDADO --- */
+  function juegoCandado() {
+    limpiarContenido();
+    marcarActivo('candado');
+    cabeceraJuego('❖ Rompe el Candado', 'Descifra el código de 3 dígitos. La flecha ↑ significa "más alto", ↓ "más bajo".');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Intentos: 10';
+    var codigo = [
+      Math.floor(Math.random() * 10),
+      Math.floor(Math.random() * 10),
+      Math.floor(Math.random() * 10)
+    ];
+    var intentos = 10;
+    var intentosList = document.createElement('div');
+    intentosList.style.maxWidth = '400px';
+    intentosList.style.margin = '15px auto';
+    var form = document.createElement('div');
+    form.style.display = 'flex';
+    form.style.gap = '10px';
+    form.style.justifyContent = 'center';
+    form.style.margin = '15px 0';
+    var inputs = [];
+    for (var i = 0; i < 3; i++) {
+      var inp = document.createElement('input');
+      inp.type = 'number';
+      inp.min = '0'; inp.max = '9';
+      inp.value = '0';
+      inp.style.width = '60px';
+      inp.style.height = '60px';
+      inp.style.fontSize = '2rem';
+      inp.style.textAlign = 'center';
+      inp.style.background = 'rgba(0,0,0,0.5)';
+      inp.style.border = '2px solid var(--color-borde)';
+      inp.style.borderRadius = '8px';
+      inp.style.color = '#fff';
+      inp.style.fontFamily = 'var(--fuente-titulo)';
+      inputs.push(inp);
+      form.appendChild(inp);
+    }
+    var btnProbar = document.createElement('button');
+    btnProbar.textContent = 'Probar';
+    btnProbar.className = 'btn-primary';
+    btnProbar.style.marginTop = '10px';
+
+    function probar() {
+      var intento = inputs.map(function (inp) { return parseInt(inp.value) || 0; });
+      if (intentos <= 0) return;
+      intentos--;
+      // Verificar
+      var exactos = 0;
+      for (var i = 0; i < 3; i++) if (intento[i] === codigo[i]) exactos++;
+      var fila = document.createElement('div');
+      fila.style.display = 'flex';
+      fila.style.justifyContent = 'center';
+      fila.style.gap = '10px';
+      fila.style.padding = '6px';
+      fila.style.background = 'rgba(20,8,8,0.6)';
+      fila.style.borderRadius = '6px';
+      fila.style.marginBottom = '5px';
+      fila.style.border = '1px solid rgba(74,0,0,0.5)';
+      intento.forEach(function (n, idx) {
+        var span = document.createElement('span');
+        span.style.fontSize = '1.3rem';
+        span.style.fontFamily = 'var(--fuente-titulo)';
+        span.style.fontWeight = '900';
+        span.style.width = '40px';
+        span.style.textAlign = 'center';
+        if (n === codigo[idx]) {
+          span.textContent = n;
+          span.style.color = '#4ade80';
+          span.style.textShadow = '0 0 8px rgba(74,222,128,0.6)';
+        } else if (n < codigo[idx]) {
+          span.textContent = n + '↑';
+          span.style.color = '#e60000';
+        } else {
+          span.textContent = n + '↓';
+          span.style.color = '#666';
+        }
+        fila.appendChild(span);
+      });
+      intentosList.insertBefore(fila, intentosList.firstChild);
+      info.textContent = 'Intentos: ' + intentos;
+      if (exactos === 3) {
+        info.textContent = '¡Rompiste el candado! El código era ' + codigo.join('') + '. ♥';
+        botonReiniciar('↻ Reiniciar', juegoCandado);
+      } else if (intentos <= 0) {
+        info.textContent = 'Se acabaron los intentos. El código era ' + codigo.join('') + '. Te amo igual. ♥';
+        botonReiniciar('↻ Reiniciar', juegoCandado);
+      }
+    }
+    btnProbar.addEventListener('click', probar);
+    inputs[2].addEventListener('keydown', function (e) { if (e.key === 'Enter') probar(); });
+    cont.appendChild(info);
+    cont.appendChild(form);
+    cont.appendChild(btnProbar);
+    cont.appendChild(intentosList);
+  }
+
+  /* --- 12.29 ATRAPA LAS FLECHAS --- */
+  function juegoFlechas() {
+    limpiarContenido();
+    marcarActivo('flechas');
+    cabeceraJuego('➤ Atrapa las Flechas', 'Presiona la flecha del teclado cuando esté dentro del círculo.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Puntos: 0 · Fallos: 0 · Combo: 0';
+    var canvas = document.createElement('canvas');
+    canvas.width = 400;
+    canvas.height = 300;
+    canvas.style.background = 'rgba(5,2,4,0.9)';
+    canvas.style.border = '1px solid var(--color-borde)';
+    canvas.style.borderRadius = '10px';
+    canvas.style.margin = '15px auto';
+    canvas.style.display = 'block';
+    canvas.style.maxWidth = '100%';
+    var ctx = canvas.getContext('2d');
+    var flechas = [];
+    var puntos = 0;
+    var fallos = 0;
+    var combo = 0;
+    var activo = false;
+    var interval = null;
+    var animId = null;
+    var flechaSymbols = { up: '↑', down: '↓', left: '←', right: '→' };
+    var CIRCULO_X = canvas.width - 80;
+    var CIRCULO_R = 30;
+
+    function spawn() {
+      var tipos = ['up', 'down', 'left', 'right'];
+      var tipo = tipos[Math.floor(Math.random() * 4)];
+      var y = 40 + Math.random() * (canvas.height - 80);
+      flechas.push({ x: -20, y: y, tipo: tipo, velocidad: 3 + Math.random() * 1.5, tocada: false });
+    }
+    function dibujar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Círculo objetivo
+      ctx.strokeStyle = 'rgba(184,0,0,0.6)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(CIRCULO_X, canvas.height / 2, CIRCULO_R, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(139,0,0,0.15)';
+      ctx.fill();
+      // Flechas
+      flechas.forEach(function (f) {
+        var dist = Math.abs(f.x - CIRCULO_X);
+        ctx.font = '26px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = dist < CIRCULO_R ? '#e60000' : '#888';
+        ctx.shadowBlur = dist < CIRCULO_R ? 15 : 0;
+        ctx.shadowColor = '#e60000';
+        ctx.fillText(flechaSymbols[f.tipo], f.x, f.y);
+        ctx.shadowBlur = 0;
+      });
+      ctx.font = '14px serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.textAlign = 'left';
+      ctx.fillText('Puntos: ' + puntos + ' · Fallos: ' + fallos + ' · Combo: ' + combo, 10, 20);
+    }
+    function animar() {
+      if (!activo) return;
+      for (var i = flechas.length - 1; i >= 0; i--) {
+        var f = flechas[i];
+        f.x += f.velocidad;
+        if (f.x > canvas.width + 20) {
+          if (!f.tocada) { fallos++; combo = 0; }
+          flechas.splice(i, 1);
+        }
+      }
+      dibujar();
+      animId = requestAnimationFrame(animar);
+    }
+    function onKeyDown(e) {
+      if (!activo) return;
+      var mapa = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
+      var tipo = mapa[e.key];
+      if (!tipo) return;
+      e.preventDefault();
+      // Buscar flecha más cercana del mismo tipo dentro del círculo
+      var mejor = null;
+      var mejorDist = CIRCULO_R + 10;
+      flechas.forEach(function (f) {
+        if (f.tocada || f.tipo !== tipo) return;
+        var dist = Math.abs(f.x - CIRCULO_X);
+        if (dist < mejorDist) { mejorDist = dist; mejor = f; }
+      });
+      if (mejor) {
+        mejor.tocada = true;
+        puntos += 2;
+        combo++;
+        flechas.splice(flechas.indexOf(mejor), 1);
+      } else {
+        fallos++;
+        combo = 0;
+      }
+      info.textContent = 'Puntos: ' + puntos + ' · Fallos: ' + fallos + ' · Combo: ' + combo;
+    }
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '10px';
+    btnIniciar.addEventListener('click', function () {
+      activo = true;
+      puntos = 0; fallos = 0; combo = 0;
+      flechas = [];
+      info.textContent = 'Puntos: 0 · Fallos: 0 · Combo: 0';
+      btnIniciar.style.display = 'none';
+      document.addEventListener('keydown', onKeyDown);
+      interval = setInterval(spawn, 800);
+      animId = requestAnimationFrame(animar);
+      JuegoActivo.setLimpiar(function () {
+        clearInterval(interval);
+        cancelAnimationFrame(animId);
+        document.removeEventListener('keydown', onKeyDown);
+      });
+    });
+    cont.appendChild(info);
+    cont.appendChild(canvas);
+    cont.appendChild(btnIniciar);
+  }
+
+  /* --- 12.30 CARRUSEL DE SUMAS --- */
+  function juegoSumas() {
+    limpiarContenido();
+    marcarActivo('sumas');
+    cabeceraJuego('✚ Carrusel de Sumas', 'Encuentra las parejas que suman el número objetivo.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Objetivo: 10 · Puntos: 0';
+    var objetivo = 10;
+    var puntos = 0;
+    var nums = [];
+    var seleccionadas = [];
+    var grid = document.createElement('div');
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(6, 60px)';
+    grid.style.gap = '8px';
+    grid.style.justifyContent = 'center';
+    grid.style.margin = '20px 0';
+
+    function generar() {
+      objetivo = 8 + Math.floor(Math.random() * 10);
+      nums = [];
+      for (var i = 0; i < 12; i++) {
+        nums.push(Math.floor(Math.random() * objetivo));
+      }
+      // Asegurar al menos una pareja válida
+      var complemento = Math.floor(Math.random() * objetivo);
+      nums[0] = complemento;
+      nums[1] = objetivo - complemento;
+      // Mezclar
+      for (var j = nums.length - 1; j > 0; j--) {
+        var k = Math.floor(Math.random() * (j + 1));
+        var tmp = nums[j]; nums[j] = nums[k]; nums[k] = tmp;
+      }
+      seleccionadas = [];
+      info.textContent = 'Objetivo: ' + objetivo + ' · Puntos: ' + puntos;
+    }
+    function render() {
+      grid.innerHTML = '';
+      nums.forEach(function (n, idx) {
+        var cel = document.createElement('div');
+        cel.textContent = n;
+        cel.style.width = '60px';
+        cel.style.height = '60px';
+        cel.style.display = 'flex';
+        cel.style.alignItems = 'center';
+        cel.style.justifyContent = 'center';
+        cel.style.fontSize = '1.4rem';
+        cel.style.fontFamily = 'var(--fuente-titulo)';
+        cel.style.fontWeight = '900';
+        cel.style.borderRadius = '10px';
+        cel.style.cursor = 'pointer';
+        cel.style.transition = 'all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        if (seleccionadas.indexOf(idx) !== -1) {
+          cel.style.background = 'linear-gradient(145deg, #e60000, #8b0000)';
+          cel.style.color = '#fff';
+          cel.style.border = '2px solid var(--color-carmesin-glow)';
+          cel.style.transform = 'scale(1.1)';
+        } else {
+          cel.style.background = 'linear-gradient(145deg, #2a1818, #160d0d)';
+          cel.style.color = 'var(--color-carmesin-suave)';
+          cel.style.border = '1px solid #4a0000';
+        }
+        (function (pos, num) {
+          cel.addEventListener('click', function () {
+            if (seleccionadas.indexOf(pos) !== -1) return;
+            seleccionadas.push(pos);
+            if (seleccionadas.length === 2) {
+              var a = nums[seleccionadas[0]];
+              var b = nums[seleccionadas[1]];
+              if (a + b === objetivo) {
+                puntos++;
+                info.textContent = 'Objetivo: ' + objetivo + ' · Puntos: ' + puntos;
+                generar();
+                render();
+              } else {
+                info.textContent = 'No suman ' + objetivo + '. Intenta otra vez.';
+                setTimeout(function () {
+                  seleccionadas = [];
+                  render();
+                }, 800);
+              }
+            } else {
+              render();
+            }
+          });
+        })(idx, n);
+        grid.appendChild(cel);
+      });
+    }
+    generar();
+    render();
+    cont.appendChild(info);
+    cont.appendChild(grid);
+  }
+
+  /* --- 12.31 MEMORIA FLASH --- */
+  function juegoMemoriaflash() {
+    limpiarContenido();
+    marcarActivo('memoriaflash');
+    cabeceraJuego('❦ Memoria Flash', 'Un número aparecerá brevemente. ¿Lo recuerdas?');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Presiona "Iniciar" para empezar';
+    var pantalla = document.createElement('div');
+    pantalla.style.width = '200px';
+    pantalla.style.height = '200px';
+    pantalla.style.margin = '20px auto';
+    pantalla.style.display = 'flex';
+    pantalla.style.alignItems = 'center';
+    pantalla.style.justifyContent = 'center';
+    pantalla.style.fontSize = '4rem';
+    pantalla.style.fontFamily = 'var(--fuente-titulo)';
+    pantalla.style.fontWeight = '900';
+    pantalla.style.color = 'var(--color-carmesin-glow)';
+    pantalla.style.background = 'rgba(10,3,3,0.8)';
+    pantalla.style.border = '2px solid var(--color-borde)';
+    pantalla.style.borderRadius = '14px';
+    pantalla.style.textShadow = '0 0 20px rgba(230,0,0,0.5)';
+    pantalla.textContent = '?';
+    var input = document.createElement('input');
+    input.type = 'number';
+    input.style.width = '150px';
+    input.style.padding = '10px';
+    input.style.fontSize = '1.5rem';
+    input.style.textAlign = 'center';
+    input.style.background = 'rgba(0,0,0,0.4)';
+    input.style.border = '1px solid var(--color-borde)';
+    input.style.borderRadius = '8px';
+    input.style.color = '#fff';
+    input.style.display = 'block';
+    input.style.margin = '10px auto';
+    input.disabled = true;
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '10px';
+    var nivel = 1;
+    var puntos = 0;
+    var digitos = 2;
+
+    function jugar() {
+      var num = '';
+      for (var i = 0; i < digitos; i++) {
+        num += Math.floor(Math.random() * 10);
+      }
+      pantalla.textContent = num;
+      info.textContent = 'Nivel ' + nivel + ' · Memoriza...';
+      setTimeout(function () {
+        pantalla.textContent = '?';
+        input.disabled = false;
+        input.value = '';
+        input.focus();
+        info.textContent = 'Nivel ' + nivel + ' · ¿Qué número era?';
+      }, 1000 + digitos * 300);
+      input.onkeydown = function (e) {
+        if (e.key === 'Enter') {
+          if (parseInt(input.value) === parseInt(num)) {
+            puntos++;
+            nivel++;
+            digitos = 2 + Math.floor(nivel / 2);
+            info.textContent = '¡Correcto! Puntos: ' + puntos;
+            input.disabled = true;
+            setTimeout(jugar, 800);
+          } else {
+            info.textContent = 'Era ' + num + '. Puntos: ' + puntos + '. Te amo igual. ♥';
+            input.disabled = true;
+            botonReiniciar('↻ Reiniciar', juegoMemoriaflash);
+          }
+        }
+      };
+    }
+    btnIniciar.addEventListener('click', function () {
+      nivel = 1;
+      puntos = 0;
+      digitos = 2;
+      btnIniciar.style.display = 'none';
+      jugar();
+    });
+    cont.appendChild(info);
+    cont.appendChild(pantalla);
+    cont.appendChild(input);
+    cont.appendChild(btnIniciar);
+  }
+
+  /* --- 12.32 EQUILIBRIO DEL AMOR --- */
+  function juegoEquilibrio() {
+    limpiarContenido();
+    marcarActivo('equilibrio');
+    cabeceraJuego('✜ Equilibrio del Amor', 'Mantén la balanza equilibrada: teclas ← → en teclado o los botones en pantalla.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Equilibrio: 100% · Tiempo: 30s';
+    var canvas = document.createElement('canvas');
+    canvas.width = 400;
+    canvas.height = 250;
+    canvas.style.background = 'rgba(5,2,4,0.9)';
+    canvas.style.border = '1px solid var(--color-borde)';
+    canvas.style.borderRadius = '10px';
+    canvas.style.margin = '15px auto';
+    canvas.style.display = 'block';
+    canvas.style.maxWidth = '100%';
+    var ctx = canvas.getContext('2d');
+    var balance = 0; // -100 a 100
+    var fuerza = 0;
+    var tiempo = 30;
+    var puntos = 0;
+    var activo = false;
+    var animId = null;
+    var interval = null;
+    var cx = canvas.width / 2;
+    var cy = canvas.height / 2 - 20;
+    var BRAZO = 130;
+
+    function dibujar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Base
+      ctx.fillStyle = '#333';
+      ctx.fillRect(cx - 15, cy + 60, 30, 40);
+      // Balanza (rota según balance)
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(balance * Math.PI / 180);
+      ctx.fillStyle = '#8b0000';
+      ctx.fillRect(-BRAZO, -5, BRAZO * 2, 10);
+      ctx.strokeStyle = '#e60000';
+      ctx.strokeRect(-BRAZO, -5, BRAZO * 2, 10);
+      // Platos
+      ctx.fillStyle = '#e60000';
+      ctx.beginPath(); ctx.arc(-BRAZO, 0, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(BRAZO, 0, 20, 0, Math.PI * 2); ctx.fill();
+      // Corazones
+      ctx.font = '18px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#fff';
+      ctx.fillText('♥', -BRAZO, 0);
+      ctx.fillText('♥', BRAZO, 0);
+      ctx.restore();
+      // Info
+      ctx.font = '14px serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.textAlign = 'center';
+      var eq = Math.round(100 - Math.min(100, Math.abs(balance)));
+      ctx.fillText('Equilibrio: ' + eq + '% · Tiempo: ' + tiempo + 's', cx, 25);
+      // Barra de equilibrio
+      var barW = 200;
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.fillRect(cx - barW / 2, canvas.height - 30, barW, 10);
+      var barPos = cx + (balance / 100) * barW / 2;
+      ctx.fillStyle = Math.abs(balance) < 20 ? '#4ade80' : (Math.abs(balance) < 50 ? '#fbbf24' : '#e60000');
+      ctx.fillRect(barPos - 5, canvas.height - 32, 10, 14);
+    }
+    function animar() {
+      if (!activo) return;
+      // Fuerza aleatoria que desbalancea (suave para que sea jugable)
+      fuerza = (Math.random() - 0.5) * 0.7;
+      balance += fuerza;
+      // Presión sostenida de los botones táctiles
+      if (presionIzq) balance -= 1.1;
+      if (presionDer) balance += 1.1;
+      // El usuario contrarresta con las teclas o botones
+      balance = Math.max(-100, Math.min(100, balance));
+      if (Math.abs(balance) >= 100) {
+        fin();
+        return;
+      }
+      puntos = Math.max(puntos, Math.round(100 - Math.abs(balance)));
+      dibujar();
+      animId = requestAnimationFrame(animar);
+    }
+    function onKeyDown(e) {
+      if (!activo) return;
+      if (e.key === 'ArrowLeft') { balance -= 8; e.preventDefault(); }
+      if (e.key === 'ArrowRight') { balance += 8; e.preventDefault(); }
+    }
+    // Controles táctiles en pantalla (para móvil): mantener presionado
+    var controles = document.createElement('div');
+    controles.style.display = 'flex';
+    controles.style.gap = '14px';
+    controles.style.justifyContent = 'center';
+    controles.style.marginTop = '12px';
+    var presionIzq = false;
+    var presionDer = false;
+    function botonControl(texto, esIzquierda) {
+      var b = document.createElement('button');
+      b.className = 'btn-secondary';
+      b.textContent = texto;
+      b.style.fontSize = '1.6rem';
+      b.style.padding = '10px 26px';
+      b.style.minWidth = '90px';
+      b.style.userSelect = 'none';
+      b.style.touchAction = 'manipulation';
+      var iniciar = function (e) {
+        e.preventDefault();
+        if (!activo) return;
+        if (esIzquierda) presionIzq = true; else presionDer = true;
+        b.style.transform = 'scale(0.93)';
+      };
+      var soltar = function () {
+        if (esIzquierda) presionIzq = false; else presionDer = false;
+        b.style.transform = '';
+      };
+      b.addEventListener('pointerdown', iniciar);
+      b.addEventListener('pointerup', soltar);
+      b.addEventListener('pointerleave', soltar);
+      b.addEventListener('pointercancel', soltar);
+      return b;
+    }
+    var btnIzq = botonControl('◀', true);
+    var btnDer = botonControl('▶', false);
+    controles.appendChild(btnIzq);
+    controles.appendChild(btnDer);
+    function fin() {
+      activo = false;
+      presionIzq = false;
+      presionDer = false;
+      clearInterval(interval);
+      cancelAnimationFrame(animId);
+      info.textContent = 'Se desequilibró. Mejor equilibrio: ' + puntos + '%. Te amo igual. ♥';
+      document.removeEventListener('keydown', onKeyDown);
+      botonReiniciar('↻ Reiniciar', juegoEquilibrio);
+    }
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '10px';
+    btnIniciar.addEventListener('click', function () {
+      activo = true;
+      balance = 0;
+      tiempo = 30;
+      puntos = 0;
+      btnIniciar.style.display = 'none';
+      document.addEventListener('keydown', onKeyDown);
+      interval = setInterval(function () {
+        tiempo--;
+        if (tiempo <= 0) {
+          clearInterval(interval);
+          activo = false;
+          cancelAnimationFrame(animId);
+          info.textContent = '¡Ganaste! Mejor equilibrio: ' + puntos + '%. ♥';
+          document.removeEventListener('keydown', onKeyDown);
+          botonReiniciar('↻ Reiniciar', juegoEquilibrio);
+        }
+      }, 1000);
+      animId = requestAnimationFrame(animar);
+      JuegoActivo.setLimpiar(function () {
+        clearInterval(interval);
+        cancelAnimationFrame(animId);
+        document.removeEventListener('keydown', onKeyDown);
+      });
+    });
+    cont.appendChild(info);
+    cont.appendChild(canvas);
+    cont.appendChild(controles);
+    cont.appendChild(btnIniciar);
+    dibujar(); // Estado inicial visible antes de iniciar
+  }
+
+  /* --- 12.33 FLAPPY CORAZÓN --- */
+  function juegoFlappy() {
+    limpiarContenido();
+    marcarActivo('flappy');
+    cabeceraJuego('❧ Flappy Corazón', 'Toca la pantalla (o pulsa ESPACIO / clic) para aletear y esquivar las columnas de cartas. Cada pareja superada es un punto.');
+    var cont = document.getElementById('juego-contenedor');
+    var info = document.createElement('p');
+    info.className = 'juego-info';
+    info.textContent = 'Puntos: 0 · Récord: ' + (parseInt(localStorage.getItem('flappyRecord') || '0', 10)) + ' · Corazones: 3';
+    var canvas = document.createElement('canvas');
+    canvas.width = 420;
+    canvas.height = 460;
+    canvas.style.background = 'linear-gradient(180deg, rgba(12,3,4,0.95), rgba(30,7,7,0.95))';
+    canvas.style.border = '1px solid var(--color-borde)';
+    canvas.style.borderRadius = '12px';
+    canvas.style.margin = '12px auto';
+    canvas.style.display = 'block';
+    canvas.style.maxWidth = '100%';
+    canvas.style.maxHeight = '70vh';
+    canvas.style.touchAction = 'manipulation';
+    canvas.style.boxShadow = 'inset 0 0 50px rgba(139,0,0,0.2), 0 10px 30px rgba(0,0,0,0.5)';
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var px = 90, py = H / 2, vy = 0;
+    var GRAVEDAD = 0.32, IMPULSO = -6.4;
+    var columnas = [];
+    var GAP = 150, ANCHO_COL = 56;
+    var puntos = 0, corazones = 3;
+    var activo = false, animId = null, frame = 0;
+    var aleteo = 0;
+    var destellos = [];
+
+    function columnaNueva(x) {
+      var hueco = 90 + Math.random() * (H - 180 - GAP);
+      return { x: x, hueco: hueco, pasada: false, recienGolpe: false };
+    }
+    columnas.push(columnaNueva(W + 100));
+    columnas.push(columnaNueva(W + 100 + 190));
+    columnas.push(columnaNueva(W + 100 + 380));
+
+    function reset() {
+      px = 90; py = H / 2; vy = 0;
+      puntos = 0; corazones = 3; frame = 0;
+      columnas.forEach(function (c, i) { var n = columnaNueva(W + 100 + i * 190); c.x = n.x; c.hueco = n.hueco; c.pasada = false; c.recienGolpe = false; });
+      destellos = [];
+      info.textContent = 'Puntos: 0 · Corazones: 3';
+    }
+
+    function aletear(e) {
+      if (!activo) return;
+      if (e && e.type === 'keydown') {
+        if (e.code !== 'Space' && e.key !== ' ') return;
+        e.preventDefault();
+      }
+      vy = IMPULSO;
+      aleteo = 8;
+      destellos.push({ x: px - 16, y: py + 14, vida: 22 });
+    }
+
+    function perder() {
+      activo = false;
+      cancelAnimationFrame(animId);
+      var record = parseInt(localStorage.getItem('flappyRecord') || '0', 10);
+      if (puntos > record) { localStorage.setItem('flappyRecord', String(puntos)); }
+      info.textContent = (corazones <= 0 ? 'Sin corazones… ' : 'Choque fatal… ') + 'Puntos: ' + puntos +
+        ' · Récord: ' + Math.max(record, puntos) + '. Cada obstáculo fue una prueba y seguiste volando hacia mí. ♥';
+      document.removeEventListener('keydown', teclado);
+      botonReiniciar('↻ Reiniciar', function () {
+        var btns = cont.querySelectorAll('.btn-secondary');
+        btns.forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); });
+        reset();
+        activo = true;
+        document.addEventListener('keydown', teclado);
+        cancelAnimationFrame(animId);
+        animId = requestAnimationFrame(ciclo);
+      });
+    }
+
+    function dibujarFondo() {
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      for (var i = 0; i < 26; i++) {
+        var sx = (i * 97 + frame * 0.4) % W;
+        var sy = (i * 149) % H;
+        var tw = 0.5 + Math.abs(Math.sin(frame / 30 + i)) * 1.5;
+        ctx.fillRect(sx, sy, tw, tw);
+      }
+      var sueloY = H - 24;
+      ctx.fillStyle = 'rgba(20,4,4,0.95)';
+      ctx.fillRect(0, sueloY, W, 24);
+      ctx.strokeStyle = 'rgba(184,0,0,0.5)';
+      ctx.beginPath();
+      ctx.moveTo(0, sueloY);
+      ctx.lineTo(W, sueloY);
+      ctx.stroke();
+      var desfase = (frame * 1.6) % 34;
+      ctx.fillStyle = 'rgba(184,0,0,0.25)';
+      for (var x = -desfase; x < W; x += 34) {
+        ctx.fillRect(x, sueloY, 17, 3);
+      }
+    }
+
+    function dibujarColumna(c) {
+      var sueloY = H - 24;
+      var grad = ctx.createLinearGradient(c.x, 0, c.x + ANCHO_COL, 0);
+      grad.addColorStop(0, '#4a0808');
+      grad.addColorStop(0.5, '#8b0000');
+      grad.addColorStop(1, '#4a0808');
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = 'rgba(230,0,0,0.6)';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(c.x, 0, ANCHO_COL, c.hueco);
+      ctx.strokeRect(c.x, -4, ANCHO_COL, c.hueco + 4);
+      ctx.fillStyle = 'rgba(230,0,0,0.85)';
+      ctx.fillRect(c.x - 4, c.hueco - 12, ANCHO_COL + 8, 12);
+      var yInferior = c.hueco + GAP;
+      ctx.fillStyle = grad;
+      ctx.fillRect(c.x, yInferior, ANCHO_COL, sueloY - yInferior);
+      ctx.strokeRect(c.x, yInferior, ANCHO_COL, sueloY - yInferior + 4);
+      ctx.fillStyle = 'rgba(230,0,0,0.85)';
+      ctx.fillRect(c.x - 4, yInferior, ANCHO_COL + 8, 12);
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.font = '13px serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('♥', c.x + ANCHO_COL / 2, c.hueco - 22);
+      ctx.fillText('♥', c.x + ANCHO_COL / 2, yInferior + 26);
+    }
+
+    function dibujarCorazon(x, y, angulo) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angulo);
+      ctx.shadowColor = 'rgba(230,0,0,0.8)';
+      ctx.shadowBlur = 14;
+      ctx.font = '30px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('♥', 0, 0);
+      ctx.restore();
+    }
+
+    function ciclo() {
+      if (!activo) return;
+      frame++;
+      ctx.clearRect(0, 0, W, H);
+      dibujarFondo();
+      vy += GRAVEDAD;
+      py += vy;
+      if (aleteo > 0) { aleteo--; }
+      var sueloY = H - 24;
+      for (var i = 0; i < columnas.length; i++) {
+        var c = columnas[i];
+        c.x -= 2.1;
+        if (c.x + ANCHO_COL < 0) {
+          var nueva = columnaNueva(W + 60);
+          c.x = nueva.x; c.hueco = nueva.hueco; c.pasada = false; c.recienGolpe = false;
+        }
+        dibujarColumna(c);
+        var dentroX = px + 13 > c.x && px - 13 < c.x + ANCHO_COL;
+        var golpe = dentroX && (py - 13 < c.hueco || py + 13 > c.hueco + GAP);
+        if (golpe && !c.recienGolpe) {
+          corazones--;
+          c.recienGolpe = true;
+          py = Math.min(Math.max(py, 20), sueloY - 20);
+          vy = 0;
+          info.textContent = 'Puntos: ' + puntos + ' · Corazones: ' + Math.max(0, corazones);
+          if (corazones <= 0) { perder(); return; }
+        }
+        if (c.x + ANCHO_COL < px - 13 && !c.pasada) {
+          c.pasada = true;
+          puntos++;
+          info.textContent = 'Puntos: ' + puntos + ' · Corazones: ' + corazones;
+        }
+        if (c.x > W) c.recienGolpe = false;
+      }
+      if (py + 13 >= sueloY) { perder(); return; }
+      if (py - 13 < 0) { py = 13; vy = 0; }
+      for (var d = destellos.length - 1; d >= 0; d--) {
+        var s = destellos[d];
+        s.vida--;
+        s.x -= 0.8;
+        s.y += 0.5;
+        if (s.vida <= 0) { destellos.splice(d, 1); continue; }
+        ctx.fillStyle = 'rgba(255,100,100,' + (s.vida / 22 * 0.8) + ')';
+        ctx.font = (10 + (22 - s.vida) / 3) + 'px serif';
+        ctx.fillText('✦', s.x, s.y);
+      }
+      var angulo = Math.max(-0.5, Math.min(1.1, vy / 10));
+      dibujarCorazon(px, py, angulo + (aleteo > 0 ? -0.15 : 0));
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.font = 'bold 26px Cinzel, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(puntos), W / 2, 44);
+      animId = requestAnimationFrame(ciclo);
+    }
+
+    function teclado(e) { aletear(e); }
+    canvas.addEventListener('pointerdown', function () { aletear(); });
+
+    var btnIniciar = document.createElement('button');
+    btnIniciar.textContent = '▶ Iniciar';
+    btnIniciar.className = 'btn-primary';
+    btnIniciar.style.marginTop = '10px';
+    btnIniciar.addEventListener('click', function () {
+      activo = true;
+      reset();
+      btnIniciar.style.display = 'none';
+      document.addEventListener('keydown', teclado);
+      animId = requestAnimationFrame(ciclo);
+      JuegoActivo.setLimpiar(function () {
+        activo = false;
+        cancelAnimationFrame(animId);
+        document.removeEventListener('keydown', teclado);
+      });
+    });
+    cont.appendChild(info);
+    cont.appendChild(canvas);
+    cont.appendChild(btnIniciar);
+  }
+
   // Atajo para limpiarContenido (algunas funciones lo usan)
   function limpiarContenido() { limpiarContenedor(); }
 
@@ -3734,11 +5145,21 @@
     parejas: juegoParejas,
     reflejos: juegoReflejos,
     matematicas: juegoMatematicas,
-    adivina2: juegoAdivina2,
+    flappy: juegoFlappy,
     colores: juegoColores,
     gato: juegoGato,
     numeros: juegoNumeros,
-    memoria3d: juegoMemoria3D
+    memoria3d: juegoMemoria3D,
+    hanoi: juegoHanoi,
+    burbujas: juegoBurbujas,
+    ritmo: juegoRitmo,
+    torre: juegoTorre,
+    puzzle: juegoPuzzle,
+    candado: juegoCandado,
+    flechas: juegoFlechas,
+    sumas: juegoSumas,
+    memoriaflash: juegoMemoriaflash,
+    equilibrio: juegoEquilibrio
   };
 
   function initJuegos() {
@@ -3946,28 +5367,125 @@
   }
 
   /* =========================================================
-     VIDEOS — Forzar silencio total (sin audio)
+     VIDEOS — Silencio absoluto garantizado, sin excepciones
+     - Sin controles nativos: no existe botón de volumen
+     - Controles propios: play/pausa, barra y tiempo (sin audio)
+     - Interceptores que anulan CUALQUIER intento de sonido
+     - Si falta el archivo: mensaje elegante en lugar de reproductor roto
      ========================================================= */
+  function silenciarVideo(v) {
+    v.muted = true;
+    v.volume = 0;
+    v.removeAttribute('controls');
+    v.setAttribute('disablepictureinpicture', '');
+    v.setAttribute('disableremoteplayback', '');
+    function bloquear() { v.muted = true; v.volume = 0; }
+    v.addEventListener('volumechange', function () {
+      if (!v.muted || v.volume > 0) bloquear();
+    });
+    v.addEventListener('play', bloquear);
+    v.addEventListener('playing', bloquear);
+    v.addEventListener('loadstart', bloquear);
+    v.addEventListener('loadedmetadata', bloquear);
+    v.addEventListener('seeked', bloquear);
+  }
+
+  function crearControlesVideo(v) {
+    // Envolver el video en un marco con controles propios (sin volumen)
+    var wrapper = document.createElement('div');
+    wrapper.className = 'video-marco';
+    v.parentNode.insertBefore(wrapper, v);
+    wrapper.appendChild(v);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'video-play-btn';
+    btn.innerHTML = '<span>▶</span>';
+    btn.setAttribute('aria-label', 'Reproducir (sin sonido)');
+
+    var aviso = document.createElement('div');
+    aviso.className = 'video-aviso-silencio';
+    aviso.textContent = '✦ sin sonido ✦';
+
+    var barra = document.createElement('div');
+    barra.className = 'video-progreso';
+    var relleno = document.createElement('div');
+    relleno.className = 'video-progreso-relleno';
+    barra.appendChild(relleno);
+
+    var rotulo = document.createElement('div');
+    rotulo.className = 'video-tiempo';
+    rotulo.textContent = '0:00';
+
+    function fmt(s) {
+      s = Math.max(0, Math.floor(s || 0));
+      return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    }
+    function alternar(ev) {
+      ev.stopPropagation();
+      v.muted = true; v.volume = 0;
+      if (v.paused) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else { v.pause(); }
+    }
+    btn.addEventListener('click', alternar);
+    v.addEventListener('click', alternar);
+
+    barra.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var r = barra.getBoundingClientRect();
+      if (v.duration) v.currentTime = (ev.clientX - r.left) / r.width * v.duration;
+    });
+
+    v.addEventListener('play', function () {
+      btn.innerHTML = '<span>⏸</span>';
+      wrapper.classList.add('reproduciendo');
+    });
+    v.addEventListener('pause', function () {
+      btn.innerHTML = '<span>▶</span>';
+      wrapper.classList.remove('reproduciendo');
+    });
+    v.addEventListener('ended', function () {
+      btn.innerHTML = '<span>▶</span>';
+      wrapper.classList.remove('reproduciendo');
+      v.currentTime = 0;
+    });
+    v.addEventListener('timeupdate', function () {
+      if (v.duration) {
+        relleno.style.width = (v.currentTime / v.duration * 100) + '%';
+        rotulo.textContent = fmt(v.currentTime);
+      }
+    });
+
+    // Archivo faltante → mensaje elegante (no reproductor roto)
+    function mostrarFalta() {
+      if (wrapper.querySelector('.video-falta-msg')) return;
+      wrapper.classList.add('video-falta');
+      var msg = document.createElement('div');
+      msg.className = 'video-falta-msg';
+      msg.innerHTML = '<span class="video-falta-icono">◈</span>' +
+        '<strong>Video pendiente</strong>' +
+        '<small>Guarda tu archivo en la carpeta «videos»<br>y pon su nombre en el bloque HTML.</small>';
+      wrapper.appendChild(msg);
+    }
+    v.addEventListener('error', mostrarFalta);
+    var src = v.querySelector('source');
+    if (src) src.addEventListener('error', mostrarFalta);
+    // Si el archivo ya falló ANTES de inicializar (p. ej. 404 temprano),
+    // el estado de red lo delata: mostrar el aviso de inmediato
+    if (v.error || v.networkState === v.NETWORK_NO_SOURCE) mostrarFalta();
+
+    wrapper.appendChild(aviso);
+    wrapper.appendChild(btn);
+    wrapper.appendChild(barra);
+    wrapper.appendChild(rotulo);
+  }
+
   function initVideosMuted() {
-    var videos = document.querySelectorAll('video');
-    videos.forEach(function(v) {
-      v.muted = true;
-      v.volume = 0;
-      // Re-forzar mute cada vez que se intenta reproducir
-      v.addEventListener('volumechange', function() {
-        if (!v.muted || v.volume > 0) {
-          v.muted = true;
-          v.volume = 0;
-        }
-      });
-      v.addEventListener('play', function() {
-        v.muted = true;
-        v.volume = 0;
-      });
-      v.addEventListener('loadstart', function() {
-        v.muted = true;
-        v.volume = 0;
-      });
+    document.querySelectorAll('video').forEach(function (v) {
+      silenciarVideo(v);
+      if (v.closest('.video-card')) crearControlesVideo(v);
     });
   }
 
@@ -4006,19 +5524,29 @@
       var previewWrap = document.createElement('div');
       previewWrap.className = 'sorpresa-preview-wrap';
 
-      // YouTube: embed real del video
+      // YouTube: embed real del video — SIEMPRE silenciado, sin excepción
       var ytMatch = link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if (ytMatch) {
         var ytIframe = document.createElement('iframe');
-        ytIframe.src = 'https://www.youtube.com/embed/' + ytMatch[1];
+        ytIframe.src = 'https://www.youtube.com/embed/' + ytMatch[1] +
+          '?mute=1&enablejsapi=1&playsinline=1&rel=0';
         ytIframe.width = '100%';
         ytIframe.height = '200';
         ytIframe.frameBorder = '0';
-        ytIframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        ytIframe.allowFullscreen = true;
+        ytIframe.allow = 'autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        // Sin allowfullscreen de sonido: nunca se permite audio
         ytIframe.loading = 'lazy';
         ytIframe.className = 'sorpresa-iframe';
         previewWrap.appendChild(ytIframe);
+        // Reforzar silencio por API (postMessage) cada 1.5s, sin costo apreciable
+        setInterval(function () {
+          try {
+            ytIframe.contentWindow.postMessage(
+              JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
+            ytIframe.contentWindow.postMessage(
+              JSON.stringify({ event: 'command', func: 'setVolume', args: [0] }), '*');
+          } catch (e) { /* el iframe aún no está listo */ }
+        }, 1500);
       }
       // Spotify: embed real del track/playlist
       else if (plataforma === 'Spotify') {
