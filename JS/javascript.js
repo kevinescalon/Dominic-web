@@ -32,28 +32,29 @@
 
   // [EDITAR] Mensajes de amor aleatorios (botón flotante ♥)
   var MENSAJES_AMOR = [
-    'En cada amanecer te elijo de nuevo, y en cada anochecer te doy gracias.',
-    'Eres mi lugar favorito en el mundo entero.',
-    'Si el amor tuviera forma, tendría tu rostro.',
-    'Tú eres la respuesta a todas las preguntas que no sabía hacer.',
+    'Eres lo mejor que me ha pasado en esta vida.',
+    'Eres mi lugar favorito.',
+    'Si el amor tuviera forma, tendría tu carita.',
+    'Tú eres la razon de mi felicidad.',
     'Te amo no por lo que eres, sino por lo que soy cuando estoy contigo.',
-    'Mi corazón late tu nombre en morse, y solo tú sabes leerlo.',
-    'Contigo hasta el fin del mundo, y un día más.',
-    'Eres el verso que faltaba en mi poema.',
-    'Cada día a tu lado es una página nueva en este códice.',
-    'Te busco en cada canción, en cada estrella, en cada silencio.',
-    'No hay distancia que apague lo que siento por ti.',
-    'Tu sonrisa es mi refugio favorito.',
-    'Prometo amarte incluso cuando el reloj se cansa de contar.',
-    'Eres mi hoy, mi mañana y todos mis después.',
-    'Te amo con la paciencia de las estrellas viejas.'
+    'Mi corazón es solo tuyo.',
+    'Contigo en las buenas y las malas, siempre.',
+    'Eres mi todo amorcito.',
+    'Pasar un dia mas de vida contigo es lo mejor que me pudo haber pasado.',
+    'Siempre una parte de mi pasa pensando en ti todo el tiempo.',
+    'Nunca me canso de demostrarte mi amor sincero.',
+    'Tu sonrisa es lo mas lindo que he visto, y lo que mas me puede llenar el corazon.',
+    'Te amo con todo mi ser Dominic.',
+    'Eres lo que quiero en mi vida y en mi futuro.',
+    'Te amo como no he amado a ningun ser vivo en este mundo.'
   ];
 
   // [EDITAR] Palabras para el ahorcado (relacionadas con el amor)
   var AHORCADO_PALABRAS = [
     'BESO', 'ABRAZO', 'AMOR', 'CORAZON', 'PROMESA', 'ETERNIDAD',
     'CARIÑO', 'ENTREGA', 'QUERER', 'ROMANCE', 'DETALLE', 'COMPROMISO',
-    'FIDELIDAD', 'TERNURA', 'PASION', 'CONFIANZA', 'COMPAÑIA'
+    'FIDELIDAD', 'TERNURA', 'PASION', 'CONFIANZA', 'COMPAÑIA', 'DOMINIC', 'PACIENCIA', 'LEALTAD', 'CONFIANZA', 'AMOR PURO', 'SINCERIDAD', 'ALMA GEMELA'
+    
   ];
 
   // [EDITAR] Preguntas del quiz de amor
@@ -1652,7 +1653,7 @@
     }, 650);
 
     /* OLEADA 7: Palabras gigantes de amor */
-    var frases = ['TE AMO', 'ERES MI TODO', 'KEVIN \u2665 DOMINIC', 'MI CORAZÓN ES TUYO', 'POR SIEMPRE', 'MI CHICA', 'TE ELIJO'];
+    var frases = ['TE AMO', 'ERES MI TODO', 'KEVIN \u2665 DOMINIC', 'MI CORAZÓN ES SOLO TUYO', 'JUNTOS POR SIEMPRE', 'MI NIÑO', 'TE ADORO'];
     frases.forEach(function (f, i) { palabraAmor(f, 400 + i * 420); });
 
     /* OLEADA 8: Segunda marea de subida (remate) */
@@ -1713,11 +1714,82 @@
     return b;
   }
 
+  /* --- Controles de teclado universales para los juegos ---
+     Cualquier rejilla recibe: clic o Tab para enfocar una celda, flechas para
+     moverse entre celdas y Enter/Espacio para activar (equivale al clic). */
+  function elementosEnfocables(grid, selector) {
+    return Array.prototype.filter.call(
+      grid.querySelectorAll(selector || ':scope > div'),
+      function (el) { return el.getClientRects().length > 0; }
+    );
+  }
+  function vecinoEnfocable(items, el, dir) {
+    if (!el || items.indexOf(el) === -1) return items[0] || null;
+    var r = el.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var horizontal = dir === 'ArrowLeft' || dir === 'ArrowRight';
+    var mejor = null, mejorCosto = Infinity;
+    items.forEach(function (it) {
+      if (it === el) return;
+      var r2 = it.getBoundingClientRect();
+      var x = r2.left + r2.width / 2, y = r2.top + r2.height / 2;
+      var avance = dir === 'ArrowRight' ? x - cx : dir === 'ArrowLeft' ? cx - x :
+                   dir === 'ArrowDown' ? y - cy : cy - y;
+      var lateral = horizontal ? Math.abs(y - cy) : Math.abs(x - cx);
+      if (avance < 2) return;
+      if (lateral > Math.max(40, (horizontal ? r.height : r.width) * 0.75)) return;
+      var costo = avance + lateral * 2.5;
+      if (costo < mejorCosto) { mejorCosto = costo; mejor = it; }
+    });
+    return mejor;
+  }
+  function activarTecladoRejilla(grid, selector, teclaExtra) {
+    function marcar() {
+      elementosEnfocables(grid, selector).forEach(function (el) {
+        if (el.tagName === 'BUTTON' || el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      });
+    }
+    marcar();
+    var obs = new MutationObserver(marcar);
+    obs.observe(grid, { childList: true });
+    grid.addEventListener('keydown', function (e) {
+      if (!grid.isConnected) { obs.disconnect(); return; }
+      var items = elementosEnfocables(grid, selector).filter(function (el) {
+        return !el.hasAttribute('disabled');
+      });
+      var enfocado = document.activeElement;
+      var idx = items.indexOf(enfocado);
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (idx !== -1) { e.preventDefault(); enfocado.click(); }
+        return;
+      }
+      if (teclaExtra && idx !== -1) teclaExtra(e.key, enfocado, e);
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) === -1) return;
+      e.preventDefault();
+      var destino = vecinoEnfocable(items, enfocado, e.key);
+      if (destino) destino.focus();
+    });
+  }
+  /* Registro de teclas globales que se limpia sola al cambiar de juego */
+  function registrarTecladoGlobal(fn) {
+    var previa = JuegoActivo.limpiar;
+    document.addEventListener('keydown', fn);
+    JuegoActivo.setLimpiar(function () {
+      try { previa(); } catch (err) {}
+      document.removeEventListener('keydown', fn);
+    });
+  }
+  function escribiendoEnInput(e) {
+    var t = e.target;
+    return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+  }
+
   /* --- 12.1 MEMORIA --- */
   function juegoMemoria() {
     limpiarContenedor();
     marcarActivo('memoria');
-    cabeceraJuego('❦ Memoria', 'Encuentra todos los pares antes de quedarte sin intentos.');
+    cabeceraJuego('❦ Memoria', 'Encuentra todos los pares. Clic o Tab + flechas + Enter.');
     var cont = document.getElementById('juego-contenedor');
     var emojis = ['❦','✦','♥','☽','✧','❀','♛','♢'];
     var cartas = emojis.concat(emojis);
@@ -1775,6 +1847,7 @@
     });
     cont.appendChild(info);
     cont.appendChild(grid);
+    activarTecladoRejilla(grid, ':scope > div');
     botonReiniciar('↻ Reiniciar', juegoMemoria);
   }
 
@@ -1782,7 +1855,7 @@
   function juegoBuscaminas() {
     limpiarContenedor();
     marcarActivo('buscaminas');
-    cabeceraJuego('✧ Buscaminas', 'Toca para revelar. Mantén pulsado o clic derecho para bandera.');
+    cabeceraJuego('✧ Buscaminas', 'Clic o Enter para revelar · clic derecho, pulsación larga o tecla F para bandera.');
     var cont = document.getElementById('juego-contenedor');
     var TAM = 9, MINAS = 10;
     var info = document.createElement('p');
@@ -1863,31 +1936,33 @@
       }
     }
 
+    function alternarBandera(rr, cc, cel) {
+      if (fin || tablero[rr][cc].rev) return;
+      tablero[rr][cc].bandera = !tablero[rr][cc].bandera;
+      cel.classList.toggle('bandera');
+      cel.textContent = tablero[rr][cc].bandera ? '⚑' : '';
+      var bf = 0;
+      for (var i = 0; i < TAM; i++) for (var j = 0; j < TAM; j++) if (tablero[i][j].bandera) bf++;
+      info.textContent = 'Minas: ' + MINAS + ' · Banderas: ' + bf;
+    }
+
     for (var r = 0; r < TAM; r++) {
       for (var c = 0; c < TAM; c++) {
         (function (rr, cc) {
           var cel = document.createElement('div');
           cel.className = 'celda buscaminas-celda';
+          cel.dataset.r = rr;
+          cel.dataset.c = cc;
           cel.addEventListener('click', function () { if (!fin) revelar(rr, cc); });
           cel.addEventListener('contextmenu', function (e) {
             e.preventDefault();
-            if (fin || tablero[rr][cc].rev) return;
-            tablero[rr][cc].bandera = !tablero[rr][cc].bandera;
-            cel.classList.toggle('bandera');
-            cel.textContent = tablero[rr][cc].bandera ? '⚑' : '';
-            var bf = 0;
-            for (var i = 0; i < TAM; i++) for (var j = 0; j < TAM; j++) if (tablero[i][j].bandera) bf++;
-            info.textContent = 'Minas: ' + MINAS + ' · Banderas: ' + bf;
+            alternarBandera(rr, cc, cel);
           });
           // Soporte pulsación larga en móvil
           var pressTimer = null;
           cel.addEventListener('touchstart', function () {
             pressTimer = setTimeout(function () {
-              if (!fin && !tablero[rr][cc].rev) {
-                tablero[rr][cc].bandera = !tablero[rr][cc].bandera;
-                cel.classList.toggle('bandera');
-                cel.textContent = tablero[rr][cc].bandera ? '⚑' : '';
-              }
+              alternarBandera(rr, cc, cel);
               pressTimer = null;
             }, 500);
           });
@@ -1900,6 +1975,13 @@
     }
     cont.appendChild(info);
     cont.appendChild(grid);
+    // Teclado: flechas mueven el foco, Enter revela, F pone bandera
+    activarTecladoRejilla(grid, ':scope > div', function (tecla, el, ev) {
+      if (tecla === 'f' || tecla === 'F') {
+        ev.preventDefault();
+        alternarBandera(parseInt(el.dataset.r, 10), parseInt(el.dataset.c, 10), el);
+      }
+    });
     botonReiniciar('↻ Reiniciar', juegoBuscaminas);
   }
 
@@ -2093,6 +2175,7 @@
     cont.appendChild(info);
     cont.appendChild(grid);
     render();
+    activarTecladoRejilla(grid, ':scope > div');
     botonReiniciar('↻ Reiniciar', juegoTresEnRaya);
   }
 
@@ -2100,7 +2183,7 @@
   function juegoQuiz() {
     limpiarContenedor();
     marcarActivo('quiz');
-    cabeceraJuego('♥ Quiz de Amor', 'Demuestra cuánto nos conoces.');
+    cabeceraJuego('♥ Quiz de Amor', 'Demuestra cuánto nos conoces. Clic o teclas 1, 2, 3…');
     var cont = document.getElementById('juego-contenedor');
     var idx = 0, puntos = 0;
     var info = document.createElement('p');
@@ -2141,13 +2224,21 @@
     }
     cont.appendChild(info);
     render();
+    // Teclado: responde con 1, 2, 3…
+    registrarTecladoGlobal(function (e) {
+      var n = parseInt(e.key, 10);
+      if (isNaN(n) || n < 1) return;
+      var botones = cont.querySelectorAll('.quiz-opcion');
+      var b = botones[n - 1];
+      if (b && !b.disabled) { e.preventDefault(); b.click(); }
+    });
   }
 
   /* --- 12.6 AHORCADO --- */
   function juegoAhorcado() {
     limpiarContenedor();
     marcarActivo('ahorcado');
-    cabeceraJuego('❦ Ahorcado', 'Adivina la palabra antes de quedarte sin vidas.');
+    cabeceraJuego('❦ Ahorcado', 'Adivina la palabra: clic en las letras o usa tu teclado (A-Z, Ñ).');
     var cont = document.getElementById('juego-contenedor');
     var palabra = AHORCADO_PALABRAS[Math.floor(Math.random() * AHORCADO_PALABRAS.length)];
     var descubiertas = [];
@@ -2209,6 +2300,16 @@
     cont.appendChild(palabraEl);
     cont.appendChild(letras);
     renderPalabra();
+    // Teclado físico: cada letra pulsa su botón
+    registrarTecladoGlobal(function (e) {
+      if (escribiendoEnInput(e) || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key.length !== 1) return;
+      var l = e.key.toUpperCase();
+      var pos = alfabeto.indexOf(l);
+      if (pos === -1) return;
+      var b = letras.querySelectorAll('button')[pos];
+      if (b && !b.disabled) { e.preventDefault(); b.click(); }
+    });
   }
 
   /* --- 12.7 DADO DE LA VERDAD --- */
@@ -2252,13 +2353,20 @@
     cont.appendChild(dado);
     cont.appendChild(resultado);
     cont.appendChild(pregunta);
+    // Teclado: Espacio o Enter lanzan el dado (si el foco no está en otro botón)
+    registrarTecladoGlobal(function (e) {
+      if (escribiendoEnInput(e)) return;
+      var t = e.target;
+      if (t && (t.tagName === 'BUTTON' || t.tagName === 'A')) return;
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); dado.click(); }
+    });
   }
 
   /* --- 12.8 PIEDRA PAPEL TIJERA --- */
   function juegoPPT() {
     limpiarContenedor();
     marcarActivo('ppt');
-    cabeceraJuego('✊ Piedra Papel Tijera', 'Elige tu jugada.');
+    cabeceraJuego('✊ Piedra Papel Tijera', 'Elige tu jugada: clic o teclas 1, 2, 3.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -2299,6 +2407,13 @@
     cont.appendChild(info);
     cont.appendChild(fila);
     cont.appendChild(resultado);
+    // Teclado: 1 = Piedra, 2 = Papel, 3 = Tijera
+    registrarTecladoGlobal(function (e) {
+      var n = parseInt(e.key, 10);
+      if (isNaN(n) || n < 1 || n > 3) return;
+      var b = fila.children[n - 1];
+      if (b) { e.preventDefault(); b.click(); }
+    });
     botonReiniciar('↻ Reiniciar', juegoPPT);
   }
 
@@ -2384,6 +2499,13 @@
     });
     cont.appendChild(canvas);
     cont.appendChild(resultado);
+    // Teclado: Espacio o Enter giran la ruleta (si el foco no está en otro botón)
+    registrarTecladoGlobal(function (e) {
+      if (escribiendoEnInput(e)) return;
+      var t = e.target;
+      if (t && (t.tagName === 'BUTTON' || t.tagName === 'A')) return;
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); canvas.click(); }
+    });
     botonReiniciar('↻ Reiniciar', juegoRuleta);
   }
 
@@ -2391,7 +2513,7 @@
   function juegoConecta4() {
     limpiarContenido();
     marcarActivo('conecta4');
-    cabeceraJuego('◉ Conecta 4', 'Tú: carmesí (r). CPU: blanco (a). Haz clic en una columna.');
+    cabeceraJuego('◉ Conecta 4', 'Tú: carmesí (r). CPU: blanco (a). Clic en una columna o teclas 1-7.');
     var cont = document.getElementById('juego-contenedor');
     var COLS = 7, FILAS = 6;
     var tab = [];
@@ -2495,13 +2617,20 @@
     cont.appendChild(info);
     cont.appendChild(grid);
     render();
+    // Teclado: teclas 1-7 sueltan la ficha en esa columna
+    registrarTecladoGlobal(function (e) {
+      var n = parseInt(e.key, 10);
+      if (isNaN(n) || n < 1 || n > 7) return;
+      e.preventDefault();
+      soltarJugador(n - 1);
+    });
   }
 
   /* --- 12.11 SIMÓN DICE --- */
   function juegoSimon() {
     limpiarContenido();
     marcarActivo('simon');
-    cabeceraJuego('♪ Simón Dice', 'Memoriza la secuencia y repítela.');
+    cabeceraJuego('♪ Simón Dice', 'Memoriza la secuencia y repítela: clic, Tab+Enter o teclas 1-4.');
     var cont = document.getElementById('juego-contenedor');
     var secuencia = [];
     var input = [];
@@ -2576,6 +2705,14 @@
     }
     cont.appendChild(info);
     cont.appendChild(fila);
+    activarTecladoRejilla(fila, ':scope > div');
+    // Teclado: 1-4 repiten los colores
+    registrarTecladoGlobal(function (e) {
+      var n = parseInt(e.key, 10);
+      if (isNaN(n) || n < 1 || n > 4) return;
+      e.preventDefault();
+      manejarInput(colores[n - 1]);
+    });
     var btn = document.createElement('button');
     btn.className = 'btn-secondary';
     btn.style.marginTop = '14px';
@@ -2649,7 +2786,7 @@
   function juegoSnake() {
     limpiarContenido();
     marcarActivo('snake');
-    cabeceraJuego('〰 Serpiente', 'Flechas para mover. Come las ✦ y crece.');
+    cabeceraJuego('〰 Serpiente', 'Flechas o botones para mover. Come las ✦ y crece. La cuadrícula te guía para no perderte.');
     var cont = document.getElementById('juego-contenedor');
     var TAM = 18, celda = 20;
     var canvas = document.createElement('canvas');
@@ -2680,20 +2817,53 @@
     function dibujar() {
       ctx.fillStyle = '#050204';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      // Comida
+      // Damero sutil: alterna celdas para seguir el camino de la serpiente
+      ctx.fillStyle = 'rgba(139, 0, 0, 0.08)';
+      for (var dr = 0; dr < TAM; dr++) {
+        for (var dc = 0; dc < TAM; dc++) {
+          if ((dr + dc) % 2 === 0) ctx.fillRect(dc * celda, dr * celda, celda, celda);
+        }
+      }
+      // Cuadrícula visible: separa cada celda del tablero
+      ctx.strokeStyle = 'rgba(184, 0, 0, 0.26)';
+      ctx.lineWidth = 1;
+      for (var g = 1; g < TAM; g++) {
+        ctx.beginPath();
+        ctx.moveTo(g * celda + 0.5, 0);
+        ctx.lineTo(g * celda + 0.5, canvas.height);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, g * celda + 0.5);
+        ctx.lineTo(canvas.width, g * celda + 0.5);
+        ctx.stroke();
+      }
+      // Marco interior
+      ctx.strokeStyle = 'rgba(230, 0, 0, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
+      // Comida (con aura)
+      ctx.save();
+      ctx.shadowColor = '#e60000';
+      ctx.shadowBlur = 14;
       ctx.fillStyle = '#e60000';
       ctx.font = '16px serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('✦', comida.x * celda + celda / 2, comida.y * celda + celda / 2);
+      ctx.restore();
       // Serpiente
       serpiente.forEach(function (s, i) {
-        ctx.fillStyle = i === 0 ? '#ff3333' : '#b80000';
-        ctx.fillRect(s.x * celda + 1, s.y * celda + 1, celda - 2, celda - 2);
-        // Ojo en la cabeza
-        if (i === 0) {
+        var esCabeza = i === 0;
+        ctx.save();
+        if (esCabeza) { ctx.shadowColor = '#ff3333'; ctx.shadowBlur = 12; }
+        ctx.fillStyle = esCabeza ? '#ff3333' : (i % 2 === 0 ? '#b80000' : '#a30000');
+        ctx.fillRect(s.x * celda + 1.5, s.y * celda + 1.5, celda - 3, celda - 3);
+        ctx.restore();
+        // Ojo en la cabeza, mirando hacia donde avanza
+        if (esCabeza) {
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(s.x * celda + 5, s.y * celda + 5, 3, 3);
+          var ox = dir.x * 4, oy = dir.y * 4;
+          ctx.fillRect(s.x * celda + celda / 2 - 2 + ox, s.y * celda + celda / 2 - 2 + oy, 4, 4);
         }
       });
     }
@@ -3032,7 +3202,7 @@
   function juegoParejas() {
     limpiarContenido();
     marcarActivo('parejas');
-    cabeceraJuego('❥ Memoria de Parejas', 'Encuentra las parejas de corazones.');
+    cabeceraJuego('❥ Memoria de Parejas', 'Encuentra las parejas de corazones. Clic, o Tab + flechas + Enter.');
     var cont = document.getElementById('juego-contenedor');
     var simbolos = ['♥', '♡', '❦', '✦', '❧', '✧', '❀', '❤'];
     var cartas = simbolos.concat(simbolos);
@@ -3115,13 +3285,14 @@
     cont.appendChild(info);
     cont.appendChild(grid);
     render();
+    activarTecladoRejilla(grid, ':scope > div');
   }
 
   /* --- 12.16 REFLEJOS --- */
   function juegoReflejos() {
     limpiarContenido();
     marcarActivo('reflejos');
-    cabeceraJuego('✺ Reflejos', 'Toca los corazones lo más rápido que puedas en 20 segundos.');
+    cabeceraJuego('✺ Reflejos', 'Toca los corazones lo más rápido que puedas en 20 segundos. Clic, o Espacio/Enter atrapa el más cercano.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -3196,6 +3367,24 @@
     cont.appendChild(info);
     cont.appendChild(area);
     cont.appendChild(btnIniciar);
+    // Teclado: Espacio o Enter atrapan el corazón más cercano al centro
+    registrarTecladoGlobal(function (e) {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      if (escribiendoEnInput(e)) return;
+      var t = e.target;
+      if (t && (t.tagName === 'BUTTON' || t.tagName === 'A')) return;
+      if (!iniciado) return;
+      var cora = area.querySelectorAll('div');
+      if (!cora.length) return;
+      e.preventDefault();
+      var mejor = null, mejorD = Infinity;
+      cora.forEach(function (c) {
+        var r = c.getBoundingClientRect();
+        var d = Math.abs(r.left + r.width / 2 - window.innerWidth / 2);
+        if (d < mejorD) { mejorD = d; mejor = c; }
+      });
+      if (mejor) mejor.click();
+    });
     JuegoActivo.setLimpiar(function () {
       clearInterval(interval);
       clearInterval(spawnInterval);
@@ -3273,134 +3462,212 @@
       }, 1000);
     }
 
-    inputResp.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && iniciado) {
-        if (parseInt(inputResp.value) === respActual) {
-          puntos++;
-          info.textContent = 'Puntos: ' + puntos + ' · Tiempo: ' + tiempo + 's';
-          nuevaPregunta();
-        } else {
-          inputResp.value = '';
-          inputResp.style.borderColor = '#ff3333';
-          setTimeout(function () { inputResp.style.borderColor = ''; }, 300);
-        }
+    function responder() {
+      if (!iniciado || inputResp.disabled) return;
+      if (parseInt(inputResp.value) === respActual) {
+        puntos++;
+        info.textContent = 'Puntos: ' + puntos + ' · Tiempo: ' + tiempo + 's';
+        nuevaPregunta();
+      } else {
+        inputResp.value = '';
+        inputResp.style.borderColor = '#ff3333';
+        setTimeout(function () { inputResp.style.borderColor = ''; }, 300);
       }
+    }
+    inputResp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && iniciado) responder();
     });
+    var btnResponder = document.createElement('button');
+    btnResponder.textContent = '✓ Responder';
+    btnResponder.className = 'btn-secondary';
+    btnResponder.style.marginTop = '10px';
+    btnResponder.addEventListener('click', responder);
     btnIniciar.addEventListener('click', iniciar);
     cont.appendChild(info);
     cont.appendChild(pregunta);
     cont.appendChild(inputResp);
+    cont.appendChild(btnResponder);
     cont.appendChild(btnIniciar);
     JuegoActivo.setLimpiar(function () { clearInterval(interval); });
   }
 
   /* --- 12.18 ADIVINA LA PALABRA --- */
-  /* --- 12.19 SECUENCIA DE COLORES --- */
+  /* --- 12.19 TONO DISTINTO (encuentra el cuadro diferente) --- */
   function juegoColores() {
     limpiarContenido();
     marcarActivo('colores');
-    cabeceraJuego('◈ Secuencia de Colores', 'Memoriza la secuencia de colores que se ilumina.');
+    cabeceraJuego('◈ Tono Distinto', 'Seis cuadros comparten el mismo tono… pero uno es diferente. Clic o teclas 1-6. Cada nivel el matiz se vuelve más sutil.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
     info.textContent = 'Presiona "Iniciar" para empezar';
     var grid = document.createElement('div');
-    grid.style.display = 'grid';
-    grid.style.gridTemplateColumns = 'repeat(2, 120px)';
-    grid.style.gap = '12px';
-    grid.style.justifyContent = 'center';
-    grid.style.margin = '20px 0';
-    var colores = [
-      { nombre: 'rojo', bg: '#8b0000', glow: '#e60000' },
-      { nombre: 'blanco', bg: '#444444', glow: '#ffffff' },
-      { nombre: 'carmesi', bg: '#5a0000', glow: '#ff3333' },
-      { nombre: 'rosa', bg: '#6b1a1a', glow: '#ff6666' }
-    ];
-    var secuencia = [];
-    var input = [];
+    grid.className = 'tono-grid';
+    var cuadros = [];
+    var diferente = 0;
     var nivel = 0;
+    var vidas = 3;
     var bloquear = true;
-    var botones = [];
+    var terminado = false;
+    var temporizador = null;
+    var restante = 0;
 
-    colores.forEach(function (c, i) {
-      var btn = document.createElement('div');
-      btn.style.width = '120px';
-      btn.style.height = '120px';
-      btn.style.background = c.bg;
-      btn.style.borderRadius = '12px';
-      btn.style.cursor = 'pointer';
-      btn.style.transition = 'all 0.2s';
-      btn.style.border = '2px solid rgba(184,0,0,0.4)';
-      btn.addEventListener('click', function () {
-        if (bloquear) return;
-        btn.style.background = c.glow;
-        btn.style.boxShadow = '0 0 30px ' + c.glow;
-        setTimeout(function () {
-          btn.style.background = c.bg;
-          btn.style.boxShadow = '';
-        }, 300);
-        input.push(i);
-        if (input[input.length - 1] !== secuencia[input.length - 1]) {
-          info.textContent = '¡Error! Llegaste al nivel ' + nivel + '. ♥';
-          bloquear = true;
-          botonReiniciar('↻ Reiniciar', juegoColores);
-          return;
-        }
-        if (input.length === secuencia.length) {
-          bloquear = true;
-          setTimeout(function () { siguienteNivel(); }, 600);
-        }
-      });
-      botones.push(btn);
-      grid.appendChild(btn);
-    });
+    for (var i = 0; i < 6; i++) {
+      (function (idx) {
+        var cuadro = document.createElement('div');
+        cuadro.className = 'tono-cuadro';
+        var marca = document.createElement('span');
+        marca.className = 'tono-marca';
+        cuadro.appendChild(marca);
+        cuadro.addEventListener('click', function () { elegir(idx); });
+        cuadros.push(cuadro);
+        grid.appendChild(cuadro);
+      })(i);
+    }
 
-    function iluminar(i) {
-      if (i >= secuencia.length) {
-        bloquear = false;
-        info.textContent = 'Nivel ' + nivel + ' · Tu turno';
-        return;
+    function pintar() {
+      // Familia del carmesí para mantener la estética gótica
+      var h = 335 + Math.floor(Math.random() * 30);
+      if (h >= 360) h -= 360;
+      var s = 62 + Math.floor(Math.random() * 26);
+      var l = 32 + Math.floor(Math.random() * 20);
+      // Cuánto se separa el tono distinto: fácil al inicio, casi idéntico al avanzar
+      var deltaH = Math.max(3, 32 - (nivel - 1) * 2.6);
+      var deltaL = Math.max(2.5, 18 - (nivel - 1) * 1.4);
+      var base = 'hsl(' + h + ', ' + s + '%, ' + l + '%)';
+      var modo = Math.random();
+      var distinto;
+      if (modo < 0.5) {
+        distinto = 'hsl(' + ((h + (Math.random() < 0.5 ? deltaH : -deltaH) + 360) % 360) + ', ' + s + '%, ' + l + '%)';
+      } else if (modo < 0.85) {
+        var nl = Math.max(8, Math.min(88, l + (Math.random() < 0.5 ? deltaL : -deltaL)));
+        distinto = 'hsl(' + h + ', ' + s + '%, ' + nl.toFixed(1) + '%)';
+      } else {
+        var ns = Math.max(8, Math.min(96, s + (Math.random() < 0.5 ? 26 : -26)));
+        distinto = 'hsl(' + h + ', ' + ns.toFixed(0) + '%, ' + l + '%)';
       }
-      var idx = secuencia[i];
-      var btn = botones[idx];
-      var c = colores[idx];
+      diferente = Math.floor(Math.random() * 6);
+      cuadros.forEach(function (c, i) {
+        c.style.background = i === diferente ? distinto : base;
+        c.classList.remove('elegida-ok', 'elegida-mal');
+        c.firstChild.textContent = '';
+      });
+    }
+
+    function detenerTiempo() {
+      if (temporizador) { clearInterval(temporizador); temporizador = null; }
+    }
+
+    function actualizarInfo(extra) {
+      info.textContent = 'Nivel ' + nivel + ' · Vidas: ' + '♥'.repeat(vidas) + '♡'.repeat(3 - vidas) +
+        ' · Tiempo: ' + restante + 's' + (extra ? ' · ' + extra : '');
+    }
+
+    function montarNivel() {
+      bloquear = false;
+      pintar();
+      restante = Math.max(4, Math.round(12 - (nivel - 1) * 0.7));
+      actualizarInfo('elige el tono distinto');
+      detenerTiempo();
+      temporizador = setInterval(function () {
+        restante--;
+        if (restante <= 0) {
+          detenerTiempo();
+          bloquear = true;
+          vidas--;
+          if (vidas <= 0) {
+            fin('El tiempo se agotó y sin vidas. Llegaste al nivel ' + nivel + '. Te amo igual. ♥');
+            return;
+          }
+          revelarDiferente('¡Se acabó el tiempo!');
+        } else {
+          actualizarInfo('elige el tono distinto');
+        }
+      }, 1000);
+    }
+
+    function revelarDiferente(mensaje) {
+      cuadros[diferente].classList.add('elegida-ok');
+      cuadros[diferente].firstChild.textContent = '✦';
+      info.textContent = mensaje + ' Era el cuadro ✦ · Vidas: ' + '♥'.repeat(vidas) + '♡'.repeat(3 - vidas);
       setTimeout(function () {
-        btn.style.background = c.glow;
-        btn.style.boxShadow = '0 0 30px ' + c.glow;
+        if (terminado) return;
+        nivel++;
+        montarNivel();
+      }, 1200);
+    }
+
+    function elegir(idx) {
+      if (bloquear || terminado) return;
+      detenerTiempo();
+      if (idx === diferente) {
+        bloquear = true;
+        var c = cuadros[idx];
+        c.classList.add('elegida-ok');
+        c.firstChild.textContent = '✦';
+        actualizarInfo('¡Ese era!');
         setTimeout(function () {
-          btn.style.background = c.bg;
-          btn.style.boxShadow = '';
-          iluminar(i + 1);
-        }, 400);
-      }, 200);
+          if (terminado) return;
+          nivel++;
+          montarNivel();
+        }, 900);
+      } else {
+        bloquear = true;
+        var mal = cuadros[idx];
+        mal.classList.add('elegida-mal');
+        mal.firstChild.textContent = '✖';
+        vidas--;
+        setTimeout(function () {
+          if (terminado) return;
+          if (vidas <= 0) {
+            fin('Te quedaste sin vidas. Llegaste al nivel ' + nivel + '. Te amo igual. ♥');
+          } else {
+            revelarDiferente('Casi…');
+          }
+        }, 700);
+      }
     }
-    function siguienteNivel() {
-      input = [];
-      nivel++;
-      secuencia.push(Math.floor(Math.random() * 4));
-      info.textContent = 'Nivel ' + nivel + ' · Observa...';
-      iluminar(0);
+
+    function fin(mensaje) {
+      terminado = true;
+      bloquear = true;
+      detenerTiempo();
+      info.textContent = mensaje;
+      botonReiniciar('↻ Reiniciar', juegoColores);
     }
+
     var btnIniciar = document.createElement('button');
     btnIniciar.textContent = '▶ Iniciar';
     btnIniciar.className = 'btn-primary';
     btnIniciar.style.marginTop = '12px';
     btnIniciar.addEventListener('click', function () {
-      if (nivel === 0) {
+      if (nivel === 0 && !terminado) {
         btnIniciar.style.display = 'none';
-        siguienteNivel();
+        nivel = 1;
+        vidas = 3;
+        montarNivel();
       }
     });
     cont.appendChild(info);
     cont.appendChild(grid);
     cont.appendChild(btnIniciar);
+    // Teclado directo: 1-6 eligen el cuadro
+    registrarTecladoGlobal(function (e) {
+      var n = parseInt(e.key, 10);
+      if (isNaN(n) || n < 1 || n > 6) return;
+      e.preventDefault();
+      elegir(n - 1);
+    });
+    // Además: flechas para mover el foco y Enter para elegir
+    activarTecladoRejilla(grid, ':scope > div');
+    JuegoActivo.setLimpiar(detenerTiempo);
   }
 
   /* --- 12.20 GATO Y RATÓN --- */
   function juegoGato() {
     limpiarContenido();
     marcarActivo('gato');
-    cabeceraJuego('❂ Gato y Ratón', 'Tú eres el gato (✦). Atrapa al ratón (◈) antes de que escape.');
+    cabeceraJuego('❂ Gato y Ratón', 'Tú eres el gato (✦). Atrapa al ratón (◈) antes de que escape. Clic o Tab + flechas + Enter.');
     var cont = document.getElementById('juego-contenedor');
     var TAM = 8;
     var info = document.createElement('p');
@@ -3517,13 +3784,14 @@
     cont.appendChild(grid);
     cont.appendChild(btnIniciar);
     render();
+    activarTecladoRejilla(grid, ':scope > div');
   }
 
   /* --- 12.21 ORDENA LOS NÚMEROS --- */
   function juegoNumeros() {
     limpiarContenido();
     marcarActivo('numeros');
-    cabeceraJuego('✧ Ordena los Números', 'Ordena los números de menor a mayor tocándolos en orden.');
+    cabeceraJuego('✧ Ordena los Números', 'Ordena de menor a mayor tocándolos en orden. Clic o Tab + flechas + Enter.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -3599,13 +3867,14 @@
     cont.appendChild(info);
     cont.appendChild(grid);
     render();
+    activarTecladoRejilla(grid, ':scope > div');
   }
 
   /* --- 12.22 MEMORIA 3D --- */
   function juegoMemoria3D() {
     limpiarContenido();
     marcarActivo('memoria3d');
-    cabeceraJuego('✦ Memoria 3D', 'Memoriza la posición de los corazones. Luego aparecen ocultos.');
+    cabeceraJuego('✦ Memoria 3D', 'Memoriza la posición de los corazones. Luego aparecen ocultos. Clic o Tab + flechas + Enter.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -3727,13 +3996,14 @@
     cont.appendChild(info);
     cont.appendChild(grid);
     cont.appendChild(btnIniciar);
+    activarTecladoRejilla(grid, ':scope > div');
   }
 
   /* --- 12.23 TORRES DEL AMOR (Hanoi) --- */
   function juegoHanoi() {
     limpiarContenido();
     marcarActivo('hanoi');
-    cabeceraJuego('❈ Torres del Amor', 'Mueve los corazones de la torre izquierda a la derecha. Los grandes no van sobre pequeños.');
+    cabeceraJuego('❈ Torres del Amor', 'Mueve los corazones de la torre izquierda a la derecha. Los grandes no van sobre pequeños. Clic o teclas 1-3.');
     var cont = document.getElementById('juego-contenedor');
     var DISCOS = 4;
     var torres = [[], [], []];
@@ -3832,13 +4102,21 @@
     cont.appendChild(info);
     cont.appendChild(grid);
     render();
+    // Teclado: 1-3 seleccionan/mueven torres; flechas + Enter también
+    activarTecladoRejilla(grid, ':scope > div');
+    registrarTecladoGlobal(function (e) {
+      var n = parseInt(e.key, 10);
+      if (isNaN(n) || n < 1 || n > 3) return;
+      e.preventDefault();
+      clickTorre(n - 1);
+    });
   }
 
   /* --- 12.24 BURBUJAS DEL AMOR --- */
   function juegoBurbujas() {
     limpiarContenido();
     marcarActivo('burbujas');
-    cabeceraJuego('❃ Burbujas del Amor', 'Toca las burbujas de corazón antes de que lleguen arriba. Evita las grises.');
+    cabeceraJuego('❃ Burbujas del Amor', 'Toca las burbujas de corazón antes de que lleguen arriba. Evita las grises ✖. Clic, o Espacio/Enter revienta la más cercana.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -3988,13 +4266,31 @@
     cont.appendChild(info);
     cont.appendChild(area);
     cont.appendChild(btnIniciar);
+    // Teclado: Espacio o Enter revientan la burbuja más cercana al centro
+    registrarTecladoGlobal(function (e) {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      if (escribiendoEnInput(e)) return;
+      var t = e.target;
+      if (t && (t.tagName === 'BUTTON' || t.tagName === 'A')) return;
+      if (!activo) return;
+      var bs = area.querySelectorAll('div');
+      if (!bs.length) return;
+      e.preventDefault();
+      var mejor = null, mejorD = Infinity;
+      bs.forEach(function (b) {
+        var r = b.getBoundingClientRect();
+        var d = Math.abs(r.left + r.width / 2 - area.getBoundingClientRect().left - area.clientWidth / 2);
+        if (d < mejorD) { mejorD = d; mejor = b; }
+      });
+      if (mejor) mejor.click();
+    });
   }
 
   /* --- 12.25 RITMO DEL CORAZÓN --- */
   function juegoRitmo() {
     limpiarContenido();
     marcarActivo('ritmo');
-    cabeceraJuego('♪ Ritmo del Corazón', 'Toca cuando el corazón esté sobre la línea. Presiona ESPACIO.');
+    cabeceraJuego('♪ Ritmo del Corazón', 'Toca cuando el corazón esté sobre la línea: ESPACIO en teclado o clic en el lienzo.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -4089,6 +4385,8 @@
     function onKeyDown(e) {
       if (e.code === 'Space') { e.preventDefault(); tocar(); }
     }
+    // Clic / toque en el lienzo también cuenta
+    canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); tocar(); });
     var btnIniciar = document.createElement('button');
     btnIniciar.textContent = '▶ Iniciar';
     btnIniciar.className = 'btn-primary';
@@ -4233,7 +4531,7 @@
   function juegoPuzzle() {
     limpiarContenido();
     marcarActivo('puzzle');
-    cabeceraJuego('▣ Puzzle Deslizante', 'Ordena los números del 1 al 8 moviendo las piezas al espacio vacío.');
+    cabeceraJuego('▣ Puzzle Deslizante', 'Ordena los números del 1 al 8 moviendo las piezas al espacio vacío. Clic en una pieza o flechas del teclado.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -4315,13 +4613,27 @@
     cont.appendChild(info);
     cont.appendChild(grid);
     render();
+    // Teclado: flechas deslizan la pieza vecina hacia el hueco; Tab+Enter también funciona
+    activarTecladoRejilla(grid, ':scope > div');
+    registrarTecladoGlobal(function (e) {
+      var vacio = board.indexOf(0);
+      var filaV = Math.floor(vacio / TAM), colV = vacio % TAM;
+      var objetivo = -1;
+      if (e.key === 'ArrowUp' && filaV < TAM - 1) objetivo = vacio + TAM;
+      else if (e.key === 'ArrowDown' && filaV > 0) objetivo = vacio - TAM;
+      else if (e.key === 'ArrowLeft' && colV < TAM - 1) objetivo = vacio + 1;
+      else if (e.key === 'ArrowRight' && colV > 0) objetivo = vacio - 1;
+      if (objetivo === -1) return;
+      e.preventDefault();
+      click(objetivo);
+    });
   }
 
   /* --- 12.28 ROMPE EL CANDADO --- */
   function juegoCandado() {
     limpiarContenido();
     marcarActivo('candado');
-    cabeceraJuego('❖ Rompe el Candado', 'Descifra el código de 3 dígitos. La flecha ↑ significa "más alto", ↓ "más bajo".');
+    cabeceraJuego('❖ Rompe el Candado', 'Descifra el código de 3 dígitos. ↑ significa "más alto", ↓ "más bajo". Escribe y pulsa Enter o Probar.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -4410,7 +4722,14 @@
       }
     }
     btnProbar.addEventListener('click', probar);
-    inputs[2].addEventListener('keydown', function (e) { if (e.key === 'Enter') probar(); });
+    // Enter prueba el código desde cualquier casilla; ← → saltan entre casillas
+    inputs.forEach(function (inp, i) {
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); probar(); }
+        else if (e.key === 'ArrowRight' && inputs[i + 1]) inputs[i + 1].focus();
+        else if (e.key === 'ArrowLeft' && inputs[i - 1]) inputs[i - 1].focus();
+      });
+    });
     cont.appendChild(info);
     cont.appendChild(form);
     cont.appendChild(btnProbar);
@@ -4421,7 +4740,7 @@
   function juegoFlechas() {
     limpiarContenido();
     marcarActivo('flechas');
-    cabeceraJuego('➤ Atrapa las Flechas', 'Presiona la flecha del teclado cuando esté dentro del círculo.');
+    cabeceraJuego('➤ Atrapa las Flechas', 'Presiona la flecha correcta cuando entre al círculo: teclado (↑ ↓ ← →) o los botones en pantalla.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -4493,12 +4812,8 @@
       dibujar();
       animId = requestAnimationFrame(animar);
     }
-    function onKeyDown(e) {
+    function intentar(tipo) {
       if (!activo) return;
-      var mapa = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
-      var tipo = mapa[e.key];
-      if (!tipo) return;
-      e.preventDefault();
       // Buscar flecha más cercana del mismo tipo dentro del círculo
       var mejor = null;
       var mejorDist = CIRCULO_R + 10;
@@ -4518,6 +4833,30 @@
       }
       info.textContent = 'Puntos: ' + puntos + ' · Fallos: ' + fallos + ' · Combo: ' + combo;
     }
+    function onKeyDown(e) {
+      if (!activo) return;
+      var mapa = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
+      var tipo = mapa[e.key];
+      if (!tipo) return;
+      e.preventDefault();
+      intentar(tipo);
+    }
+    // Botones en pantalla para jugar con clic / toque
+    var btnsFlechas = document.createElement('div');
+    btnsFlechas.style.marginTop = '10px';
+    btnsFlechas.style.display = 'flex';
+    btnsFlechas.style.justifyContent = 'center';
+    btnsFlechas.style.gap = '8px';
+    [['↑', 'up'], ['←', 'left'], ['↓', 'down'], ['→', 'right']].forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.textContent = b[0];
+      btn.className = 'btn-secondary';
+      btn.style.margin = '0';
+      btn.style.minWidth = '56px';
+      btn.style.fontSize = '1.4rem';
+      btn.addEventListener('click', function () { intentar(b[1]); });
+      btnsFlechas.appendChild(btn);
+    });
     var btnIniciar = document.createElement('button');
     btnIniciar.textContent = '▶ Iniciar';
     btnIniciar.className = 'btn-primary';
@@ -4539,6 +4878,7 @@
     });
     cont.appendChild(info);
     cont.appendChild(canvas);
+    cont.appendChild(btnsFlechas);
     cont.appendChild(btnIniciar);
   }
 
@@ -4546,7 +4886,7 @@
   function juegoSumas() {
     limpiarContenido();
     marcarActivo('sumas');
-    cabeceraJuego('✚ Carrusel de Sumas', 'Encuentra las parejas que suman el número objetivo.');
+    cabeceraJuego('✚ Carrusel de Sumas', 'Encuentra las parejas que suman el número objetivo. Clic o Tab + flechas + Enter.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -4637,13 +4977,14 @@
     render();
     cont.appendChild(info);
     cont.appendChild(grid);
+    activarTecladoRejilla(grid, ':scope > div');
   }
 
   /* --- 12.31 MEMORIA FLASH --- */
   function juegoMemoriaflash() {
     limpiarContenido();
     marcarActivo('memoriaflash');
-    cabeceraJuego('❦ Memoria Flash', 'Un número aparecerá brevemente. ¿Lo recuerdas?');
+    cabeceraJuego('❦ Memoria Flash', 'Un número aparecerá brevemente. ¿Lo recuerdas? Escríbelo y pulsa Enter.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
@@ -4733,11 +5074,11 @@
   function juegoEquilibrio() {
     limpiarContenido();
     marcarActivo('equilibrio');
-    cabeceraJuego('✜ Equilibrio del Amor', 'Mantén la balanza equilibrada: teclas ← → en teclado o los botones en pantalla.');
+    cabeceraJuego('✜ Equilibrio del Amor', 'Mantén pulsadas las teclas ← → (o los botones) para contrarrestar el viento del destino, que sopla cada vez más fuerte. Sobrevive los 45 segundos.');
     var cont = document.getElementById('juego-contenedor');
     var info = document.createElement('p');
     info.className = 'juego-info';
-    info.textContent = 'Equilibrio: 100% · Tiempo: 30s';
+    info.textContent = 'Equilibrio: 100% · Tiempo: 45s';
     var canvas = document.createElement('canvas');
     canvas.width = 400;
     canvas.height = 250;
@@ -4749,8 +5090,7 @@
     canvas.style.maxWidth = '100%';
     var ctx = canvas.getContext('2d');
     var balance = 0; // -100 a 100
-    var fuerza = 0;
-    var tiempo = 30;
+    var tiempo = 45;
     var puntos = 0;
     var activo = false;
     var animId = null;
@@ -4758,6 +5098,11 @@
     var cx = canvas.width / 2;
     var cy = canvas.height / 2 - 20;
     var BRAZO = 130;
+    // Viento del destino: fuerza persistente que crece y cambia de dirección
+    var vientoDir = 1;
+    var vientoFuerza = 0.5;
+    var vientoTimer = 0;
+    var rafagas = 0;
 
     function dibujar() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -4790,23 +5135,41 @@
       ctx.textAlign = 'center';
       var eq = Math.round(100 - Math.min(100, Math.abs(balance)));
       ctx.fillText('Equilibrio: ' + eq + '% · Tiempo: ' + tiempo + 's', cx, 25);
+      // Indicador del viento: hacia dónde empuja y con cuánta fuerza
+      var flechasViento = '';
+      var n = Math.max(1, Math.min(5, Math.round(vientoFuerza / 0.3)));
+      for (var i = 0; i < n; i++) flechasViento += vientoDir < 0 ? '←' : '→';
+      ctx.fillStyle = 'rgba(230,0,0,0.9)';
+      ctx.font = '15px serif';
+      ctx.fillText('viento ' + flechasViento, cx, 45);
       // Barra de equilibrio
       var barW = 200;
       ctx.fillStyle = 'rgba(255,255,255,0.2)';
       ctx.fillRect(cx - barW / 2, canvas.height - 30, barW, 10);
+      // Marca central
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.fillRect(cx - 1, canvas.height - 32, 2, 14);
       var barPos = cx + (balance / 100) * barW / 2;
       ctx.fillStyle = Math.abs(balance) < 20 ? '#4ade80' : (Math.abs(balance) < 50 ? '#fbbf24' : '#e60000');
       ctx.fillRect(barPos - 5, canvas.height - 32, 10, 14);
     }
     function animar() {
       if (!activo) return;
-      // Fuerza aleatoria que desbalancea (suave para que sea jugable)
-      fuerza = (Math.random() - 0.5) * 0.7;
-      balance += fuerza;
-      // Presión sostenida de los botones táctiles
-      if (presionIzq) balance -= 1.1;
-      if (presionDer) balance += 1.1;
-      // El usuario contrarresta con las teclas o botones
+      // El viento del destino: empuja siempre hacia un lado, cambia de dirección
+      // y gana fuerza con el tiempo. No se puede ganar sin contrarrestarlo.
+      vientoTimer += 1 / 60;
+      if (vientoTimer >= 2.4 + Math.random() * 1.6) {
+        vientoTimer = 0;
+        vientoDir *= -1;
+        rafagas++;
+        vientoFuerza = Math.min(1.6, 0.5 + rafagas * 0.16);
+      }
+      balance += vientoDir * vientoFuerza * 0.18;
+      // Ráfagas irregulares encima del viento base
+      balance += (Math.random() - 0.5) * 0.55;
+      // Presión sostenida de botones en pantalla y teclas mantenidas
+      if (presionIzq || teclaIzq) balance -= 1.15;
+      if (presionDer || teclaDer) balance += 1.15;
       balance = Math.max(-100, Math.min(100, balance));
       if (Math.abs(balance) >= 100) {
         fin();
@@ -4818,8 +5181,12 @@
     }
     function onKeyDown(e) {
       if (!activo) return;
-      if (e.key === 'ArrowLeft') { balance -= 8; e.preventDefault(); }
-      if (e.key === 'ArrowRight') { balance += 8; e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { if (!e.repeat) balance -= 3; teclaIzq = true; e.preventDefault(); }
+      if (e.key === 'ArrowRight') { if (!e.repeat) balance += 3; teclaDer = true; e.preventDefault(); }
+    }
+    function onKeyUp(e) {
+      if (e.key === 'ArrowLeft') teclaIzq = false;
+      if (e.key === 'ArrowRight') teclaDer = false;
     }
     // Controles táctiles en pantalla (para móvil): mantener presionado
     var controles = document.createElement('div');
@@ -4829,6 +5196,8 @@
     controles.style.marginTop = '12px';
     var presionIzq = false;
     var presionDer = false;
+    var teclaIzq = false;
+    var teclaDer = false;
     function botonControl(texto, esIzquierda) {
       var b = document.createElement('button');
       b.className = 'btn-secondary';
@@ -4858,14 +5227,20 @@
     var btnDer = botonControl('▶', false);
     controles.appendChild(btnIzq);
     controles.appendChild(btnDer);
+    function quitarTeclado() {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('keyup', onKeyUp);
+    }
     function fin() {
       activo = false;
       presionIzq = false;
       presionDer = false;
+      teclaIzq = false;
+      teclaDer = false;
       clearInterval(interval);
       cancelAnimationFrame(animId);
-      info.textContent = 'Se desequilibró. Mejor equilibrio: ' + puntos + '%. Te amo igual. ♥';
-      document.removeEventListener('keydown', onKeyDown);
+      info.textContent = 'El viento ganó esta vez. Mejor equilibrio: ' + puntos + '%. Te amo igual. ♥';
+      quitarTeclado();
       botonReiniciar('↻ Reiniciar', juegoEquilibrio);
     }
     var btnIniciar = document.createElement('button');
@@ -4875,18 +5250,23 @@
     btnIniciar.addEventListener('click', function () {
       activo = true;
       balance = 0;
-      tiempo = 30;
+      tiempo = 45;
       puntos = 0;
+      rafagas = 0;
+      vientoFuerza = 0.5;
+      vientoTimer = 0;
+      vientoDir = Math.random() < 0.5 ? -1 : 1;
       btnIniciar.style.display = 'none';
       document.addEventListener('keydown', onKeyDown);
+      document.addEventListener('keyup', onKeyUp);
       interval = setInterval(function () {
         tiempo--;
         if (tiempo <= 0) {
           clearInterval(interval);
           activo = false;
           cancelAnimationFrame(animId);
-          info.textContent = '¡Ganaste! Mejor equilibrio: ' + puntos + '%. ♥';
-          document.removeEventListener('keydown', onKeyDown);
+          quitarTeclado();
+          info.textContent = '¡Sobreviviste los 45 segundos contra el viento! Mejor equilibrio: ' + puntos + '%. ♥';
           botonReiniciar('↻ Reiniciar', juegoEquilibrio);
         }
       }, 1000);
@@ -4894,7 +5274,7 @@
       JuegoActivo.setLimpiar(function () {
         clearInterval(interval);
         cancelAnimationFrame(animId);
-        document.removeEventListener('keydown', onKeyDown);
+        quitarTeclado();
       });
     });
     cont.appendChild(info);
